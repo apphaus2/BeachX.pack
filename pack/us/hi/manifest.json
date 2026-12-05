@@ -5,8 +5,8 @@
   "state": "HI",
   "cell_record_version": 1,
   "run_date": "2026-12-05",
-  "derive": "tol=3.0|cell=5|dec=7|edge=10.0|water=500|near=60.0|y=up|side=water|edge=outside|lines=canal10/river20/stream5",
-  "pack_hash": "9a6c8a3af0534431b24ced852b8a4491d01a613ab81074a42ba8d7861827dca9",
+  "derive": "tol=3.0|cell=5|dec=7|edge=10.0|water=500|near=60.0|y=up|side=water|edge=outside|lines_yield=2|lines=canal10/river20/stream5",
+  "pack_hash": "3bdd0dade9cb2c7f670fc51c2f9f97b943c6defe3ece518a87dca3d0f1eef9fc",
   "attribution": "© OpenStreetMap contributors (ODbL-1.0). Wikidata facts CC0. Wikipedia descriptions CC BY-SA 4.0 (source URL per beach). NOAA, NWS, US Census, USGS PAD-US, and USGS 3DEP data are US public domain.",
   "sources": [
     {
@@ -402,15 +402,13 @@
       "unmatched": []
     },
     "block_changes": {
-      "geometry_changed": 47,
-      "geometry_unchanged": 416,
+      "geometry_unchanged": 463,
       "land_unchanged": 463,
       "nearby_unchanged": 463,
       "places_unchanged": 463,
-      "stations_changed": 463,
-      "terrain_changed": 6,
+      "stations_unchanged": 463,
       "terrain_remeasured": 6,
-      "terrain_unchanged": 435,
+      "terrain_unchanged": 441,
       "weather_unchanged": 219,
       "wiki_unchanged": 91
     }

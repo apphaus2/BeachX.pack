@@ -6,13 +6,13 @@ Status, 21 October 2026: the pipeline takes one state at a time and three states
 
 ## States built
 
-One row per state. Built 21 October 2026, pack commit d180376. Tiles are the ones that held a beach over the tiles queued. Bands are the share of cells wash / wet / dry / back.
+One row per state. Built 21 October 2026, pack commit d180376; rebuilt 5 December 2026 with river-line water (the beaches and tiers are the same). Tiles are the ones that held a beach over the tiles queued. Bands are the share of cells wash / wet / dry / back.
 
 | State | Tiles | OSM elements | Beaches | Primary / secondary / minor | Grids | Cells | Water kinds | Bands % | Download | Overpass |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Hawaii | 4 of 4 | 472 | 463 | 83 / 136 / 244 | 441 | 524,288 | 440 sea, 2 lake | 6 / 13 / 77 / 4 | 2.3 MB | overpass-api.de |
 | Kansas | 7 of 15 | 67, 2 out of state | 65 | 0 / 12 / 53 | 63 | 9,001 | 62 lake, 1 river | 4 / 6 / 90 / 0 | 0.1 MB | overpass-api.de, then .fr from tile 7 |
-| California | 10 of 11 | 1,560, 128 out of state | 1,401 | 250 / 274 / 877 | 1,285 | 3,574,106 | 1,138 sea, 102 lake, 33 river | 31 / 16 / 49 / 4 | 12.3 MB | overpass-api.de, .fr for the northern 5 |
+| California | 10 of 11 | 1,560, 128 out of state | 1,401 | 250 / 274 / 877 | 1,285 | 3,574,106 | 1,139 sea, 102 lake, 44 river | 31 / 16 / 49 / 4 | 12.3 MB | overpass-api.de, .fr for the northern 5 |
 
 Each state has a coverage map in `maps/<st>.svg` ([Hawaii](maps/hi.svg), [Kansas](maps/ks.svg), [California](maps/ca.svg), [Ohio](maps/oh.svg)): beaches by tier, and in grey the tiles not yet pulled and the beaches with no grid.
 
