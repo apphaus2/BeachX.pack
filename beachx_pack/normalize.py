@@ -350,13 +350,18 @@ class WaterIndex:
         self.features: list[dict] = []
         self.cells: dict[tuple[int, int], list[int]] = {}
         seen: set[tuple[str, int]] = set()
+        # a feature answered by a Great Lakes tile and by another tile (an inland
+        # tile beside it) counts as in a Great Lakes tile, whichever copy comes first
+        in_great_lakes = {(el["type"], el["id"]) for p in payloads
+                          if p["tile"].get("region") == "great_lakes"
+                          for el in p["response"]["elements"]}
         for p in payloads:
-            region = p["tile"].get("region")
             for el in p["response"]["elements"]:
                 key = (el["type"], el["id"])
                 if el["type"] not in ("way", "relation") or key in seen:
                     continue
                 seen.add(key)
+                region = "great_lakes" if key in in_great_lakes else p["tile"].get("region")
                 kind = waterlib.kind_of(el.get("tags", {}))
                 if kind == "sea" and region == "great_lakes":
                     kind = "lake"  # no sea in a Great Lakes tile

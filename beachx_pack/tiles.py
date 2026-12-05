@@ -257,43 +257,101 @@ TILE_DEG = 2.0
 # Generated tiles are clipped to the state's box grown by this much, a little
 # over the 2 km a beach outside every state may lie from its state.
 TILE_PAD_DEG = 0.03
+# Islands: their hand-written tiles hold every island's land, so the rest of
+# their box is open ocean (and Hawaii's is the Northwestern Hawaiian Islands,
+# skipped by decision). They get no inland tiles.
+ISLAND_REGIONS = ("hawaii", "territories")
 
 
-def generated_tiles(code: str, bbox: tuple[float, float, float, float]) -> list[Tile]:
-    """2 x 2 degree tiles on even degrees over a state's box, for states
-    with no hand-written coastal tiles (inland states). Each tile is clipped
-    to the box grown by TILE_PAD_DEG, so a state that crosses an even degree
-    by a few hundred metres (Kansas reaches 40.003 N) does not pull a whole
-    row of its neighbour's tiles. The id keeps the even-degree corner."""
+def generated_tiles(code: str, bbox: tuple[float, float, float, float],
+                    width: float = TILE_DEG) -> list[Tile]:
+    """2 x 2 degree tiles (2 x `width`) on even degrees over a state's box,
+    region inland. Each tile is clipped to the box grown by TILE_PAD_DEG, so
+    a state that crosses an even degree by a few hundred metres (Kansas
+    reaches 40.003 N) does not pull a whole row of its neighbour's tiles.
+    The id keeps the even-degree corner."""
     s, w, n, e = bbox
-    s, w, n, e = s - TILE_PAD_DEG, w - TILE_PAD_DEG, n + TILE_PAD_DEG, e + TILE_PAD_DEG
+    s, n = s - TILE_PAD_DEG, n + TILE_PAD_DEG
+    w, e = max(w - TILE_PAD_DEG, -180.0), min(e + TILE_PAD_DEG, 180.0)
     country = COUNTRY_OF_STATE.get(code, "US")
     out = []
     lat = math.floor(s / TILE_DEG) * TILE_DEG
     while lat < n:
-        lng = math.floor(w / TILE_DEG) * TILE_DEG
+        lng = math.floor(w / width) * width
         while lng < e:
-            tile = _tile("inland", code, lat, lng, lat + TILE_DEG, lng + TILE_DEG, country)
+            tile = _tile("inland", code, lat, lng, lat + TILE_DEG, lng + width, country)
             out.append(Tile(tile.id, round(max(lat, s), 6), round(max(lng, w), 6),
-                            round(min(lat + TILE_DEG, n), 6), round(min(lng + TILE_DEG, e), 6),
+                            round(min(lat + TILE_DEG, n), 6), round(min(lng + width, e), 6),
                             code, country, "inland"))
-            lng += TILE_DEG
+            lng += width
         lat += TILE_DEG
     return out
 
 
-def tiles_for_state(code: str, bbox: tuple[float, float, float, float] | None = None) -> list[Tile]:
-    """The tiles a state's pull walks: the hand-written coastal tiles that
-    touch the state's box, or, for a state without any, tiles generated over
-    its TIGER box (`bbox`, else the box table)."""
+def uncovered(box: tuple[float, float, float, float],
+              covers: list[tuple[float, float, float, float]],
+              ) -> tuple[float, float, float, float] | None:
+    """The smallest box holding the part of `box` that no box in `covers`
+    covers, or None when they cover all of it. The cover edges cut `box`
+    into cells; the answer is the extent of the cells left uncovered."""
+    s, w, n, e = box
+    hits = [c for c in covers if c[0] < n and c[2] > s and c[1] < e and c[3] > w]
+    ys = sorted({s, n} | {v for c in hits for v in (c[0], c[2]) if s < v < n})
+    xs = sorted({w, e} | {v for c in hits for v in (c[1], c[3]) if w < v < e})
+    left = []
+    for y0, y1 in zip(ys, ys[1:]):
+        for x0, x1 in zip(xs, xs[1:]):
+            cy, cx = (y0 + y1) / 2, (x0 + x1) / 2
+            if not any(c[0] <= cy <= c[2] and c[1] <= cx <= c[3] for c in hits):
+                left.append((y0, x0, y1, x1))
+    if not left:
+        return None
+    return (min(c[0] for c in left), min(c[1] for c in left),
+            max(c[2] for c in left), max(c[3] for c in left))
+
+
+def _table_box(code: str) -> list[tuple[float, float, float, float]]:
+    if code not in STATE_BOXES:
+        raise ValueError(f"unknown state: {code}")
+    return STATE_BOXES[code]
+
+
+def tiles_for_state(code: str, bbox: tuple[float, float, float, float] | None = None,
+                    inland: bool = True) -> list[Tile]:
+    """The tiles a state's pull walks.
+
+    A coastal state (one with hand-written tiles of its own) walks every
+    hand-written tile that touches its box, then, unless `inland` is False or
+    it is an island state, generated inland tiles over the rest of its box
+    (`bbox`, else each box in the table; 2 x 4 degrees in Alaska, like its
+    coastal tiles). An inland tile is cut down to the part the coastal tiles
+    leave uncovered and dropped when they cover all of it.
+
+    A state without any (an inland state) walks tiles generated over its
+    TIGER box (`bbox`, else the box table)."""
     code = code.upper()
     own = [t for t in TILES if t.state == code]
     if own:
-        return [t for t in TILES if code in states_for_tile(t)]
+        coastal = [t for t in TILES if code in states_for_tile(t)]
+        if not inland or all(t.region in ISLAND_REGIONS for t in own):
+            return coastal
+        width = 2 * TILE_DEG if code == "AK" else TILE_DEG
+        covers = [t.bbox for t in coastal]
+        out: list[Tile] = []
+        for box in [bbox] if bbox else _table_box(code):
+            for tile in generated_tiles(code, box, width):
+                left = uncovered(tile.bbox, covers)
+                if left:
+                    out.append(Tile(tile.id, *(round(float(v), 6) for v in left), tile.state,
+                                    tile.country, tile.region))
+        ids = [t.id for t in coastal + out]
+        if len(set(ids)) != len(ids):
+            raise ValueError(f"{code}: an inland tile id repeats another tile's")
+        return coastal + out
+    if not inland:
+        raise ValueError(f"{code} has no coastal tiles of its own")
     if bbox is None:
-        if code not in STATE_BOXES:
-            raise ValueError(f"unknown state: {code}")
-        boxes = STATE_BOXES[code]
+        boxes = _table_box(code)
         bbox = (min(b[0] for b in boxes), min(b[1] for b in boxes),
                 max(b[2] for b in boxes), max(b[3] for b in boxes))
     return generated_tiles(code, bbox)

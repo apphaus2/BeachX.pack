@@ -171,7 +171,9 @@ def cmd_pull(args: argparse.Namespace) -> int:
     month = _month(args.run_month or _this_month())
     raw_dir = w.raw / month
     prev = export.load_manifest(w.pack)
-    if args.tiles:
+    if args.tiles and args.tiles.strip().lower() == "coastal":
+        args._tiles = tiles_for_state(w.code, inland=False)
+    elif args.tiles:
         args._tiles = select_tiles(args.tiles)
     else:
         box = states.load({w.code})[w.code].bbox if not any(t.state == w.code for t in TILES) \
@@ -194,6 +196,8 @@ def cmd_pull(args: argparse.Namespace) -> int:
 
 
 def cmd_build(args: argparse.Namespace) -> int:
+    """Builds from whatever tiles the run folder holds, so a month pulled
+    before a state's tile set grew still builds."""
     w = where(args)
     month = _month(args.run_month) if args.run_month else _latest_run(w)
     if not month:
@@ -349,9 +353,11 @@ def parser() -> argparse.ArgumentParser:
     def pull_args(sp: argparse.ArgumentParser) -> None:
         state_arg(sp)
         sp.add_argument("--tiles",
-                        help="default: the state's tiles. Or a region (hawaii, alaska, atlantic, "
-                             "gulf, pacific, great_lakes, territories), or a comma list of "
-                             "regions and state codes")
+                        help="default: the state's tiles (a coastal state's coastal tiles plus "
+                             "inland tiles over the rest of its box). Or coastal (the state's "
+                             "coastal tiles only), a region (hawaii, alaska, atlantic, gulf, "
+                             "pacific, great_lakes, territories), or a comma list of regions "
+                             "and state codes")
         sp.add_argument("--run-month",
                         help="YYYY-MM folder under raw/<st>/ (default: this month, UTC); a pull "
                              "resumes what that folder already holds")

@@ -81,6 +81,73 @@ class TileTests(unittest.TestCase):
             self.assertLessEqual(t.north - t.south, 2.0)
             self.assertLessEqual(t.east - t.west, 2.0)
 
+    def test_coastal_state_adds_inland_tiles_beyond_its_coastal_ones(self):
+        for code in sorted({t.state for t in tiles.TILES}):
+            coastal = [t for t in tiles.TILES if code in tiles.states_for_tile(t)]
+            every = tiles.tiles_for_state(code)
+            self.assertEqual(every[:len(coastal)], coastal, code)
+            self.assertEqual(tiles.tiles_for_state(code, inland=False), coastal, code)
+            covers = [t.bbox for t in coastal]
+            boxes = [(bs - tiles.TILE_PAD_DEG, bw - tiles.TILE_PAD_DEG,
+                      bn + tiles.TILE_PAD_DEG, be + tiles.TILE_PAD_DEG)
+                     for bs, bw, bn, be in tiles.STATE_BOXES[code]]
+            width = 4 if code == "AK" else 2
+            for t in every[len(coastal):]:
+                self.assertEqual((t.region, t.state), ("inland", code), t.id)
+                # nothing of it lies wholly under the coastal tiles: it is its own remainder
+                self.assertEqual(tiles.uncovered(t.bbox, covers), t.bbox, t.id)
+                self.assertTrue(any(bs - 1e-9 <= t.south and t.north <= bn + 1e-9
+                                    and max(bw, -180) - 1e-9 <= t.west
+                                    and t.east <= min(be, 180) + 1e-9
+                                    for bs, bw, bn, be in boxes), t.id)
+                self.assertLessEqual(t.north - t.south, 2.0)
+                self.assertLessEqual(t.east - t.west, width)
+            ids = [t.id for t in every]
+            self.assertEqual(len(ids), len(set(ids)), code)
+
+    def test_inland_tile_ids_are_stable(self):
+        oh = {t.id: t for t in tiles.tiles_for_state("OH")}
+        self.assertEqual(sorted(oh), ["MI_41N_85W", "OH_38N_82W", "OH_38N_84W", "OH_38N_86W",
+                                      "OH_40N_82W", "OH_40N_84W", "OH_40N_86W", "OH_41N_83W",
+                                      "PA_41N_81W"])
+        self.assertEqual(oh["OH_38N_84W"].bbox, (38.37, -84.0, 40.0, -82.0))
+        self.assertEqual(oh["OH_40N_84W"].bbox, (40.0, -84.0, 41.0, -82.0))  # Erie row is coastal
+
+        def holder(lat, lng):
+            return [t.id for t in oh.values()
+                    if t.south <= lat <= t.north and t.west <= lng <= t.east]
+        self.assertEqual(holder(39.93, -82.47), ["OH_38N_84W"])  # Buckeye Lake
+        self.assertEqual(holder(39.49, -84.06), ["OH_38N_86W"])  # Caesar Creek
+        self.assertEqual(tiles.tiles_for_state("OH"), tiles.tiles_for_state("OH"))
+
+    def test_existing_tile_sets_unchanged(self):
+        # raw/ca/2026-10 holds these; `--tiles coastal` and build keep working from them
+        self.assertEqual(sorted(t.id for t in tiles.tiles_for_state("CA", inland=False)), [
+            "CA_32N_119W", "CA_32N_121W", "CA_34N_119W", "CA_34N_121W", "CA_34N_123W",
+            "CA_36N_123W", "CA_36N_125W", "CA_38N_123W", "CA_38N_125W", "CA_40N_125W",
+            "OR_42N_125W"])
+        # islands: the hand-written tiles hold every island, so no inland tiles
+        for code, region in (("HI", "hawaii"), ("PR", "territories"), ("VI", "territories")):
+            self.assertEqual(tiles.tiles_for_state(code),
+                             [t for t in tiles.select_tiles(region) if t.state == code], code)
+        ks = tiles.tiles_for_state("KS", (36.993016, -102.051769, 40.003166, -94.588387))
+        self.assertEqual(sorted(t.id for t in ks), sorted(
+            f"KS_{lat}N_{lng}W" for lat in (36, 38, 40) for lng in (96, 98, 100, 102, 104)))
+        self.assertEqual(ks, tiles.generated_tiles("KS", (36.993016, -102.051769, 40.003166,
+                                                          -94.588387)))
+        with self.assertRaises(ValueError):
+            tiles.tiles_for_state("KS", inland=False)
+
+    def test_uncovered_is_the_extent_of_what_is_left(self):
+        box = (40.0, -84.0, 42.0, -82.0)
+        self.assertIsNone(tiles.uncovered(box, [(39.0, -85.0, 43.0, -81.0)]))
+        self.assertEqual(tiles.uncovered(box, []), box)
+        self.assertEqual(tiles.uncovered(box, [(41.0, -85.0, 43.0, -83.0),
+                                               (41.0, -83.0, 43.0, -81.0)]),
+                         (40.0, -84.0, 41.0, -82.0))
+        # a covered corner leaves the full box: the rest still spans it
+        self.assertEqual(tiles.uncovered(box, [(41.0, -83.0, 43.0, -81.0)]), box)
+
     def test_inland_time_zones(self):
         self.assertEqual(timezone.zone("KS", 38.8, -97.6), "America/Chicago")
         self.assertEqual(timezone.zone("KS", 38.5, -101.8), "America/Denver")
@@ -172,6 +239,25 @@ class InlandStationTests(unittest.TestCase):
         lake = coastline(6, corners + corners[:1], {"natural": "water"})
         inland_water = shape([lake])
         self.assertEqual((inland_water["kind"], inland_water["great_lakes"]), ("lake", False))
+
+    def test_great_lakes_coastline_also_in_an_inland_tile_stays_great_lakes(self):
+        # an inland tile beside a Great Lakes tile can answer the same coastline way;
+        # its copy sorts first (OH_40N_84W < OH_41N_83W) but must not make it sea
+        from beachx_pack import normalize
+        from tests.fixtures import marker, rect, tile, way
+        from tests.test_shore import along, coastline
+
+        beach = way(1, rect(100, 30, 0), {"natural": "beach"})
+        t = tile("OH_41N_83W", [beach, marker("US", ["way/1"]), marker("US-OH", ["way/1"])], "OH")
+        shore = coastline(5, [along(0, -150, -15), along(0, 150, -15)])
+        inland = tile("OH_40N_84W", [shore], "OH")
+        inland["tile"]["region"] = "inland"
+        lakes = tile("OH_41N_83W", [shore], "OH")
+        lakes["tile"]["region"] = "great_lakes"
+        for order in ([inland, lakes], [lakes, inland]):
+            geo, _ = normalize.geometry_blocks([t], {}, water_tiles=order)
+            water = geo["beach_osm_w1"]["data"]["shape"]["water"]
+            self.assertEqual((water["kind"], water["great_lakes"]), ("lake", True))
 
     def test_great_lakes_buoy_and_margin_only_on_the_great_lakes_shore(self):
         from beachx_pack.sources import waves
