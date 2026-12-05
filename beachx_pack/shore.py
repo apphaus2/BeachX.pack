@@ -39,6 +39,7 @@ from __future__ import annotations
 import math
 
 from .geometry import Ring, from_local, to_local
+from .water import AREA, COASTLINE, RIVER_LINE, SEARCH_M
 
 EDGE_TOL_M = 10.0
 PROBE_M = (1.0, 5.0, EDGE_TOL_M)  # outward probes for the water edge
@@ -156,7 +157,6 @@ class Water:
     segment (coastline, polygon outlines, then strip banks)."""
 
     def __init__(self, features: list[dict], lat0: float, lng0: float, convert=None):
-        from .water import AREA, COASTLINE, RIVER_LINE
         convert = convert or (lambda a, b: to_local(a, b, lat0, lng0))
         self.coast: list[tuple] = []  # (ax, ay, bx, by, kind, left_turn_at_a, left_turn_at_b)
         self.polys: list[tuple] = []  # (outers, inners, kind, bbox)
@@ -213,6 +213,8 @@ class Water:
         # where each segment of `all` came from (the record's water_source)
         self.all_source = [COASTLINE] * len(self.coast) + [AREA] * len(outline) \
             + [RIVER_LINE] * len(bank_segs)
+        # the coastline and area outlines alone, in the same order as `all`
+        self.solid = Segments([c[:5] for c in self.coast] + outline)
 
     def empty(self) -> bool:
         return not self.all.segs
@@ -253,7 +255,6 @@ class Water:
     def at_source(self, x: float, y: float, reach: float = 600.0) -> tuple[str, str] | None:
         """(water kind, water source) when the point is in the water. A water
         polygon or the sea wins over a river-line strip."""
-        from .water import AREA, COASTLINE, RIVER_LINE
         kind = self.polygon_at(x, y)
         if kind:
             return kind, AREA
@@ -340,7 +341,6 @@ def water_edge(parts_ll: list, features: list[dict], lat0: float, lng0: float,
 
     edge_ll: list[list[list[float]]] = []
     edge_segs: list[tuple] = []
-    by_kind: dict[str, float] = {}
     by_source: dict[tuple[str, str], float] = {}
     over: list[tuple] = []
     length = 0.0
@@ -397,7 +397,6 @@ def water_edge(parts_ll: list, features: list[dict], lat0: float, lng0: float,
                         (ax, ay), (bx, by) = ring[k], ring[k + 1]
                         seg = math.hypot(bx - ax, by - ay)
                         length += seg
-                        by_kind[flags[k]] = by_kind.get(flags[k], 0.0) + seg
                         key = (flags[k], sources[k])
                         by_source[key] = by_source.get(key, 0.0) + seg
                         edge_segs.append((ax, ay, bx, by, flags[k]))
@@ -405,14 +404,27 @@ def water_edge(parts_ll: list, features: list[dict], lat0: float, lng0: float,
            "length_m": round(length, 1), "kind": None, "seaward": None,
            "orientation": "outline", "features": features, "override": over,
            "edge_segments": edge_segs, "source": None}
-    if by_kind:
-        out["kind"] = max(sorted(by_kind), key=by_kind.get)
+    if by_source:
+        # the kind with the longest edge, but the coastline and areas win over a
+        # river line: a creek drawn across a sea beach must not outvote the sea
+        pool = {k: v for k, v in by_source.items() if k[1] != RIVER_LINE} or by_source
+        kinds: dict[str, float] = {}
+        for (kind, _), v in pool.items():
+            kinds[kind] = kinds.get(kind, 0.0) + v
+        out["kind"] = max(sorted(kinds), key=kinds.get)
         # where the winning kind's water came from, by length
-        mine = sorted(k for k in by_source if k[0] == out["kind"])
-        out["source"] = max(mine, key=by_source.get)[1]
+        mine = sorted(k for k in pool if k[0] == out["kind"])
+        out["source"] = max(mine, key=pool.get)[1]
     pts = [p for o, i in parts for r in o for p in r[:-1]]
     cx = sum(p[0] for p in pts) / len(pts)
     cy = sum(p[1] for p in pts) / len(pts)
+    if out["source"] == RIVER_LINE and not over:
+        # only a river line meets the outline, but a coastline or area lies just
+        # beyond the probes: the beach is that water's (a sea beach at a creek mouth)
+        near = min((water.solid.nearest(x, y, NEAR_M) for x, y in pts), default=(math.inf, -1))
+        if near[1] >= 0:
+            out["kind"] = water.solid.segs[near[1]][4]
+            out["source"] = water.all_source[near[1]]  # solid's order matches all's
     if over:
         # an override edge: the water is on its side away from the beach's centre
         sx = sy = 0.0
@@ -432,15 +444,19 @@ def water_edge(parts_ll: list, features: list[dict], lat0: float, lng0: float,
     if total and math.hypot(sx, sy) >= AMBIGUOUS * total:
         out["seaward"] = (sx, sy)
         out["orientation"] = "water"
-    # no water close by, or no clear side: toward the nearest water
-    best = (math.inf, -1, None)
-    from .water import SEARCH_M
-    for x, y in pts + [(cx, cy)]:
-        d, k = water.all.nearest(x, y, SEARCH_M)
-        if d < best[0]:
-            best = (d, k, (x, y))
+    # no water close by, or no clear side: toward the nearest coastline or area
+    # within reach, else the nearest river line (a stream drawn over the sand of
+    # a sea beach is nearer than the sea, but the beach is still the sea's)
+    for index in (water.solid, water.all):
+        best = (math.inf, -1, None)
+        for x, y in pts + [(cx, cy)]:
+            d, k = index.nearest(x, y, SEARCH_M)
+            if d < best[0]:
+                best = (d, k, (x, y))
+        if best[1] >= 0:
+            break
     if best[1] >= 0:
-        ax, ay, bx, by, kind = water.all.segs[best[1]]
+        ax, ay, bx, by, kind = index.segs[best[1]]
         if out["kind"] is None:
             out["kind"] = kind
             out["source"] = water.all_source[best[1]]

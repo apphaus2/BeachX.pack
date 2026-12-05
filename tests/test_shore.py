@@ -158,6 +158,40 @@ class ShoreTests(unittest.TestCase):
         self.assertEqual(both["water"]["source"], "coastline")
         self.assertEqual(both["grid"]["anchor"], sea["grid"]["anchor"])
 
+    def test_creek_along_a_sea_beach_does_not_outvote_the_sea(self):
+        """A creek beside the whole length of a beach meets more of its outline
+        than the sea at one end does; the coastline still wins (Caspar Headlands)."""
+        beach = way(1, rect(100, 30, 0), {"natural": "beach"})  # north 50 to south 50
+        coast = coastline(5, [(-500, -53), (500, -53)])  # running east: land to the north
+        creek = coastline(8, [(20, -60), (20, 300)], {"waterway": "stream"})  # 17.5 to 22.5 m east
+        shp = build(beach, [coast, creek])
+        self.assertEqual((shp["water"]["kind"], shp["water"]["source"]), ("sea", "coastline"))
+
+    def test_creek_mouth_beach_short_of_the_coastline_is_sea(self):
+        """Only a creek meets the outline, but the coastline lies 30 m past the
+        sand, beyond the probes and within NEAR_M: the beach is the sea's (Jones
+        Beach, Wages Creek Beach). With the coastline 300 m off it stays a river."""
+        beach = way(1, rect(100, 30, 0), {"natural": "beach"})
+        creek = coastline(8, [(20, -90), (20, 300)], {"waterway": "stream"})
+        near = build(beach, [coastline(5, [(-500, -80), (500, -80)]), creek])
+        self.assertEqual((near["water"]["kind"], near["water"]["source"]), ("sea", "coastline"))
+        far = build(beach, [coastline(5, [(-500, -350), (500, -350)]), creek])
+        self.assertEqual((far["water"]["kind"], far["water"]["source"]), ("river", "river_line"))
+
+    def test_stream_over_the_sand_does_not_outvote_a_sea_out_of_reach(self):
+        """No outline meets water, so the kind comes from the nearest water; a
+        stream drawn inside the beach is nearer than the coastline 150 m off, but
+        the beach is the sea's (Manhattan Beach)."""
+        beach = way(1, rect(100, 30, 0), {"natural": "beach"})
+        coast = coastline(5, [(-500, -200), (500, -200)])  # land to the north
+        creek = coastline(8, [(0, -10), (0, 10)], {"waterway": "stream"})
+        shp = build(beach, [coast, creek])
+        self.assertEqual((shp["water"]["kind"], shp["water"]["source"]), ("sea", "coastline"))
+        heading = shp["grid"]["anchor"]["heading_degrees"]
+        self.assertLess(min(heading, 360 - heading), 10)  # y up the beach, away from the sea
+        alone = build(beach, [creek])
+        self.assertEqual((alone["water"]["kind"], alone["water"]["source"]), ("river", "river_line"))
+
     def test_water_without_river_lines_hashes_and_builds_as_before(self):
         from beachx_pack.hashing import element_hash, sha256
         beach = way(1, rect(200, 40, 30), {"natural": "beach"})

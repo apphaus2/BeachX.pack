@@ -250,7 +250,7 @@ def place(tags: dict, lat: float, lon: float, codes: set, tiles_of: list[dict],
 GREAT_LAKES = "great_lakes"
 DERIVE_KEY = (f"tol={SIMPLIFY_TOLERANCE_M}|cell={gridlib.CELL_SIZE_M}|dec={COORD_DECIMALS}"
               f"|edge={shore.EDGE_TOL_M}|water={waterlib.SEARCH_M}|near={shore.NEAR_M}|y=up|side=water|edge=outside"
-              f"|lines={'/'.join(f'{k}{v:g}' for k, v in sorted(waterlib.LINE_WIDTH_M.items()))}")
+              f"|lines_yield=2|lines={'/'.join(f'{k}{v:g}' for k, v in sorted(waterlib.LINE_WIDTH_M.items()))}")
 
 
 def core_fields(el: dict, tags: dict, lat: float, lon: float, bbox, where: tuple) -> dict:
