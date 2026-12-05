@@ -118,22 +118,18 @@ class InlandStationTests(unittest.TestCase):
         return t.fresh(self.raw, recs), b.fresh(self.raw, recs)
 
     def test_kansas_lake_and_unknown_water_take_no_station(self):
-        recs = [{"id": "lake", "latitude": 39.25, "longitude": -96.9, "water_kind": "lake",
-                 "_regions": {"inland"}},
-                {"id": "dry", "latitude": 38.8, "longitude": -97.6, "water_kind": None,
-                 "_regions": {"inland"}}]
+        recs = [{"id": "lake", "latitude": 39.25, "longitude": -96.9, "water_kind": "lake"},
+                {"id": "dry", "latitude": 38.8, "longitude": -97.6, "water_kind": None}]
         tide, buoy = self.fresh(recs)
         for rid in ("lake", "dry"):
             self.assertIsNone(tide[rid]["tide_station_id"])
             self.assertIsNone(buoy[rid]["wave_buoy_id"])
 
     def test_sea_and_near_unknown_water_keep_their_station(self):
-        recs = [{"id": "sea", "latitude": 29.0, "longitude": -96.0, "water_kind": "sea",
-                 "_regions": {"gulf"}},
-                {"id": "near", "latitude": 29.28, "longitude": -94.82, "water_kind": None,
-                 "_regions": {"gulf"}},
+        recs = [{"id": "sea", "latitude": 29.0, "longitude": -96.0, "water_kind": "sea"},
+                {"id": "near", "latitude": 29.28, "longitude": -94.82, "water_kind": None},
                 {"id": "lakeside", "latitude": 42.9, "longitude": -87.85, "water_kind": "lake",
-                 "_regions": {"great_lakes"}}]
+                 "great_lakes": True}]
         tide, buoy = self.fresh(recs)
         self.assertEqual(tide["sea"]["tide_station_id"], "8771450")
         self.assertEqual(tide["near"]["tide_station_id"], "8771450")
@@ -145,10 +141,8 @@ class InlandStationTests(unittest.TestCase):
         # Kansas: no buoy within 100 km of any beach, so the waves pull writes
         # nothing; every beach must still get the lake or sea default.
         from beachx_pack.sources import waves
-        recs = [{"id": "lake", "latitude": 39.25, "longitude": -96.9, "water_kind": "lake",
-                 "_regions": {"inland"}},
-                {"id": "dry", "latitude": 38.8, "longitude": -97.6, "water_kind": None,
-                 "_regions": {"inland"}}]
+        recs = [{"id": "lake", "latitude": 39.25, "longitude": -96.9, "water_kind": "lake"},
+                {"id": "dry", "latitude": 38.8, "longitude": -97.6, "water_kind": None}]
         got = waves.fresh(self.raw, recs)
         self.assertEqual(got["lake"]["wave_margin_m"], waves.DEFAULT_LAKE_M)
         self.assertEqual(got["dry"]["wave_margin_m"], waves.DEFAULT_SEA_M)
@@ -156,3 +150,46 @@ class InlandStationTests(unittest.TestCase):
         import shutil
         shutil.rmtree(self.raw / "buoys")
         self.assertIsNone(waves.fresh(self.raw, recs))  # stations not pulled this run
+
+    def test_inland_lake_in_a_great_lakes_tile_is_an_ordinary_lake(self):
+        # Ohio's Portage Lakes sit in a Great Lakes tile: their water is an OSM lake
+        # polygon, not the coastline that maps the Great Lakes shore.
+        from beachx_pack import normalize
+        from tests.fixtures import marker, rect, tile, way
+        from tests.test_shore import along, coastline
+
+        def shape(water):
+            beach = way(1, rect(100, 30, 0), {"natural": "beach"})
+            t = tile("OH_A", [beach, marker("US", ["way/1"]), marker("US-OH", ["way/1"])], "OH")
+            w = tile("OH_A", water, "OH")
+            w["tile"]["region"] = "great_lakes"
+            geo, _ = normalize.geometry_blocks([t], {}, water_tiles=[w])
+            return geo["beach_osm_w1"]["data"]["shape"]["water"]
+
+        shore_water = shape([coastline(5, [along(0, -150, -15), along(0, 150, -15)])])
+        self.assertEqual((shore_water["kind"], shore_water["great_lakes"]), ("lake", True))
+        corners = [along(0, -80, 15), along(0, 80, 15), along(0, 80, 300), along(0, -80, 300)]
+        lake = coastline(6, corners + corners[:1], {"natural": "water"})
+        inland_water = shape([lake])
+        self.assertEqual((inland_water["kind"], inland_water["great_lakes"]), ("lake", False))
+
+    def test_great_lakes_buoy_and_margin_only_on_the_great_lakes_shore(self):
+        from beachx_pack.sources import waves
+        (self.raw / waves.NAME).mkdir()
+        (self.raw / waves.NAME / "45007.json").write_text(json.dumps({"result": {
+            "url": "https://www.ndbc.noaa.gov/data/historical/stdmet/45007h2025.txt.gz",
+            "median_m": 0.6}}))
+        recs = [{"id": "shore", "latitude": 42.9, "longitude": -87.85, "water_kind": "lake",
+                 "great_lakes": True},
+                {"id": "inland", "latitude": 42.9, "longitude": -87.95, "water_kind": "lake",
+                 "great_lakes": False}]
+        tide, buoy = self.fresh(recs)
+        got = waves.fresh(self.raw, recs)
+        self.assertIsNone(tide["shore"]["tide_station_id"])
+        self.assertEqual(buoy["shore"]["wave_buoy_id"], "45007")
+        self.assertEqual(got["shore"]["wave_margin_m"], 0.3)  # half the 0.6 m median
+        self.assertEqual(got["shore"]["wave_margin_source"], "NDBC 45007 median WVHT 2025")
+        self.assertIsNone(tide["inland"]["tide_station_id"])
+        self.assertIsNone(buoy["inland"]["wave_buoy_id"])  # the buoy is within 100 km
+        self.assertEqual(got["inland"]["wave_margin_m"], waves.DEFAULT_LAKE_M)
+        self.assertEqual(got["inland"]["wave_margin_source"], "default")

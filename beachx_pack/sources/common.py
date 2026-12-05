@@ -144,8 +144,9 @@ SEA_REACH_KM = 100.0  # a beach of unknown water takes a sea station only this c
 def takes_sea_station(rec: dict, distance_km: float, *, great_lakes_ok: bool = False) -> bool:
     """Whether a tide station or buoy at `distance_km` describes this beach's
     water. A sea beach takes the nearest one at any distance. A lake or river
-    beach takes none (a Great Lakes beach may take a Great Lakes buoy when
-    `great_lakes_ok`). A beach with no water within 500 m (water_kind None)
+    beach takes none (a beach on the Great Lakes shore, `great_lakes`, may take
+    a Great Lakes buoy when `great_lakes_ok`; an inland lake in a Great Lakes
+    tile may not). A beach with no water within 500 m (water_kind None)
     takes one only within SEA_REACH_KM, the reach the wave margin uses, so an
     inland beach is never tied to a station on a coast hundreds of km away."""
     kind = rec.get("water_kind")
@@ -153,7 +154,7 @@ def takes_sea_station(rec: dict, distance_km: float, *, great_lakes_ok: bool = F
         return True
     if kind is None:
         return distance_km <= SEA_REACH_KM
-    return great_lakes_ok and "great_lakes" in (rec.get("_regions") or ())
+    return great_lakes_ok and bool(rec.get("great_lakes"))
 
 
 class Nearest:

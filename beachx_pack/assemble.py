@@ -14,7 +14,6 @@ from .blocks import BLOCKS, BY_NAME, read_statuses
 from .hashing import sha256
 from .score import score, tier
 from .sources import MODULES
-from .tiles import TILES
 from .files import listed
 
 SHAPE_FIELDS = ("area_m2", "has_boundary", "boundary_points", "has_grid", "cell_count")
@@ -87,6 +86,7 @@ def assemble(raw_dir: Path, run_date: str, cached: dict[str, dict], *, light: bo
         rec.update(area_m2=shp.get("area_m2"), has_boundary=b is not None,
                    boundary_points=b["point_count"] if b else None, has_grid=g is not None,
                    cell_count=g["cell_count"] if g else None, water_kind=w.get("kind"),
+                   great_lakes=bool(w.get("great_lakes")),
                    water_edge_m=w.get("edge_m"), orientation=w.get("orientation"))
         rec["_point"] = normalize.lookup_point(rec, b)
         if keep is not None:
@@ -147,9 +147,6 @@ def assemble(raw_dir: Path, run_date: str, cached: dict[str, dict], *, light: bo
                        has_surf_spot=counts.get("surf_spot", 0) > 0)
 
     # source blocks, in table order; sources inside a block in their listed order
-    regions = {t.id: t.region for t in TILES}
-    for rec in records:
-        rec["_regions"] = {regions.get(t, "inland") for t in rec["tiles"]}
     for block in BLOCKS[2:]:
         if block.name == "terrain":
             continue  # below: heights travel with the fields

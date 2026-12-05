@@ -165,8 +165,9 @@ def shape(el: dict, lat0: float, lng0: float, light: bool = False,
         return out
     found = shore.water_edge(simplified, water or [], lat0, lng0, water_override)
     boundary["water_edge"] = found["edge"]
-    out["water"] = {"kind": found["kind"], "edge_m": found["length_m"],
-                    "orientation": found["orientation"]}
+    great_lakes = found["kind"] == GREAT_LAKES
+    out["water"] = {"kind": "lake" if great_lakes else found["kind"], "great_lakes": great_lakes,
+                    "edge_m": found["length_m"], "orientation": found["orientation"]}
     heading = shore.heading_from(found["seaward"], None) if found["seaward"] else None
     grid = gridlib.build_grid(s_out, s_in, simplified if len(simplified) > 1 else None, heading)
     if grid:
@@ -242,6 +243,10 @@ def place(tags: dict, lat: float, lon: float, codes: set, tiles_of: list[dict],
     return (primary if primary in boxed else boxed[0]), "bbox", country
 
 
+# The water kind, inside the build only, of the Great Lakes shore: OSM natural=coastline
+# in a Great Lakes tile, and water opening onto it. The beach's water_kind is `lake`
+# with `great_lakes` true.
+GREAT_LAKES = "great_lakes"
 DERIVE_KEY = (f"tol={SIMPLIFY_TOLERANCE_M}|cell={gridlib.CELL_SIZE_M}|dec={COORD_DECIMALS}"
               f"|edge={shore.EDGE_TOL_M}|water={waterlib.SEARCH_M}|near={shore.NEAR_M}|y=up|side=water|edge=outside")
 
@@ -354,15 +359,19 @@ class WaterIndex:
                 seen.add(key)
                 kind = waterlib.kind_of(el.get("tags", {}))
                 if kind == "sea" and region == "great_lakes":
-                    kind = "lake"  # the Great Lakes are mapped with coastline
+                    kind = "lake"  # no sea in a Great Lakes tile
                 f = shore.feature(el, kind) if kind else None
                 if not f:
                     continue
-                f["great_lakes"] = region == "great_lakes"
+                f["great_lakes_tile"] = region == "great_lakes"
                 f["key"] = f"{el['type']}/{el['id']}"
                 f["hash"] = el.get("source_hash") or element_hash(el)
                 f["bbox"] = shore._bbox(f["lines"])
                 f["coastline"] = el.get("tags", {}).get("natural") == "coastline"
+                if f["coastline"] and f["great_lakes_tile"]:
+                    # the Great Lakes are the only coastline in a Great Lakes tile; an
+                    # inland lake polygon there stays an ordinary lake
+                    f["kind"] = GREAT_LAKES
                 self.features.append(f)
         self._open_to_sea()
         for i, f in enumerate(self.features):
@@ -374,7 +383,8 @@ class WaterIndex:
     def _open_to_sea(self) -> None:
         """A lake or river polygon whose outline comes within
         water.OPENS_TO_SEA_M of the coastline opens to the sea: its water is
-        tidal, so it counts as sea (a lagoon, a harbour, a river mouth)."""
+        tidal, so it counts as sea (a lagoon, a harbour, a river mouth). In a
+        Great Lakes tile it opens to a Great Lake instead and counts as one."""
         step = 0.001
         coast: dict[tuple[int, int], list] = {}
         for f in self.features:
@@ -393,7 +403,7 @@ class WaterIndex:
                 continue
             for line in f["lines"]:
                 if any(self._near_coast(coast, lat, lng, step) for lat, lng in line):
-                    f["kind"] = "sea" if f["kind"] != "lake" or not f["great_lakes"] else "lake"
+                    f["kind"] = GREAT_LAKES if f["great_lakes_tile"] else "sea"
                     f["opens_to_sea"] = True
                     break
 

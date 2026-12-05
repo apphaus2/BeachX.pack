@@ -161,7 +161,7 @@ def fresh(raw_dir: Path, records: list[dict]) -> dict[str, dict] | None:
     out = {}
     for r in records:
         kind = r.get("water_kind")
-        on_sea = kind in (None, "sea") or "great_lakes" in (r.get("_regions") or ())
+        on_sea = kind in (None, "sea") or bool(r.get("great_lakes"))
         result, bid = None, None
         if on_sea:
             for _, cand in near.get(r["id"], []):

@@ -73,6 +73,7 @@ def load(pack_dir: Path) -> tuple[dict[str, dict], dict | None]:
                           "grid": grids.get(rid), "light": False, "derive": derive,
                           "note": "reused",
                           "water": {"kind": rec.get("water_kind"),
+                                    "great_lakes": rec.get("great_lakes"),
                                     "edge_m": rec.get("water_edge_m"),
                                     "orientation": rec.get("orientation")}},
                 "tiles": rec.get("tiles") or []}}
