@@ -146,7 +146,7 @@ def summarize(payload: dict, kind: str = "osm") -> str:
 
 
 def fetch_tile(tile: Tile, raw_dir: Path, endpoints: list[str], kind: str = "osm",
-               log=print) -> dict:
+               log=print, force: bool = False) -> dict:
     query = query_for(tile, kind)
     started = time.time()
     suspect = None
@@ -178,7 +178,7 @@ def fetch_tile(tile: Tile, raw_dir: Path, endpoints: list[str], kind: str = "osm
             url, response, _ = subbox.fetch(
                 tile, raw_dir, endpoints, kind,
                 lambda b: query_for(replace(tile, south=b[0], west=b[1], north=b[2], east=b[3]),
-                                    kind), log=log)
+                                    kind), log=log, force=force)
         else:
             url, response = request_json(endpoints, data={"data": query},
                                          validate=check_canary, log=log)
@@ -259,7 +259,7 @@ def pull_tiles(tiles: list[Tile], raw_dir: Path, *, kinds: tuple[str, ...] = KIN
             st["calls"] += 1
             started = time.time()
             try:
-                payload = fetch_tile(tile, raw_dir, endpoints, kind, log=log)
+                payload = fetch_tile(tile, raw_dir, endpoints, kind, log=log, force=force)
             except FetchError as err:
                 st["errors"] += 1
                 st["failed_tiles"].append(tile.id)

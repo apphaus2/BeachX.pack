@@ -21,6 +21,9 @@ cell's beaches as the server counts them must be at least CANARY_SHARE of
 the beaches on disk whose centre lies in the cell. Each cell's answer is
 kept in raw/<st>/<run-month>/<kind>/_parts/<tile>/ as it arrives, and the
 tile file is the merge: elements deduplicated by type and id, counts summed.
+A kept cell is used again as it is, except under --force, where it is used
+only when the query it stored is the one that would be sent now (the kind's
+query or the tile's beaches changed: asked again).
 """
 
 from __future__ import annotations
@@ -209,11 +212,13 @@ def part_path(raw_dir: Path, kind: str, tile_id: str, box: Box) -> Path:
     return raw_dir / kind / "_parts" / tile_id / f"{box[0]:g}_{box[1]:g}.json"
 
 
-def fetch(tile, raw_dir: Path, endpoints: list[str], kind: str, query_for, log=print
-          ) -> tuple[str | None, dict, int]:
+def fetch(tile, raw_dir: Path, endpoints: list[str], kind: str, query_for, log=print,
+          force: bool = False) -> tuple[str | None, dict, int]:
     """(last endpoint, merged response, number of parts) for one tile, each
     part fetched once and kept, so a killed pull resumes from the last part.
-    `query_for(bbox)` is the kind's own `around` query for a box."""
+    `query_for(bbox)` is the kind's own `around` query for a box. Without
+    `force` a kept part is always used (a month on disk builds offline);
+    with it, only a part whose stored `query` equals today's query is."""
     beach_file = raw_dir / "osm" / f"{tile.id}.json"
     beaches = json.loads(beach_file.read_text(encoding="utf-8"))["response"].get("elements", [])
     todo = parts(tile.bbox, beaches)
@@ -221,16 +226,18 @@ def fetch(tile, raw_dir: Path, endpoints: list[str], kind: str, query_for, log=p
     fetched = 0
     for k, (box, boxes, expected) in enumerate(todo, 1):
         path = part_path(raw_dir, kind, tile.id, box)
+        query = bbox_query(query_for(box), boxes)
         if path.exists():
             payload = json.loads(path.read_text(encoding="utf-8"))
-            responses.append(payload["response"])
-            url = payload.get("endpoint") or url
-            continue
+            if not force or payload.get("query") == query:
+                responses.append(payload["response"])
+                url = payload.get("endpoint") or url
+                continue
+            log(f"    {tile.id} {kind} part {k}/{len(todo)} {box}: query changed, asking again")
         if fetched:
             time.sleep(SLEEP_BETWEEN_PARTS)
         fetched += 1
         started = time.time()
-        query = bbox_query(query_for(box), boxes)
         url, response = request_json(endpoints, data={"data": query},
                                      validate=count_check(expected), log=log)
         payload = {"bbox": list(box), "endpoint": url, "seconds": round(time.time() - started, 1),

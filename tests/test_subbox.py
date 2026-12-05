@@ -144,6 +144,57 @@ class FetchTests(unittest.TestCase):
             self.assertTrue(json.loads(overpass.tile_path(raw, t, "osm_nearby").read_text()))
             overpass.summarize(payload, "osm_nearby")
 
+    def test_force_asks_again_only_the_parts_whose_query_changed(self):
+        t = TILE
+        with tempfile.TemporaryDirectory() as tmp:
+            raw = Path(tmp)
+            overpass.write_payload(overpass.tile_path(raw, t, "osm"), {"response": {"elements": [
+                {"type": "node", "id": 1, "lat": 32.71, "lon": -117.24},
+                {"type": "node", "id": 2, "lat": 33.9, "lon": -118.9}]}})
+            asked = []
+
+            def answer(urls, data=None, validate=None, log=None, **_):
+                asked.append(data["data"])
+                resp = {"elements": [{"type": "node", "id": 100 + len(asked), "tags": {},
+                                      "lat": 32.7, "lon": -117.2}, count(1, 0, 0), count(1, 0, 0)]}
+                validate(resp)
+                return urls[0], resp
+
+            def pull(force):
+                return overpass.fetch_tile(t, raw, ["https://example"], "osm_water",
+                                           log=lambda *_: None, force=force)
+
+            with mock.patch.object(subbox, "request_json", side_effect=answer), \
+                    mock.patch.object(subbox, "SLEEP_BETWEEN_PARTS", 0):
+                pull(False)
+                self.assertEqual(len(asked), 2)
+                parts = sorted((raw / "osm_water" / "_parts" / t.id).glob("*.json"))
+                self.assertEqual(len(parts), 2)
+                current = [json.loads(p.read_text())["query"] for p in parts]
+                # the second part was asked with an older water query
+                old = json.loads(parts[1].read_text())
+                old["query"] = old["query"].replace('way["waterway"', 'way["old"')
+                self.assertNotEqual(old["query"], current[1])
+                parts[1].write_text(json.dumps(old))
+
+                pull(False)  # without --force nothing kept is asked again
+                self.assertEqual(len(asked), 2)
+
+                pull(True)  # with --force only the part whose query differs is
+                self.assertEqual(asked[2:], [current[1]])
+                self.assertEqual(json.loads(parts[1].read_text())["query"], current[1])
+
+                pull(True)  # a --force re-run resumes: every part matches now
+                self.assertEqual(len(asked), 3)
+
+                stale = json.loads(parts[0].read_text())  # a part kept before queries were
+                del stale["query"]
+                parts[0].write_text(json.dumps(stale))
+                pull(False)
+                self.assertEqual(len(asked), 3)
+                pull(True)
+                self.assertEqual(asked[3:], [current[0]])
+
 
 if __name__ == "__main__":
     unittest.main()
