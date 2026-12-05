@@ -59,7 +59,7 @@ def fresh(raw_dir: Path, records: list[dict]) -> dict[str, dict] | None:
     path = raw_dir / NAME / "station_table.json"
     if not path.exists():
         return None
-    buoys = parse(json.loads(path.read_text())["response"]["text"])
+    buoys = parse(json.loads(path.read_text(encoding="utf-8"))["response"]["text"])
     index = Nearest([(b["lat"], b["lon"], {"id": b["id"], "name": b["name"]}) for b in buoys])
     out = {}
     for r in records:

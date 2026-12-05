@@ -82,4 +82,4 @@ def fresh(raw_dir: Path, records: list[dict]) -> dict[str, dict] | None:
     path = raw_dir / NAME / "nearest.json"
     if not path.exists():
         return None
-    return json.loads(path.read_text())["beaches"]
+    return json.loads(path.read_text(encoding="utf-8"))["beaches"]

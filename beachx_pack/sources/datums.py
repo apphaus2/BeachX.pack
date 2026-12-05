@@ -68,14 +68,15 @@ def _stations(raw_dir: Path) -> dict[str, dict]:
     path = raw_dir / "tides" / "stations.json"
     if not path.exists():
         return {}
-    return {s["id"]: s for s in json.loads(path.read_text())["response"].get("stations", [])}
+    stations = json.loads(path.read_text(encoding="utf-8"))["response"].get("stations", [])
+    return {s["id"]: s for s in stations}
 
 
 def _fetch(raw_dir: Path, sid: str, force: bool, status: dict, log) -> dict | None:
     path = raw_dir / NAME / f"{sid}.json"
     if path.exists() and not force:
         status["cached"] += 1
-        return json.loads(path.read_text())["response"]
+        return json.loads(path.read_text(encoding="utf-8"))["response"]
     status["calls"] += 1
     url, data = request_json([URL.format(id=sid)], params={"units": "metric"}, timeout=60,
                              attempts=3, backoff=5, accept_status=frozenset({404}), log=log)
@@ -171,7 +172,8 @@ def fresh(raw_dir: Path, records: list[dict]) -> dict[str, dict] | None:
     def datums_of(sid: str) -> dict | None:
         if sid not in cache:
             path = folder / f"{sid}.json"
-            cache[sid] = values(json.loads(path.read_text())["response"]) if path.exists() else None
+            cache[sid] = (values(json.loads(path.read_text(encoding="utf-8"))["response"])
+                          if path.exists() else None)
         return cache[sid]
 
     out = {}

@@ -47,7 +47,8 @@ def load(pack_dir: Path) -> tuple[dict[str, dict], dict | None]:
     if not path.exists():
         return {}, None
     manifest_path = pack_dir / "manifest.json"
-    manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else None
+    manifest = (json.loads(manifest_path.read_text(encoding="utf-8"))
+                if manifest_path.exists() else None)
     derive = (manifest or {}).get("derive")
     boundaries, stored = _shapes(pack_dir, "boundaries"), _shapes(pack_dir, "grids")
     grids, records = {}, {}
@@ -58,7 +59,7 @@ def load(pack_dir: Path) -> tuple[dict[str, dict], dict | None]:
             grids[rid] = g  # an older format: its derive key differs, so it is recomputed
     nearby = _shapes(pack_dir, "nearby")
     out: dict[str, dict] = {}
-    for rec in json.loads(path.read_text()):
+    for rec in json.loads(path.read_text(encoding="utf-8")):
         rid, marks = rec["id"], rec.get("blocks") or {}
         blocks: dict[str, dict] = {}
         geo = marks.get("geometry")

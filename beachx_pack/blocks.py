@@ -111,7 +111,7 @@ def write_status(raw_dir: Path, source: str, status: dict) -> None:
     tmp = path.with_suffix(f".json.{os.getpid()}.tmp")  # atomic: the queues run side by side
     status = {"date": today_utc(), **status}  # the day this source last ran
     tmp.write_text(json.dumps({"source": source, "block": SOURCE_BLOCK[source], **status},
-                              indent=1) + "\n")
+                              indent=1) + "\n", encoding="utf-8", newline="\n")
     tmp.replace(path)
 
 
@@ -128,7 +128,7 @@ def run_date(raw_dir: Path) -> str:
 
 
 def read_statuses(raw_dir: Path) -> dict[str, dict]:
-    return {p.stem: json.loads(p.read_text())
+    return {p.stem: json.loads(p.read_text(encoding="utf-8"))
             for p in listed(status_dir(raw_dir), "*.json")}
 
 

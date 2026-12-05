@@ -267,14 +267,16 @@ def cmd_export(args: argparse.Namespace) -> int:
     if args.dart:
         named = [r for r in chosen if r["name"]]
         Path(args.dart).parent.mkdir(parents=True, exist_ok=True)
-        Path(args.dart).write_text(export.to_dart(named, run_date, args.class_name))
+        Path(args.dart).write_text(export.to_dart(named, run_date, args.class_name),
+                                   encoding="utf-8", newline="\n")
         print(f"wrote {args.dart}: {len(named)} {args.tier} beaches "
               f"({len(chosen) - len(named)} unnamed skipped)")
     if args.json:
         data = export.to_app_json(chosen, w.pack, boundaries=args.boundaries, grids=args.grids,
                                   nearby=args.nearby, run_date=run_date)
         Path(args.json).parent.mkdir(parents=True, exist_ok=True)
-        Path(args.json).write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
+        Path(args.json).write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")),
+                                   encoding="utf-8", newline="\n")
         print(f"wrote {args.json}: {len(chosen)} {args.tier} beaches")
     return 0
 
@@ -410,6 +412,9 @@ COMMANDS = {"pull": cmd_pull, "build": cmd_build, "run": cmd_run, "diff": cmd_di
 
 
 def main(argv: list[str] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):  # beach names are not cp1252 on a Windows console
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
     args = parser().parse_args(argv)
     try:
         return COMMANDS[args.command](args)

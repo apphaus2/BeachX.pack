@@ -281,7 +281,7 @@ def load_units(state: str, box, log=print) -> tuple[list[dict], str]:
     except (FetchError, zipfile.BadZipFile, OSError) as err:
         log(f"  {NAME}: state download failed ({err}); using the paged bulk export")
     path = _bulk_export(state, box, log)
-    return read_geojson(json.loads(path.read_text())), path.name
+    return read_geojson(json.loads(path.read_text(encoding="utf-8"))), path.name
 
 
 def pull(raw_dir: Path, records: list[dict], opts: dict, log=print) -> dict:
@@ -323,4 +323,4 @@ def fresh(raw_dir: Path, records: list[dict]) -> dict[str, dict] | None:
     path = raw_dir / NAME / "lookup.json"
     if not path.exists():
         return None
-    return json.loads(path.read_text())["beaches"]
+    return json.loads(path.read_text(encoding="utf-8"))["beaches"]

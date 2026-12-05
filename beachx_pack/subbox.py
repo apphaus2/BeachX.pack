@@ -215,14 +215,14 @@ def fetch(tile, raw_dir: Path, endpoints: list[str], kind: str, query_for, log=p
     part fetched once and kept, so a killed pull resumes from the last part.
     `query_for(bbox)` is the kind's own `around` query for a box."""
     beach_file = raw_dir / "osm" / f"{tile.id}.json"
-    beaches = json.loads(beach_file.read_text())["response"].get("elements", [])
+    beaches = json.loads(beach_file.read_text(encoding="utf-8"))["response"].get("elements", [])
     todo = parts(tile.bbox, beaches)
     responses, url = [], None
     fetched = 0
     for k, (box, boxes, expected) in enumerate(todo, 1):
         path = part_path(raw_dir, kind, tile.id, box)
         if path.exists():
-            payload = json.loads(path.read_text())
+            payload = json.loads(path.read_text(encoding="utf-8"))
             responses.append(payload["response"])
             url = payload.get("endpoint") or url
             continue
@@ -237,7 +237,7 @@ def fetch(tile, raw_dir: Path, endpoints: list[str], kind: str, query_for, log=p
                    "expected_beaches": expected, "query": query, "response": response}
         path.parent.mkdir(parents=True, exist_ok=True)
         tmp = path.with_suffix(".json.tmp")
-        tmp.write_text(json.dumps(payload, ensure_ascii=False))
+        tmp.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8", newline="\n")
         tmp.replace(path)
         responses.append(response)
         log(f"    {tile.id} {kind} part {k}/{len(todo)} {box}: "

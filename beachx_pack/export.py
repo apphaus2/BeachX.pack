@@ -39,14 +39,15 @@ def write_lines_json(path: Path, items: list[dict]) -> None:
     """A JSON array with one record per line: valid JSON that diffs well in git."""
     path.parent.mkdir(parents=True, exist_ok=True)
     lines = [json.dumps(item, ensure_ascii=False, separators=(",", ":")) for item in items]
-    path.write_text("[\n" + ",\n".join(lines) + "\n]\n" if lines else "[]\n")
+    path.write_text("[\n" + ",\n".join(lines) + "\n]\n" if lines else "[]\n",
+                    encoding="utf-8", newline="\n")
 
 
 def write_keyed_json(path: Path, mapping: dict) -> None:
     """A JSON object, one key per line, keys sorted."""
     lines = [f"{json.dumps(k)}:{json.dumps(mapping[k], ensure_ascii=False, separators=(',', ':'))}"
              for k in sorted(mapping)]
-    path.write_text("{\n" + ",\n".join(lines) + "\n}\n")
+    path.write_text("{\n" + ",\n".join(lines) + "\n}\n", encoding="utf-8", newline="\n")
 
 
 def write_csv(path: Path, records: list[dict]) -> None:
@@ -155,7 +156,8 @@ def write_pack(pack_dir: Path, records: list[dict], extras: dict, man: dict) -> 
     write_shapes(pack_dir, records, extras)
     man["files"] = {"beaches": "beaches.json", "csv": "beaches.csv",
                     **{sub: f"{sub}.json" for sub in SHAPE_DIRS}}
-    (pack_dir / "manifest.json").write_text(json.dumps(man, indent=2, ensure_ascii=False) + "\n")
+    (pack_dir / "manifest.json").write_text(json.dumps(man, indent=2, ensure_ascii=False) + "\n",
+                                            encoding="utf-8", newline="\n")
 
 
 def update_index(pack_root: Path, man: dict) -> dict:
@@ -163,7 +165,7 @@ def update_index(pack_root: Path, man: dict) -> dict:
     (other states are built by other runs). Written atomically."""
     import os
     path = pack_root / "index.json"
-    index = json.loads(path.read_text()) if path.exists() else {}
+    index = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     entries = {(s["country"], s["state"]): s for s in index.get("states", [])}
     country, state = man["country"].lower(), man["state"].lower()
     entries[(country, state)] = {
@@ -175,28 +177,29 @@ def update_index(pack_root: Path, man: dict) -> dict:
            "attribution": "© OpenStreetMap contributors (ODbL-1.0)",
            "states": [entries[k] for k in sorted(entries)]}
     tmp = path.with_suffix(f".json.{os.getpid()}.tmp")
-    tmp.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
+    tmp.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n",
+                   encoding="utf-8", newline="\n")
     tmp.replace(path)
     return out
 
 
 def load_pack(pack_dir: Path) -> list[dict]:
-    return json.loads((pack_dir / "beaches.json").read_text())
+    return json.loads((pack_dir / "beaches.json").read_text(encoding="utf-8"))
 
 
 def load_manifest(pack_dir: Path) -> dict | None:
     path = pack_dir / "manifest.json"
-    return json.loads(path.read_text()) if path.exists() else None
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
 def load_shapes(pack_dir: Path, sub: str) -> dict:
     """<sub>.json beside beaches.json, or the older <sub>/<STATE>.json files."""
     single = pack_dir / f"{sub}.json"
     if single.exists():
-        return json.loads(single.read_text())
+        return json.loads(single.read_text(encoding="utf-8"))
     out: dict = {}
     for path in listed(pack_dir / sub, "*.json"):
-        out.update(json.loads(path.read_text()))
+        out.update(json.loads(path.read_text(encoding="utf-8")))
     return out
 
 

@@ -50,7 +50,7 @@ def validate(data: dict) -> dict:
 
 
 def load(path: Path) -> dict:
-    return validate(json.loads(path.read_text())) if path.exists() else {}
+    return validate(json.loads(path.read_text(encoding="utf-8"))) if path.exists() else {}
 
 
 def apply_name(rec: dict, ov: dict | None) -> None:

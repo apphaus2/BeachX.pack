@@ -88,7 +88,9 @@ def _text(url: str) -> str | None:
 def _buoys(raw_dir: Path) -> list[dict]:
     from . import buoys
     path = raw_dir / buoys.NAME / "station_table.json"
-    return buoys.parse(json.loads(path.read_text())["response"]["text"]) if path.exists() else []
+    if not path.exists():
+        return []
+    return buoys.parse(json.loads(path.read_text(encoding="utf-8"))["response"]["text"])
 
 
 def candidates(raw_dir: Path, records: list[dict]) -> dict[str, list[tuple[float, str]]]:
@@ -153,7 +155,8 @@ def fresh(raw_dir: Path, records: list[dict]) -> dict[str, dict] | None:
         return None  # the stations block was not pulled in this run
     # No folder with a buoy table means no beach had a buoy within MAX_KM (an
     # inland state): every beach still gets its default margin.
-    results = {p.stem: json.loads(p.read_text())["result"] for p in listed(folder, "*.json")}
+    results = {p.stem: json.loads(p.read_text(encoding="utf-8"))["result"]
+               for p in listed(folder, "*.json")}
     near = candidates(raw_dir, records)
     out = {}
     for r in records:

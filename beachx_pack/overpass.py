@@ -202,7 +202,7 @@ def fetch_tile(tile: Tile, raw_dir: Path, endpoints: list[str], kind: str = "osm
 def write_payload(path: Path, payload: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".json.tmp")
-    tmp.write_text(json.dumps(payload, ensure_ascii=False))
+    tmp.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8", newline="\n")
     tmp.replace(path)  # atomic: a killed run never leaves a half tile
 
 
@@ -211,7 +211,7 @@ def beach_count(raw_dir: Path, tile: Tile) -> int | None:
     path = tile_path(raw_dir, tile, "osm")
     if not path.exists():
         return None
-    els = json.loads(path.read_text())["response"].get("elements", [])
+    els = json.loads(path.read_text(encoding="utf-8"))["response"].get("elements", [])
     return sum(1 for e in els if e.get("type") in ("node", "way", "relation"))
 
 
@@ -243,7 +243,8 @@ def pull_tiles(tiles: list[Tile], raw_dir: Path, *, kinds: tuple[str, ...] = KIN
             prefix = f"[{i:{width}d}/{len(tiles)}] {tile.id:<18} {tag}"
             if path.exists() and not force:
                 st["cached"] += 1
-                log(f"{prefix} cached   {summarize(json.loads(path.read_text()), kind)}")
+                cached = json.loads(path.read_text(encoding="utf-8"))
+                log(f"{prefix} cached   {summarize(cached, kind)}")
                 continue
             if kind != "osm" and beach_count(raw_dir, tile) == 0:
                 # nearby and water both start from the tile's beaches: none, nothing to ask
@@ -276,4 +277,4 @@ def pull_tiles(tiles: list[Tile], raw_dir: Path, *, kinds: tuple[str, ...] = KIN
 
 def load_tiles(raw_dir: Path, kind: str = "osm") -> list[dict]:
     """All cached tile payloads of one kind for a run, sorted by tile id."""
-    return [json.loads(p.read_text()) for p in listed(raw_dir / kind, "*.json")]
+    return [json.loads(p.read_text(encoding="utf-8")) for p in listed(raw_dir / kind, "*.json")]

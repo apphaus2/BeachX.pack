@@ -70,7 +70,7 @@ def now() -> str:
 def write_json(path: Path, obj) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=1))
+    tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
     tmp.replace(path)
 
 
@@ -120,13 +120,14 @@ def per_point(name: str, raw_dir: Path, targets: list[dict],
 
 
 def load_points(raw_dir: Path, name: str) -> dict[str, dict]:
-    return {p.stem: json.loads(p.read_text()) for p in listed(raw_dir / name, "*.json")}
+    return {p.stem: json.loads(p.read_text(encoding="utf-8"))
+            for p in listed(raw_dir / name, "*.json")}
 
 
 def missing(path: Path, records: list[dict]) -> list[str]:
     """Beach ids the answer file on disk does not hold: a sources pass that ran
     while the Overpass queue was still writing tiles saw fewer beaches."""
-    held = json.loads(path.read_text())["beaches"]
+    held = json.loads(path.read_text(encoding="utf-8"))["beaches"]
     return [r["id"] for r in records if r["id"] not in held]
 
 

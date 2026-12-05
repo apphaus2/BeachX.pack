@@ -397,7 +397,7 @@ def resample(raw_dir: Path, records: list[dict]) -> dict[str, dict]:
         if not left or not folder.is_dir():
             continue
         for path in listed(folder, "*.json"):
-            meta = json.loads(path.read_text())
+            meta = json.loads(path.read_text(encoding="utf-8"))
             mine = [rid for rid in meta["beaches"] if rid in left
                     and _inside_box(beach_box(left[rid]), meta["box"])]
             if not mine:
@@ -416,7 +416,7 @@ def _inside_box(inner, outer) -> bool:
 
 
 def load(raw_dir: Path) -> dict[str, dict]:
-    return {p.stem: json.loads(p.read_text())
+    return {p.stem: json.loads(p.read_text(encoding="utf-8"))
             for p in listed(raw_dir / NAME, "beach_*.json")}
 
 

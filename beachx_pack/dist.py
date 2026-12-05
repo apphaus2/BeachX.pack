@@ -141,13 +141,14 @@ def build(pack_dir: Path, dist_root: Path) -> dict:
 
 def update_index(dist_root: Path, entry: dict) -> dict:
     path = dist_root / "index.json"
-    index = json.loads(path.read_text()) if path.exists() else {}
+    index = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     entries = {(e["country"], e["state"]): e for e in index.get("states", [])}
     entries[(entry["country"], entry["state"])] = entry
     out = {"name": "BeachX.pack", "attribution": "© OpenStreetMap contributors (ODbL-1.0)",
            "states": [entries[k] for k in sorted(entries)]}
     dist_root.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(f"index.json.{os.getpid()}.tmp")
-    tmp.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
+    tmp.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n",
+                   encoding="utf-8", newline="\n")
     tmp.replace(path)
     return out

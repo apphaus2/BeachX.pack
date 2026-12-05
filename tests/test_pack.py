@@ -562,3 +562,16 @@ class NoAreaServerTests(unittest.TestCase):
         with mock.patch("urllib.request.urlopen", lambda req, timeout=None: Resp()), \
                 mock.patch("time.sleep"), self.assertRaises(http.NoAreas):
             http.request_json(["https://fr"], data={"data": "x"}, log=lambda *_: None)
+
+
+@full
+class EncodingTests(unittest.TestCase):
+    def test_pack_files_are_utf8_with_lf_whatever_the_locale(self):
+        from beachx_pack import export
+        names = {"w1": {"name": "Kalāheo Beach, Hawaiʻi"}}
+        with tempfile.TemporaryDirectory() as tmp:
+            export.write_keyed_json(Path(tmp, "nearby.json"), names)
+            raw = Path(tmp, "nearby.json").read_bytes()
+            self.assertNotIn(b"\r", raw)
+            self.assertIn("Kalāheo".encode("utf-8"), raw)
+            self.assertEqual(export.load_shapes(Path(tmp), "nearby"), names)

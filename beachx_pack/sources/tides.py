@@ -33,7 +33,7 @@ def fresh(raw_dir: Path, records: list[dict]) -> dict[str, dict] | None:
     if not path.exists():
         return None
     import json
-    stations = json.loads(path.read_text())["response"].get("stations", [])
+    stations = json.loads(path.read_text(encoding="utf-8"))["response"].get("stations", [])
     index = Nearest([(s["lat"], s["lng"], {"id": s["id"], "name": s.get("name")})
                      for s in stations if s.get("lat") is not None and s.get("lng") is not None])
     out = {}

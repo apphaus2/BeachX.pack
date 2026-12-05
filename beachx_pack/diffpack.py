@@ -59,10 +59,10 @@ def from_path(path: Path) -> tuple[list[dict], dict]:
     nearby: dict = {}
     single = path.parent / "nearby.json"
     if single.exists():
-        nearby = json.loads(single.read_text())
+        nearby = json.loads(single.read_text(encoding="utf-8"))
     for p in listed(path.parent / "nearby", "*.json"):
-        nearby.update(json.loads(p.read_text()))
-    return json.loads(path.read_text()), nearby
+        nearby.update(json.loads(p.read_text(encoding="utf-8")))
+    return json.loads(path.read_text(encoding="utf-8")), nearby
 
 
 def _bhash(rec: dict, block: str) -> str | None:

@@ -79,7 +79,7 @@ def load_cache(raw_dir: Path) -> dict[str, dict]:
     if not (raw_dir / "wikidata").is_dir():
         return cache
     for path in listed(raw_dir / "wikidata", "batch_*.json"):
-        cache.update(json.loads(path.read_text())["entities"])
+        cache.update(json.loads(path.read_text(encoding="utf-8"))["entities"])
     return cache
 
 
@@ -123,7 +123,8 @@ def pull(raw_dir: Path, records: list[dict], opts: dict, log=print) -> dict:
         tmp = path.with_suffix(".json.tmp")
         tmp.write_text(json.dumps({
             "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            "requested": chunk, "entities": entities}, ensure_ascii=False, indent=1))
+            "requested": chunk, "entities": entities}, ensure_ascii=False, indent=1),
+            encoding="utf-8", newline="\n")
         tmp.replace(path)
         next_no += 1
         log(f"  wikidata: batch {start // BATCH + 1}/{-(-len(todo) // BATCH)} "

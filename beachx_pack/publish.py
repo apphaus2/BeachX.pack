@@ -35,7 +35,7 @@ GH_HELPER = "!gh auth git-credential"
 
 def git(repo: Path, *args: str, env: dict | None = None, check: bool = True) -> str:
     done = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True,
-                          env={**os.environ, **(env or {})})
+                          encoding="utf-8", env={**os.environ, **(env or {})})
     if check and done.returncode:
         raise RuntimeError(f"git {' '.join(args)}: {done.stderr.strip() or done.stdout.strip()}")
     return done.stdout.rstrip()  # porcelain status lines start with a space
@@ -67,7 +67,7 @@ def repo_slug(url: str) -> str:
 
 def stage(pack_root: Path, dist_root: Path, domain: str = DOMAIN) -> dict:
     """dist/ rebuilt from scratch for every state in pack/index.json. Returns dist/index.json."""
-    listed = json.loads((pack_root / "index.json").read_text()).get("states", [])
+    listed = json.loads((pack_root / "index.json").read_text(encoding="utf-8")).get("states", [])
     if not listed:
         raise ValueError("pack/index.json lists no states")
     if dist_root.exists():
@@ -78,9 +78,9 @@ def stage(pack_root: Path, dist_root: Path, domain: str = DOMAIN) -> dict:
         if not (pack_dir / "manifest.json").exists():
             raise ValueError(f"pack/index.json lists {s['path']} but it has no manifest.json")
         dist.build(pack_dir, dist_root)
-    (dist_root / "CNAME").write_text(domain + "\n")
-    (dist_root / ".nojekyll").write_text("")
-    return json.loads((dist_root / "index.json").read_text())
+    (dist_root / "CNAME").write_text(domain + "\n", encoding="utf-8", newline="\n")
+    (dist_root / ".nojekyll").write_text("", encoding="utf-8", newline="\n")
+    return json.loads((dist_root / "index.json").read_text(encoding="utf-8"))
 
 
 def orphan_commit(repo: Path, tree_dir: Path, message: str) -> str:
@@ -136,11 +136,11 @@ def release(repo: Path, slug: str, tag: str, commit: str, dist_root: Path, index
             files.append(shutil.copy(dist_root / e["path"],
                                      Path(tmp, f"{e['country']}-{e['state']}.sqlite.gz")))
         notes_file = Path(tmp, "notes.md")
-        notes_file.write_text(body, encoding="utf-8")
+        notes_file.write_text(body, encoding="utf-8", newline="\n")
         done = subprocess.run(["gh", "release", "create", tag, "--repo", slug,
                                "--target", commit, "--title", tag,
                                "--notes-file", str(notes_file), *map(str, files)],
-                              cwd=repo, capture_output=True, text=True)
+                              cwd=repo, capture_output=True, text=True, encoding="utf-8")
         if done.returncode:
             raise RuntimeError(f"gh release create: {done.stderr.strip()}")
 
