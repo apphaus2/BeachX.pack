@@ -4,9 +4,9 @@
   "country": "US",
   "state": "HI",
   "cell_record_version": 1,
-  "run_date": "2026-10-21",
-  "derive": "tol=3.0|cell=5|dec=7|edge=10.0|water=500|near=60.0|y=up|side=water|edge=outside",
-  "pack_hash": "4686b52ceb7fd2dade337b01b769252e5f35eceaaa6184556a79b62b7197aba1",
+  "run_date": "2026-12-05",
+  "derive": "tol=3.0|cell=5|dec=7|edge=10.0|water=500|near=60.0|y=up|side=water|edge=outside|lines=canal10/river20/stream5",
+  "pack_hash": "9a6c8a3af0534431b24ced852b8a4491d01a613ab81074a42ba8d7861827dca9",
   "attribution": "© OpenStreetMap contributors (ODbL-1.0). Wikidata facts CC0. Wikipedia descriptions CC BY-SA 4.0 (source URL per beach). NOAA, NWS, US Census, USGS PAD-US, and USGS 3DEP data are US public domain.",
   "sources": [
     {
@@ -119,10 +119,10 @@
   "blocks": {
     "geometry": {
       "cadence_days": 365,
-      "last_run": "2026-10-21",
-      "status": "ok",
+      "last_run": "2026-12-05",
+      "status": "ok with notes",
       "beaches": 463,
-      "pack_hash": "9fa31c6495c4745a2648ee01776297d209e0aee425b0d36958fae15efa6d41e2",
+      "pack_hash": "e5361654cf1295c4886627820a7087a6e28001f2922c44b27f60f8f8f9668068",
       "sources": {
         "osm": {
           "calls": 4,
@@ -138,21 +138,25 @@
         },
         "osm_water": {
           "calls": 4,
-          "ok": 4,
-          "errors": 0,
+          "ok": 1,
+          "errors": 3,
           "cached": 0,
           "eligible": 4,
           "endpoint": "https://overpass-api.de/api/interpreter",
-          "note": null,
-          "seconds": 263.0,
-          "failed_tiles": [],
-          "run_date": "2026-10-21"
+          "note": "3 tiles failed; re-run to resume",
+          "seconds": 1229.2,
+          "failed_tiles": [
+            "HI_20.5N_160.5W",
+            "HI_20.5N_158.5W",
+            "HI_18.5N_156.5W"
+          ],
+          "run_date": "2026-12-05"
         }
       }
     },
     "nearby": {
       "cadence_days": 90,
-      "last_run": "2026-10-21",
+      "last_run": "2026-12-05",
       "status": "ok",
       "beaches": 463,
       "pack_hash": "9e641ce055abf22cebe2aafbbe17820010b51e100fc8cdb658a488e3a9af69e7",
@@ -173,10 +177,10 @@
     },
     "stations": {
       "cadence_days": 365,
-      "last_run": "2026-10-21",
+      "last_run": "2026-12-05",
       "status": "ok",
       "beaches": 463,
-      "pack_hash": "459432065e1400813d65ecf8971f2ed19d37df3f72c9f011aa941313727b5f78",
+      "pack_hash": "0923990dc6444fc4dd8adbac51a4f164163b864e80586f6d315555a138037b4b",
       "sources": {
         "tides": {
           "calls": 0,
@@ -224,7 +228,7 @@
     },
     "places": {
       "cadence_days": 730,
-      "last_run": "2026-10-21",
+      "last_run": "2026-12-05",
       "status": "ok with notes",
       "beaches": 463,
       "pack_hash": "cb20fbbe29ee4edaccbf493c116a715ca3fabb1ca55b3726590a9afe4c53cb7a",
@@ -264,7 +268,7 @@
     },
     "land": {
       "cadence_days": 365,
-      "last_run": "2026-10-21",
+      "last_run": "2026-12-05",
       "status": "ok",
       "beaches": 463,
       "pack_hash": "5603a41bb0a53397e7745058e9e069e2626210d97f70bbc7bfcad452cee67cbf",
@@ -284,7 +288,7 @@
     },
     "weather": {
       "cadence_days": 365,
-      "last_run": "2026-10-21",
+      "last_run": "2026-12-05",
       "status": "ok",
       "beaches": 219,
       "pack_hash": "63eba25639247b49dc39b901f4e6f082e89a1d6388a2c06068c5e43f425da213",
@@ -304,7 +308,7 @@
     },
     "wiki": {
       "cadence_days": 90,
-      "last_run": "2026-10-21",
+      "last_run": "2026-12-05",
       "status": "ok",
       "beaches": 91,
       "pack_hash": "bcf5a83fad93e6925f0de5d37507aec07e2d4586d1cd31fd6eec90c6966f9439",
@@ -335,10 +339,10 @@
     },
     "terrain": {
       "cadence_days": 730,
-      "last_run": "2026-10-21",
+      "last_run": "2026-12-05",
       "status": "ok",
       "beaches": 441,
-      "pack_hash": "4bd46e8e700d8f2a4fa94968b039cba01a72f33ad6dc88ebf32d52c3be0082a8",
+      "pack_hash": "bf20975d29413a3e3fcbd62553a2b83fff90221110f80ac2686d5d4a3f5e5bc8",
       "sources": {
         "terrain": {
           "calls": 0,
@@ -376,31 +380,37 @@
     "seed_space": 83,
     "with_boundary": 442,
     "with_grid": 441,
-    "grid_cells": 524288,
+    "grid_cells": 524273,
     "with_webcam": 1,
     "geometry_pipeline": {
       "beaches": 463,
       "cells_back": 21545,
-      "cells_dry": 404728,
-      "cells_wash": 31437,
-      "cells_wet": 66578,
+      "cells_dry": 401924,
+      "cells_wash": 31429,
+      "cells_wet": 69375,
       "elements": 472,
+      "geometry_merged": 9,
+      "geometry_node": 21,
+      "geometry_ok": 433,
       "merged_beaches": 9,
       "merged_elements": 18,
       "nearby_items": 1586,
-      "shapes_reused": 463
+      "shapes_computed": 463
     },
     "overrides": {
       "applied": 0,
       "unmatched": []
     },
     "block_changes": {
-      "geometry_unchanged": 463,
+      "geometry_changed": 47,
+      "geometry_unchanged": 416,
       "land_unchanged": 463,
       "nearby_unchanged": 463,
       "places_unchanged": 463,
-      "stations_unchanged": 463,
-      "terrain_unchanged": 441,
+      "stations_changed": 463,
+      "terrain_changed": 6,
+      "terrain_remeasured": 6,
+      "terrain_unchanged": 435,
       "weather_unchanged": 219,
       "wiki_unchanged": 91
     }

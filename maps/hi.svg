@@ -498,12 +498,12 @@
 </g>
 </g>
 <g id="summary" fill="#1f2328">
-<text x="16" y="716.5">Run date 2026-10-21   pack_hash 4686b52ceb7f</text>
+<text x="16" y="716.5">Run date 2026-12-05   pack_hash 9a6c8a3af053</text>
 <text x="16" y="735.5">Beaches 463: primary 83, secondary 136, minor 244</text>
 <text x="16" y="754.5">Water: sea 440, lake 2, river 0, none 21</text>
 <text x="16" y="773.5">With grid 441 (without 22),  terrain heights 441,  tide station 461</text>
 <text x="16" y="792.5">Tiles pulled 4 of 4 (4 coastal, 0 inland; raw 2026-10)</text>
-<text x="16" y="811.5">Sources skipped or with errors: none</text>
+<text x="16" y="811.5">Sources skipped or with errors: osm_water (3 errors)</text>
 <text x="16" y="830.5">outline: US Census TIGER/Line 2024; cropped to the tiles</text>
 </g>
 <g id="legend" fill="#1f2328">
