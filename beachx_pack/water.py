@@ -1,24 +1,40 @@
-"""Water near beaches: the OSM coastline and water polygons.
+"""Water near beaches: the OSM coastline, water polygons, and river lines.
 
 A third Overpass query per tile (raw/<st>/<run-month>/osm_water/) returns every
-`natural=coastline` way and every water polygon (`natural=water`,
+`natural=coastline` way, every water polygon (`natural=water`,
 `waterway=riverbank`, and the older `landuse=reservoir` still on many
-reservoirs) within SEARCH_M of a beach in the tile, with full geometry. The build finds the stretch of each beach's boundary that meets
+reservoirs), and every river, canal, and stream centre line
+(`waterway=river|canal|stream` ways) within SEARCH_M of a beach in the tile,
+with full geometry. The build finds the stretch of each beach's boundary that meets
 the water (the water edge), turns the grid so +y points up the beach, and
 measures each cell's distance to the water edge.
 """
 
 from __future__ import annotations
 
+import re
+
 SEARCH_M = 500
 RIVER = {"river", "canal", "stream", "riverbank", "ditch", "drain", "oxbow", "rapids"}
 SEA_WATER = {"lagoon", "harbour", "bay", "cove", "tidal_pool", "sea", "strait", "fjord"}
 OPENS_TO_SEA_M = 10.0  # a water polygon this close to the coastline opens to the sea
 
+# A river, canal, or stream mapped only as a centre line becomes a strip of
+# water this wide, centred on the line: the OSM `width` tag in metres when it
+# reads as a number ("12", "12 m", "12m"), else a typical width for the type.
+# The strip is `river` water. It fills in only where no water polygon or
+# coastline water already is (shore.Water). Changing a width changes
+# normalize.DERIVE_KEY, so every shape is recomputed.
+LINE_WIDTH_M = {"river": 20.0, "canal": 10.0, "stream": 5.0}
+WIDTH_TAG = re.compile(r"^\s*(\d+(?:\.\d+)?)\s*(?:m|metres?|meters?)?\s*$", re.IGNORECASE)
+
+# Where a beach's water came from (the record's `water_source`).
+COASTLINE, AREA, RIVER_LINE = "coastline", "area", "river_line"
+
 
 def build_query(bbox: tuple[float, float, float, float]) -> str:
-    """Beaches in the tile, then coastline and water polygons near them, then
-    the same `around` canary as the nearby query."""
+    """Beaches in the tile, then coastline, water polygons, and river centre
+    lines near them, then the same `around` canary as the nearby query."""
     s, w, n, e = bbox
     box = f"({s},{w},{n},{e})"
     r = f"{SEARCH_M:g}"
@@ -33,6 +49,7 @@ def build_query(bbox: tuple[float, float, float, float]) -> str:
         f'  relation["waterway"="riverbank"](around.b:{r});',
         f'  way["landuse"="reservoir"](around.b:{r});',
         f'  relation["landuse"="reservoir"](around.b:{r});',
+        f'  way["waterway"~"^(river|stream|canal)$"](around.b:{r});',
         ");",
         "out geom qt;",
         ".b out count;",
@@ -55,3 +72,14 @@ def kind_of(tags: dict) -> str | None:
     if tags.get("natural") == "water" or tags.get("landuse") == "reservoir":
         return "lake"
     return None
+
+
+def line_width_m(tags: dict) -> float | None:
+    """The strip width in metres of a river, canal, or stream centre line, or
+    None when the tags are not one. Only for an element kind_of has no kind
+    for: a waterway that is also tagged as a water area is that area."""
+    default = LINE_WIDTH_M.get(tags.get("waterway"))
+    if default is None:
+        return None
+    m = WIDTH_TAG.match(tags.get("width") or "")
+    return float(m.group(1)) if m and float(m.group(1)) > 0 else default

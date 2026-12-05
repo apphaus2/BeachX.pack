@@ -86,7 +86,7 @@ def assemble(raw_dir: Path, run_date: str, cached: dict[str, dict], *, light: bo
         rec.update(area_m2=shp.get("area_m2"), has_boundary=b is not None,
                    boundary_points=b["point_count"] if b else None, has_grid=g is not None,
                    cell_count=g["cell_count"] if g else None, water_kind=w.get("kind"),
-                   great_lakes=bool(w.get("great_lakes")),
+                   great_lakes=bool(w.get("great_lakes")), water_source=w.get("source"),
                    water_edge_m=w.get("edge_m"), orientation=w.get("orientation"))
         rec["_point"] = normalize.lookup_point(rec, b)
         if keep is not None:

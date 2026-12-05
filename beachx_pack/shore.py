@@ -8,6 +8,13 @@ and then in the grid frame (grid.to_grid).
   water is inside it. (Many OSM beaches are drawn seaward of the coastline,
   between high and low water; for those the outline meets the coastline on
   its landward side.)
+- A river, canal, or stream mapped only as a centre line is a strip of water
+  centred on it (water.line_width_m wide): a point is in it when it is within
+  half the width of the line, so the strip holds its water inside like a
+  polygon. Its banks are the line offset by half the width on each side. A
+  strip only fills in: the line's segments whose midpoint already lies in a
+  water polygon or on the coastline's water side are dropped, and a point in
+  both a polygon (or the sea) and a strip is the polygon's (or the sea's).
 - Water edge: the boundary segments with water on their outside. A segment
   is water edge when, for at least half of its sample points (every
   SAMPLE_M), a point PROBE_M outward (away from the beach) is in the water:
@@ -68,6 +75,16 @@ def feature(el: dict, kind: str) -> dict | None:
         inners, _ = join_ways(inner)
         return {"kind": kind, "lines": lines, "polygons": [(outers, inners)] if outers else []}
     return None
+
+
+def line_feature(el: dict, width_m: float) -> dict | None:
+    """A centre-line waterway way as a strip of `river` water width_m wide."""
+    if el["type"] != "way":
+        return None
+    line = [(g["lat"], g["lon"]) for g in el.get("geometry") or [] if g]
+    if len(line) < 2:
+        return None
+    return {"kind": "river", "lines": [line], "polygons": [], "half_m": width_m / 2}
 
 
 def _bbox(lines: list[list[tuple[float, float]]]) -> tuple[float, float, float, float]:
@@ -135,15 +152,22 @@ class Segments:
 
 class Water:
     """The water near one beach in local metres: directed coastline segments
-    (land on the left), water polygons, and every outline segment."""
+    (land on the left), water polygons, river-line strips, and every outline
+    segment (coastline, polygon outlines, then strip banks)."""
 
     def __init__(self, features: list[dict], lat0: float, lng0: float, convert=None):
+        from .water import AREA, COASTLINE, RIVER_LINE
         convert = convert or (lambda a, b: to_local(a, b, lat0, lng0))
         self.coast: list[tuple] = []  # (ax, ay, bx, by, kind, left_turn_at_a, left_turn_at_b)
         self.polys: list[tuple] = []  # (outers, inners, kind, bbox)
+        self.strips: list[tuple] = []  # (centre-line Segments, half width, kind, bbox)
+        self.banks: list[tuple] = []  # (half width, left bank, right bank) per kept segment
         outline: list[tuple] = []
+        lines = []
         for f in features:
-            if f.get("coastline"):
+            if f.get("half_m"):
+                lines.append(f)  # after the areas: a strip only fills in where they are not
+            elif f.get("coastline"):
                 for line in f["lines"]:
                     pts = [convert(a, b) for a, b in line]
                     n = len(pts) - 1
@@ -163,7 +187,32 @@ class Water:
                     pts = [convert(a, b) for a, b in line]
                     outline += [(p[0], p[1], q[0], q[1], f["kind"]) for p, q in zip(pts, pts[1:])]
         self.coast_index = Segments([c[:5] for c in self.coast])
-        self.all = Segments([c[:5] for c in self.coast] + outline)
+        bank_segs: list[tuple] = []
+        for f in lines:
+            h, kind = f["half_m"], f["kind"]
+            for line in f["lines"]:
+                pts = [convert(a, b) for a, b in line]
+                keep = [(p, q) for p, q in zip(pts, pts[1:]) if p != q
+                        and not self._area_at((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)]
+                if not keep:
+                    continue
+                for (ax, ay), (bx, by) in keep:
+                    seg = math.hypot(bx - ax, by - ay)
+                    ox, oy = -(by - ay) / seg * h, (bx - ax) / seg * h  # h to the left
+                    pair = []
+                    for sign in (1, -1):
+                        bank = (ax + sign * ox, ay + sign * oy, bx + sign * ox, by + sign * oy)
+                        pair.append((*bank, -sign * ox / h, -sign * oy / h))  # normal inward
+                        bank_segs.append((*bank, kind))
+                    self.banks.append((h, *pair))
+                xs = [c for (p, q) in keep for c in (p[0], q[0])]
+                ys = [c for (p, q) in keep for c in (p[1], q[1])]
+                self.strips.append((Segments([(*p, *q, kind) for p, q in keep]), h, kind,
+                                    (min(xs) - h, min(ys) - h, max(xs) + h, max(ys) + h)))
+        self.all = Segments([c[:5] for c in self.coast] + outline + bank_segs)
+        # where each segment of `all` came from (the record's water_source)
+        self.all_source = [COASTLINE] * len(self.coast) + [AREA] * len(outline) \
+            + [RIVER_LINE] * len(bank_segs)
 
     def empty(self) -> bool:
         return not self.all.segs
@@ -189,13 +238,44 @@ class Water:
             return kind if turn_b else None
         return kind if dx * (y - ay) - dy * (x - ax) < 0 else None
 
+    def _area_at(self, x: float, y: float) -> bool:
+        """In a water polygon, or on the coastline's water side within NEAR_M
+        (a river line drawn on past the coastline is in the sea there)."""
+        return bool(self.polygon_at(x, y) or self.sea_side(x, y, NEAR_M))
+
+    def strip_at(self, x: float, y: float) -> str | None:
+        """The kind of the river-line strip the point is in."""
+        for segs, h, kind, (x0, y0, x1, y1) in self.strips:
+            if x0 <= x <= x1 and y0 <= y <= y1 and segs.nearest(x, y, h)[1] >= 0:
+                return kind
+        return None
+
+    def at_source(self, x: float, y: float, reach: float = 600.0) -> tuple[str, str] | None:
+        """(water kind, water source) when the point is in the water. A water
+        polygon or the sea wins over a river-line strip."""
+        from .water import AREA, COASTLINE, RIVER_LINE
+        kind = self.polygon_at(x, y)
+        if kind:
+            return kind, AREA
+        kind = self.sea_side(x, y, reach)
+        if kind:
+            return kind, COASTLINE
+        kind = self.strip_at(x, y) if self.strips else None
+        return (kind, RIVER_LINE) if kind else None
+
     def at(self, x: float, y: float, reach: float = 600.0) -> str | None:
         """The water kind when the point is in the water."""
-        return self.polygon_at(x, y) or self.sea_side(x, y, reach)
+        found = self.at_source(x, y, reach)
+        return found[0] if found else None
 
-    def side_normals(self, near) -> tuple[float, float, float]:
+    def side_normals(self, near, dist=None) -> tuple[float, float, float]:
         """Sum of water-side unit normals times length over coastline and
-        outline segments that `near(mx, my)` accepts, and the total length."""
+        outline segments that `near(mx, my)` accepts, and the total length.
+
+        A river-line strip's two banks would cancel, so where `dist(mx, my)`
+        (the distance to the beach) puts one bank at least half the strip's
+        width nearer than the other, the beach is on that side and only the
+        near bank counts; a strip crossing the beach counts both."""
         sx = sy = total = 0.0
         for ax, ay, bx, by, kind, *_ in self.coast:
             mx, my = (ax + bx) / 2, (ay + by) / 2
@@ -217,6 +297,17 @@ class Water:
                     sx += nx * seg
                     sy += ny * seg
                     total += seg
+        for h, left, right in self.banks:  # a strip's water is between its banks
+            pair = [b for b in (left, right) if near((b[0] + b[2]) / 2, (b[1] + b[3]) / 2)]
+            if dist and len(pair) == 2:
+                dl, dr = (dist((b[0] + b[2]) / 2, (b[1] + b[3]) / 2) for b in pair)
+                if abs(dl - dr) >= h:
+                    pair = [left if dl < dr else right]
+            for ax, ay, bx, by, nx, ny in pair:
+                seg = math.hypot(bx - ax, by - ay)
+                sx += nx * seg
+                sy += ny * seg
+                total += seg
         return sx, sy, total
 
 
@@ -239,17 +330,18 @@ def water_edge(parts_ll: list, features: list[dict], lat0: float, lng0: float,
     boundary = Segments([(p[0], p[1], q[0], q[1], "") for o, i in parts for r in o + i
                          for p, q in zip(r, r[1:])])
 
-    def meets(x: float, y: float, nx: float, ny: float) -> str | None:
-        """Water kind found PROBE_M outward of an outline point."""
+    def meets(x: float, y: float, nx: float, ny: float) -> tuple[str, str] | None:
+        """(water kind, water source) found PROBE_M outward of an outline point."""
         for d in PROBE_M:
-            kind = water.at(x + nx * d, y + ny * d)
-            if kind:
-                return kind
+            found = water.at_source(x + nx * d, y + ny * d)
+            if found:
+                return found
         return None
 
     edge_ll: list[list[list[float]]] = []
     edge_segs: list[tuple] = []
     by_kind: dict[str, float] = {}
+    by_source: dict[tuple[str, str], float] = {}
     over: list[tuple] = []
     length = 0.0
     if override is not None:
@@ -263,11 +355,13 @@ def water_edge(parts_ll: list, features: list[dict], lat0: float, lng0: float,
             for ring, ring_ll in zip(outers + holes, o_ll + h_ll):
                 n = len(ring) - 1
                 flags: list[str | None] = []
+                sources: list[str | None] = []
                 for k in range(n):
                     (ax, ay), (bx, by) = ring[k], ring[k + 1]
                     seg = math.hypot(bx - ax, by - ay)
                     if seg == 0:
                         flags.append(None)
+                        sources.append(None)
                         continue
                     nx, ny = (by - ay) / seg, -(bx - ax) / seg
                     mx, my = (ax + bx) / 2, (ay + by) / 2
@@ -276,9 +370,12 @@ def water_edge(parts_ll: list, features: list[dict], lat0: float, lng0: float,
                     steps = max(2, math.ceil(seg / SAMPLE_M))
                     hits = [meets(ax + (bx - ax) * t / steps, ay + (by - ay) * t / steps, nx, ny)
                             for t in range(steps + 1)]
-                    good = [h for h in hits if h]
-                    flags.append(max(sorted(set(good)), key=good.count)
-                                 if 2 * len(good) >= len(hits) else None)
+                    good = [h[0] for h in hits if h]
+                    flag = max(sorted(set(good)), key=good.count) \
+                        if 2 * len(good) >= len(hits) else None
+                    flags.append(flag)
+                    srcs = [h[1] for h in hits if h and h[0] == flag]
+                    sources.append(max(sorted(set(srcs)), key=srcs.count) if flag else None)
                 if not any(flags):
                     continue
                 start = next((k for k in range(n) if not flags[k]), None)
@@ -301,13 +398,18 @@ def water_edge(parts_ll: list, features: list[dict], lat0: float, lng0: float,
                         seg = math.hypot(bx - ax, by - ay)
                         length += seg
                         by_kind[flags[k]] = by_kind.get(flags[k], 0.0) + seg
+                        key = (flags[k], sources[k])
+                        by_source[key] = by_source.get(key, 0.0) + seg
                         edge_segs.append((ax, ay, bx, by, flags[k]))
     out = {"edge": [[[round(a, 7), round(b, 7)] for a, b in line] for line in edge_ll],
            "length_m": round(length, 1), "kind": None, "seaward": None,
            "orientation": "outline", "features": features, "override": over,
-           "edge_segments": edge_segs}
+           "edge_segments": edge_segs, "source": None}
     if by_kind:
         out["kind"] = max(sorted(by_kind), key=by_kind.get)
+        # where the winning kind's water came from, by length
+        mine = sorted(k for k in by_source if k[0] == out["kind"])
+        out["source"] = max(mine, key=by_source.get)[1]
     pts = [p for o, i in parts for r in o for p in r[:-1]]
     cx = sum(p[0] for p in pts) / len(pts)
     cy = sum(p[1] for p in pts) / len(pts)
@@ -325,7 +427,8 @@ def water_edge(parts_ll: list, features: list[dict], lat0: float, lng0: float,
     if water.empty():
         return out
     sx, sy, total = water.side_normals(
-        lambda mx, my: boundary.nearest(mx, my, NEAR_M)[1] >= 0)
+        lambda mx, my: boundary.nearest(mx, my, NEAR_M)[1] >= 0,
+        lambda mx, my: boundary.nearest(mx, my, NEAR_M)[0])
     if total and math.hypot(sx, sy) >= AMBIGUOUS * total:
         out["seaward"] = (sx, sy)
         out["orientation"] = "water"
@@ -340,6 +443,7 @@ def water_edge(parts_ll: list, features: list[dict], lat0: float, lng0: float,
         ax, ay, bx, by, kind = water.all.segs[best[1]]
         if out["kind"] is None:
             out["kind"] = kind
+            out["source"] = water.all_source[best[1]]
         if out["seaward"] is None:
             x, y = best[2]
             dx, dy = bx - ax, by - ay

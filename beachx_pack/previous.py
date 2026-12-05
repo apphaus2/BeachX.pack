@@ -74,6 +74,7 @@ def load(pack_dir: Path) -> tuple[dict[str, dict], dict | None]:
                           "note": "reused",
                           "water": {"kind": rec.get("water_kind"),
                                     "great_lakes": rec.get("great_lakes"),
+                                    "source": rec.get("water_source"),
                                     "edge_m": rec.get("water_edge_m"),
                                     "orientation": rec.get("orientation")}},
                 "tiles": rec.get("tiles") or []}}

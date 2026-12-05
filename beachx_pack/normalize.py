@@ -167,7 +167,8 @@ def shape(el: dict, lat0: float, lng0: float, light: bool = False,
     boundary["water_edge"] = found["edge"]
     great_lakes = found["kind"] == GREAT_LAKES
     out["water"] = {"kind": "lake" if great_lakes else found["kind"], "great_lakes": great_lakes,
-                    "edge_m": found["length_m"], "orientation": found["orientation"]}
+                    "source": found["source"], "edge_m": found["length_m"],
+                    "orientation": found["orientation"]}
     heading = shore.heading_from(found["seaward"], None) if found["seaward"] else None
     grid = gridlib.build_grid(s_out, s_in, simplified if len(simplified) > 1 else None, heading)
     if grid:
@@ -248,7 +249,8 @@ def place(tags: dict, lat: float, lon: float, codes: set, tiles_of: list[dict],
 # with `great_lakes` true.
 GREAT_LAKES = "great_lakes"
 DERIVE_KEY = (f"tol={SIMPLIFY_TOLERANCE_M}|cell={gridlib.CELL_SIZE_M}|dec={COORD_DECIMALS}"
-              f"|edge={shore.EDGE_TOL_M}|water={waterlib.SEARCH_M}|near={shore.NEAR_M}|y=up|side=water|edge=outside")
+              f"|edge={shore.EDGE_TOL_M}|water={waterlib.SEARCH_M}|near={shore.NEAR_M}|y=up|side=water|edge=outside"
+              f"|lines={'/'.join(f'{k}{v:g}' for k, v in sorted(waterlib.LINE_WIDTH_M.items()))}")
 
 
 def core_fields(el: dict, tags: dict, lat: float, lon: float, bbox, where: tuple) -> dict:
@@ -362,10 +364,15 @@ class WaterIndex:
                     continue
                 seen.add(key)
                 region = "great_lakes" if key in in_great_lakes else p["tile"].get("region")
-                kind = waterlib.kind_of(el.get("tags", {}))
+                tags = el.get("tags", {})
+                kind = waterlib.kind_of(tags)
                 if kind == "sea" and region == "great_lakes":
                     kind = "lake"  # no sea in a Great Lakes tile
-                f = shore.feature(el, kind) if kind else None
+                if kind:
+                    f = shore.feature(el, kind)
+                else:  # a river, canal, or stream mapped only as a centre line
+                    width = waterlib.line_width_m(tags)
+                    f = shore.line_feature(el, width) if width else None
                 if not f:
                     continue
                 f["great_lakes_tile"] = region == "great_lakes"
@@ -389,7 +396,9 @@ class WaterIndex:
         """A lake or river polygon whose outline comes within
         water.OPENS_TO_SEA_M of the coastline opens to the sea: its water is
         tidal, so it counts as sea (a lagoon, a harbour, a river mouth). In a
-        Great Lakes tile it opens to a Great Lake instead and counts as one."""
+        Great Lakes tile it opens to a Great Lake instead and counts as one.
+        A river centre line (no polygons) never opens to the sea: it stays a
+        river even where it ends at the coastline."""
         step = 0.001
         coast: dict[tuple[int, int], list] = {}
         for f in self.features:
@@ -503,7 +512,11 @@ def geometry_blocks(tiles: list[dict], cached: dict[str, dict], light: bool = Fa
         edge_override = (overrides.get(core["id"]) or {}).get("water_edge")
         if near or edge_override:
             # the shape depends on the water too: hash the beach with its water
-            source_hash = sha256([source_hash, sorted([f["key"], f["hash"], f["kind"]] for f in near),
+            # (a river line is marked, so the entries of other water hash as before)
+            source_hash = sha256([source_hash,
+                                  sorted([f["key"], f["hash"], f["kind"]]
+                                         + ([waterlib.RIVER_LINE] if f.get("half_m") else [])
+                                         for f in near),
                                   edge_override])
         old = cached.get(core["id"])
         old_shape = old["data"]["shape"] if old else {}

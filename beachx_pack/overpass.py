@@ -113,11 +113,12 @@ def query_for(tile: Tile, kind: str) -> str:
 def summarize(payload: dict, kind: str = "osm") -> str:
     els = payload["response"]["elements"]
     if kind == "osm_water":
-        from .water import kind_of as water_kind
+        from .water import RIVER_LINE, kind_of as water_kind, line_width_m
         found: dict[str, int] = {}
         for el in els:
             if el["type"] in ("way", "relation"):
-                k = water_kind(el.get("tags", {})) or "other"
+                tags = el.get("tags", {})
+                k = water_kind(tags) or (RIVER_LINE if line_width_m(tags) else "other")
                 found[k] = found.get(k, 0) + 1
         return f"{sum(found.values()):5d} water ({', '.join(f'{k} {v}' for k, v in sorted(found.items()))})"
     if kind == "osm_nearby":

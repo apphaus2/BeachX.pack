@@ -30,8 +30,8 @@ CREATE TABLE beaches (
   id TEXT PRIMARY KEY, name TEXT, display_name TEXT NOT NULL,
   latitude REAL NOT NULL, longitude REAL NOT NULL, state TEXT, country TEXT,
   tier TEXT NOT NULL, score INTEGER NOT NULL, seed_space INTEGER NOT NULL,
-  surface TEXT, access TEXT, lifeguard TEXT, water_kind TEXT, orientation TEXT,
-  area_m2 REAL, cell_count INTEGER, timezone TEXT,
+  surface TEXT, access TEXT, lifeguard TEXT, water_kind TEXT, water_source TEXT,
+  orientation TEXT, area_m2 REAL, cell_count INTEGER, timezone TEXT,
   tide_station_id TEXT, wave_buoy_id TEXT, datum_offset_m REAL, wet_limit_m REAL,
   wave_margin_m REAL, osm_type TEXT NOT NULL, osm_id INTEGER NOT NULL, osm_url TEXT NOT NULL,
   wikidata TEXT, wikipedia_url TEXT, description TEXT, description_source_url TEXT,
@@ -52,7 +52,7 @@ CREATE INDEX nearby_beach_id ON nearby (beach_id);
 """
 BEACH_COLUMNS = ("id", "name", "display_name", "latitude", "longitude", "state", "country", "tier",
                  "score", "seed_space", "surface", "access", "lifeguard", "water_kind",
-                 "orientation", "area_m2", "cell_count", "timezone", "tide_station_id",
+                 "water_source", "orientation", "area_m2", "cell_count", "timezone", "tide_station_id",
                  "wave_buoy_id", "datum_offset_m", "wet_limit_m", "wave_margin_m", "osm_type",
                  "osm_id", "osm_url", "wikidata", "wikipedia_url", "description",
                  "description_source_url")

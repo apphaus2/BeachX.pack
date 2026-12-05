@@ -1,7 +1,7 @@
 import math
 import unittest
 
-from beachx_pack import grid, normalize, shore
+from beachx_pack import grid, normalize, shore, water as waterlib
 from beachx_pack.geometry import from_local
 from tests.fixtures import LAT0, LNG0, geom, marker, rect, tile, way
 from tests import full
@@ -91,6 +91,85 @@ class ShoreTests(unittest.TestCase):
         dry = build(beach, [])
         self.assertEqual(dry["water"]["orientation"], "outline")
         self.assertTrue(all(w is None for w in dry["grid"]["water_dm"]))
+
+    def test_river_mapped_only_as_a_centre_line(self):
+        beach = way(1, rect(100, 30, 0), {"natural": "beach"})  # 15 m either side of north
+        river = coastline(7, [along(0, -300, 25), along(0, 300, 25)], {"waterway": "river"})
+        shp = build(beach, [river])
+        # a 20 m strip from 15 to 35 m east: the east side is the water edge
+        self.assertEqual((shp["water"]["kind"], shp["water"]["source"]), ("river", "river_line"))
+        self.assertAlmostEqual(shp["water"]["edge_m"], 100, delta=1)
+        self.assertEqual(shp["water"]["orientation"], "water")  # the near bank, not both
+        for line in shp["boundary"]["water_edge"]:
+            for lat, lng in line:
+                self.assertGreater(lng, LNG0)  # on the river's side
+        self.assertAlmostEqual(shp["grid"]["anchor"]["heading_degrees"], 270.0, delta=0.5)
+        g = shp["grid"]
+        cells = shore.cells_of(g)
+        touching = {c for c, w in zip(cells, g["water_dm"]) if w == 0}
+        self.assertEqual({c[1] for c in touching}, {min(c[1] for c in cells)})  # lowest row
+
+    def test_river_line_width_tag(self):
+        self.assertEqual(waterlib.line_width_m({"waterway": "river", "width": "12"}), 12.0)
+        self.assertEqual(waterlib.line_width_m({"waterway": "river", "width": "12 m"}), 12.0)
+        self.assertEqual(waterlib.line_width_m({"waterway": "canal", "width": "12m"}), 12.0)
+        self.assertEqual(waterlib.line_width_m({"waterway": "stream", "width": "wide"}), 5.0)
+        self.assertEqual(waterlib.line_width_m({"waterway": "river", "width": "40 ft"}), 20.0)
+        self.assertIsNone(waterlib.line_width_m({"waterway": "ditch"}))
+        beach = way(1, rect(100, 30, 0), {"natural": "beach"})
+        line = [along(0, -300, 30), along(0, 300, 30)]
+        # 20 m wide by default (20 to 40 m east): it meets the beach's east side
+        wide = build(beach, [coastline(7, line, {"waterway": "river"})])
+        self.assertAlmostEqual(wide["water"]["edge_m"], 100, delta=1)
+        # 2 m wide (29 to 31 m east): 14 m off the beach, no water edge, still the river
+        narrow = build(beach, [coastline(7, line, {"waterway": "river", "width": "2 m"})])
+        self.assertEqual(narrow["water"]["edge_m"], 0)
+        self.assertEqual((narrow["water"]["kind"], narrow["water"]["source"]),
+                         ("river", "river_line"))
+        self.assertAlmostEqual(narrow["grid"]["anchor"]["heading_degrees"], 270.0, delta=0.5)
+
+    def test_river_line_inside_a_riverbank_adds_nothing(self):
+        beach = way(1, rect(100, 30, 0), {"natural": "beach"})
+        corners = [along(0, -300, 15), along(0, 300, 15), along(0, 300, 45), along(0, -300, 45)]
+        bank = coastline(6, corners + corners[:1], {"waterway": "riverbank"})
+        river = coastline(7, [along(0, -300, 30), along(0, 300, 30)], {"waterway": "river"})
+        area = build(beach, [bank])
+        both = build(beach, [bank, river])
+        self.assertEqual((both["water"]["kind"], both["water"]["source"]), ("river", "area"))
+        self.assertEqual(both["water"], area["water"])
+        self.assertEqual(both["boundary"], area["boundary"])
+        self.assertEqual(both["grid"], area["grid"])
+
+    def test_river_line_ending_at_the_coastline_stays_a_river(self):
+        beach = way(1, rect(100, 30, 0), {"natural": "beach"})
+        coast = coastline(5, [along(0, 300, 500), along(0, 300, -500)])  # land to the south
+        river = coastline(7, [along(0, -200, 25), along(0, 300, 25)], {"waterway": "river"})
+        shp = build(beach, [coast, river])
+        self.assertEqual((shp["water"]["kind"], shp["water"]["source"]), ("river", "river_line"))
+        self.assertAlmostEqual(shp["grid"]["anchor"]["heading_degrees"], 270.0, delta=0.5)
+
+    def test_stream_line_crossing_a_sea_beach_leaves_it_sea(self):
+        beach = way(1, rect(200, 40, 30), {"natural": "beach"})
+        coast = coastline(5, [along(30, -150, 20), along(30, 150, 20)])
+        creek = coastline(8, [along(30, 0, -300), along(30, 0, 20)], {"waterway": "stream"})
+        sea = build(beach, [coast])
+        both = build(beach, [coast, creek])
+        self.assertEqual(both["water"], sea["water"])
+        self.assertEqual(both["water"]["source"], "coastline")
+        self.assertEqual(both["grid"]["anchor"], sea["grid"]["anchor"])
+
+    def test_water_without_river_lines_hashes_and_builds_as_before(self):
+        from beachx_pack.hashing import element_hash, sha256
+        beach = way(1, rect(200, 40, 30), {"natural": "beach"})
+        coast = coastline(5, [along(30, -150, 20), along(30, 150, 20)])
+        t = tile("HI_A", [beach, marker("US", ["way/1"]), marker("US-HI", ["way/1"])])
+        geo, _ = normalize.geometry_blocks([t], {}, water_tiles=[tile("HI_A", [coast])])
+        blk = geo["beach_osm_w1"]
+        # the hash every pack built before river lines carries
+        self.assertEqual(blk["hash"], sha256([element_hash(beach),
+                                              [["way/5", element_hash(coast), "sea"]], None]))
+        self.assertEqual(blk["data"]["shape"]["water"]["source"], "coastline")
+        self.assertIsNone(build(beach, [])["water"]["source"])
 
     def test_traverse_marks_every_crossed_cell(self):
         cells = set(shore._traverse(0.5, 0.5, 14.5, 4.5, 5))
