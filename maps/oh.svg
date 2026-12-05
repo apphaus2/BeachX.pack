@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="932" height="1125" viewBox="0 0 932 1125" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13">
+<title>Ohio (OH) beach coverage</title>
+<defs>
+<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#e2e2e2"/><path d="M0 0V6" stroke="#a6a6a6" stroke-width="1.6"/></pattern>
+<clipPath id="mapclip"><rect x="16" y="40" width="885" height="900"/></clipPath>
+<path id="outline" fill-rule="evenodd" d="M668.4 449.8 668.4 498.6 663.9 500.5 660.2 503.2 657.1 501.2 653.1 502.2 647.3 509.1 647.8 511.5 653 517.9 654.4 524.2 657.6 529.2 657.5 531.4 655.2 536.8 655.2 542.8 652.3 545 652.5 545.9 655.6 548 655.1 553 656.9 558.7 654.8 563.5 654.2 568.5 649.6 572.2 648.2 575.1 647.3 580.7 642 589.3 641.4 599.3 637.3 603.3 638.4 609.8 636.8 616.4 637.1 623.5 634.6 625.6 633.7 627.4 634.8 634.2 633.8 635.1 630.4 633.3 627.6 633.7 627.3 636 629.4 639.9 629.9 642.8 624.9 647.1 625.4 653.2 624.9 655.7 619.7 660 618.8 661.7 619.3 664.2 622.1 666.9 624.4 671.9 623.8 673.5 619.6 675.7 619.1 683 617.2 688.9 615.5 689.7 610.4 689.7 604 695 590.2 708.6 585.9 713.9 581.5 721.5 576.5 722.7 574 724.3 570.7 728.8 569.4 732.5 565.6 732 561.9 732.8 551.4 740.1 547 741.1 544.4 739.2 541.7 731.2 538.5 728.6 535.6 728.4 521.2 741.6 519.4 754.9 514.4 753.4 512.1 753.8 508.8 753.1 505.3 753.4 503.4 754.3 501.5 757.1 502.2 762.5 500.9 763.7 497.4 764.6 495.8 768.9 493.1 771.2 495 778.3 494.5 786.8 492.4 789.2 490.3 790.3 485.9 789.2 484.9 790 485.7 794.9 491.9 802.1 489.4 811.5 489.9 813.2 493 816.7 492.1 819.1 488.9 818.7 485.3 815.3 483 815.1 480.5 818.3 480.4 821.7 478.9 825 474.2 828.4 472.3 828.1 468.7 824.8 468.9 823.4 472.9 818.1 468 807.2 465.4 805.7 461.4 806.2 459.7 801.5 457.9 799.5 455.4 799.4 453.2 800.5 451.2 806 445.5 809.8 442.7 817.5 442.8 816.8 440.2 822.2 438.2 824 437.9 826.6 438.8 830.2 437.9 834.9 435.3 837.9 431.4 839.5 428.5 842.1 427.1 844.7 427.4 847.5 430.3 850.2 431.9 854.8 432 856.8 431.2 853.9 432.6 859.4 431.5 864.7 434.1 874.3 433.7 878.4 431.8 880.6 430 881.2 427.1 881.3 423.5 880 421.4 880 417.2 883.6 415.4 899.1 413.4 906.3 411.7 908.8 404.4 910.6 401.1 909.7 382.2 916.3 377.6 916.2 375.8 915.2 374.4 913.7 371.9 903.6 365.9 899.5 359.5 890.2 355.3 887.4 345.7 886.8 339.1 881.8 337.4 877.1 336.6 868 334.1 863 334.9 853.6 333.8 851.4 332.3 850.5 326 852.3 320.8 855.9 315.5 855.4 312.5 856.2 309.1 861.9 300.8 866.3 297.7 873.7 295 876.2 287.8 876.6 282 874.4 279.3 875.7 276 880 274.4 880.2 271.7 877.9 270.3 872.7 266.1 869.4 263.3 868.2 250.5 865.6 246.8 862 242.9 860.4 228.1 865 226.6 867 225 873.6 222 874.7 214.6 871 207.8 869.4 205.6 861.6 198.2 857.7 196.5 852.1 193.6 849.6 185.6 847.7 183.1 845.5 180.4 844.7 178.1 844.7 168.8 847.8 165 847.9 154.2 843.7 144.8 841.2 143.1 839.1 142.2 836.2 141.8 824.9 134.1 813.2 131.7 803.5 128.7 799.8 125.8 797.9 117.2 796.4 114.6 795 113.7 792.4 113.4 786.2 110.9 782.7 107.6 782.5 102.6 787.4 100.5 787.7 96.9 786.4 94 789.5 88.9 791.2 85.4 790.6 82.3 787.4 77.7 786 73.2 779.4 69.7 777.4 67 778.4 63.4 783.4 58.8 785.2 59.6 652.9 61.1 559.7 60.8 301 257.8 294 300.8 251.8 307 269.6 362 304.7 402 304.7 499.7 244.2 502.9 244.2 564.8 203.8 668.3 183.1 668.4 449.8Z"/>
+</defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16" y="26" font-size="18" font-weight="600" fill="#1f2328">Ohio (OH) beach coverage</text>
+<rect x="16" y="40" width="885" height="900" fill="#eaf2f8" stroke="#c9d6e0"/>
+<g clip-path="url(#mapclip)">
+<use id="land" xlink:href="#outline" fill="#fdfcf6" stroke="none"/>
+<g id="tiles-pulled" fill="none" stroke="#4f83b3" stroke-width="0.8" stroke-opacity="0.7">
+<rect x="33.3" y="57.3" width="283.5" height="373.8"><title>MI_41N_85W (pulled)</title></rect>
+<rect x="316.8" y="57.3" width="283.5" height="373.8"><title>OH_41N_83W (pulled)</title></rect>
+</g>
+<g id="tiles-missing" fill="url(#hatch)" fill-opacity="0.75" stroke="#7d7d7d" stroke-width="1" stroke-dasharray="5 3">
+<rect x="600.2" y="57.3" width="283.5" height="373.8"><title>PA_41N_81W (not yet pulled)</title></rect>
+<rect x="54.6" y="618" width="120.5" height="304.7"><title>OH_38N_86W (not yet pulled)</title></rect>
+<rect x="175" y="618" width="283.5" height="304.7"><title>OH_38N_84W (not yet pulled)</title></rect>
+<rect x="458.5" y="618" width="214" height="304.7"><title>OH_38N_82W (not yet pulled)</title></rect>
+<rect x="54.6" y="431.1" width="120.5" height="186.9"><title>OH_40N_86W (not yet pulled)</title></rect>
+<rect x="175" y="431.1" width="283.5" height="186.9"><title>OH_40N_84W (not yet pulled)</title></rect>
+<rect x="458.5" y="431.1" width="214" height="186.9"><title>OH_40N_82W (not yet pulled)</title></rect>
+</g>
+<use xlink:href="#outline" fill="none" stroke="#5a5a5a" stroke-width="0.8" stroke-linejoin="round"/>
+<g id="beaches">
+</g>
+</g>
+<g id="summary" fill="#1f2328">
+<text x="16" y="966">No pack yet: beaches not built</text>
+<text x="16" y="985">Tiles pulled 2 of 9 (3 coastal, 6 inland; raw 2026-12, pull in progress)</text>
+<text x="16" y="1004">Not yet pulled: 7 tiles (grey)</text>
+<text x="16" y="1023">outline: US Census TIGER/Line 2024</text>
+</g>
+<g id="legend" fill="#1f2328">
+<circle cx="734" cy="961" r="4" fill="#7a0177" stroke="#7a0177" stroke-width="0.5"/>
+<text x="750" y="965.5">primary</text>
+<circle cx="734" cy="980" r="2.8" fill="#dd3497" stroke="#dd3497" stroke-width="0.5"/>
+<text x="750" y="984.5">secondary</text>
+<circle cx="734" cy="999" r="1.9" fill="#fa9fb5" stroke="#ae017e" stroke-width="0.5"/>
+<text x="750" y="1003.5">minor</text>
+<circle cx="734" cy="1018" r="2.8" fill="none" stroke="#6e6e6e" stroke-width="1.1"/>
+<text x="750" y="1022.5">no grid (any tier)</text>
+<rect x="727" y="1031" width="14" height="12" fill="none" stroke="#4f83b3" stroke-opacity="0.7"/>
+<text x="750" y="1041.5">tile pulled</text>
+<rect x="727" y="1050" width="14" height="12" fill="url(#hatch)" stroke="#7d7d7d" stroke-dasharray="5 3"/>
+<text x="750" y="1060.5">tile not yet pulled</text>
+<rect x="727" y="1069" width="14" height="12" fill="#fdfcf6" stroke="#5a5a5a" stroke-width="0.8"/>
+<text x="750" y="1079.5">state outline</text>
+</g>
+<text x="916" y="1119" font-size="10" fill="#57606a" text-anchor="end">Beaches © OpenStreetMap contributors (ODbL); outline US Census TIGER/Line</text>
+</svg>

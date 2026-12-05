@@ -14,6 +14,8 @@ One row per state. Built 21 October 2026, pack commit d180376. Tiles are the one
 | Kansas | 7 of 15 | 67, 2 out of state | 65 | 0 / 12 / 53 | 63 | 9,001 | 62 lake, 1 river | 4 / 6 / 90 / 0 | 0.1 MB | overpass-api.de, then .fr from tile 7 |
 | California | 10 of 11 | 1,560, 128 out of state | 1,401 | 250 / 274 / 877 | 1,285 | 3,574,106 | 1,138 sea, 102 lake, 33 river | 31 / 16 / 49 / 4 | 12.3 MB | overpass-api.de, .fr for the northern 5 |
 
+Each state has a coverage map in `maps/<st>.svg` ([Hawaii](maps/hi.svg), [Kansas](maps/ks.svg), [California](maps/ca.svg), [Ohio](maps/oh.svg)): beaches by tier, and in grey the tiles not yet pulled and the beaches with no grid.
+
 Notes per state:
 
 - **Hawaii.** 9 merges of 18 elements, 22 node beaches with no grid. Every sea grid has a tide station; the terrain datum is the lidar's flattened sea. Waikiki is first. Primary rose from 56 to 83 once PAD-US covered every beach. Waikiki reads 99% dry. Pack JSON 8.4 MB, SQLite 7.4 MB.
@@ -88,6 +90,7 @@ All commands run from the repo root as `python3 -m beachx_pack <command> --state
 | `dist --state XX` | `pack/us/<st>/` to `dist/us/<st>.sqlite.gz`, and its entry in `dist/index.json`. See [SQLite](#sqlite). |
 | `diff --state XX [--against old/beaches.json]` | Compares `pack/us/<st>/` with a previous pack (default: git `HEAD`; a HEAD from before the per-state layout is read from `pack/` and filtered to the state). Per block: unchanged, changed, added, removed. For changed geometry: renamed, moved more than 250 m, with old and new `osm_version` and timestamp. Tier changes for every beach. Nearby items added or removed by name. Samples of each. |
 | `publish [--dry-run] [--no-release] [--tag T] [--remote origin]` | Refuses while `pack/` or `overrides/` has uncommitted changes. Empties `dist/`, builds every state in `pack/index.json` into it with `CNAME` (`packs.beachx.apphaus.us`) and `.nojekyll`, makes one parentless commit of it with a scratch index (the working tree and branch are untouched), force-pushes that commit as `gh-pages` over HTTPS with `gh auth git-credential`, and runs `gh release create` on it (tag `packs-<UTC date>`, `.2`, `.3` when taken) with `index.json` and `<country>-<state>.sqlite.gz` as assets. `--dry-run` stops before the push. |
+| `map --state XX` or `map --all` | `maps/<st>.svg`: outline, tiles pulled and not yet pulled (grey), beaches by tier, and a summary. See [Coverage maps](#coverage-maps). |
 | `stats --state XX` | The block table (last run, cadence, due, beaches covered, per-source calls), counts by tier, state, state confidence, surface, water kind, and orientation, coverage of each field, cells by volatility, the top 25 by score, and the five largest grids by cell count. |
 | `show --state XX <beach id>` | One beach's record, boundary, and grid with its rows decoded, as JSON. |
 | `export --state XX --dart PATH [--tier primary] [--class-name PackBeaches]` | A Dart seed class in the app's `StarterBeaches` style. Unnamed beaches are skipped. |
@@ -161,6 +164,10 @@ Every pull is resumable. Tile responses go to `raw/<st>/<run-month>/osm/<tile>.j
 | `dist/index.json`, `dist/us/<st>.sqlite.gz` | The phone downloads. See [SQLite](#sqlite). |
 
 Size: the Hawaii pack (463 beaches) is 8.4 MB of JSON (`grids.json` 5.8 MB, `beaches.json` 1.6 MB, `nearby.json` 0.6 MB, `boundaries.json` 0.4 MB, `beaches.csv` 0.35 MB) and 2.3 MB as gzipped SQLite. The kept 3DEP raster pieces in `raw/` are about 280 MB.
+
+### Coverage maps
+
+`python3 -m beachx_pack map --state XX` draws `maps/<st>.svg`; `map --all` draws every state in `pack/index.json` plus any state with raw tiles but no pack yet. Each map shows the TIGER state outline, every tile the state's pull walks (faint blue: pulled in the latest raw month; grey, hatched and dashed: not yet pulled), and the pack's beaches as dots by tier (primary dark and large, minor light and small; hollow grey: no grid). The panel lists the run date, pack hash, tiers, water kinds, grid, terrain, and tide counts, tiles pulled N of M, and skipped sources. The output depends only on the pack and the raw tiles (same inputs, same bytes) and is committed so it renders on GitHub. Redraw after every build.
 
 ## Sources
 

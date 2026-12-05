@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="932" height="710.8" viewBox="0 0 932 710.8" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13">
+<title>Kansas (KS) beach coverage</title>
+<defs>
+<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#e2e2e2"/><path d="M0 0V6" stroke="#a6a6a6" stroke-width="1.6"/></pattern>
+<clipPath id="mapclip"><rect x="16" y="40" width="900" height="485.8"/></clipPath>
+<path id="outline" fill-rule="evenodd" d="M891.9 391.2 891.8 503.3 468.3 503.4 260.4 502.8 37.9 504.1 36.8 61.7 812.4 62.2 813.1 64.5 816.9 66.7 819.1 69.7 824.3 71 824.7 76.2 827.1 76.9 830.7 76 832.1 80.1 837.5 82.3 843.8 81.9 844.8 81 845.1 78.2 846.4 76.9 849.4 77.4 853.5 76.8 855.4 77.8 856.3 79.2 854.5 82.4 854.8 83.9 857.5 86.3 861 86.7 862.1 88.3 861.4 92.2 856.2 93.2 855.4 94 855.4 95.6 858.1 97.6 862.9 95.6 863.9 97 863.7 100.1 862.2 101.8 859.5 102.7 853.9 99.6 852 100.3 851.2 102 851.3 108.1 850 109.4 846.1 110.1 844.7 111.4 841.7 116.9 842.6 120.7 842.1 122.8 840.2 124.4 837.3 123.7 835.8 124.4 834.8 127.3 835.3 129.5 838.4 133.2 841.6 135.3 843.6 141 849.9 144.4 851 147.2 853.9 149.1 854.6 151.9 856.8 152.6 859.4 151.3 861.1 151.9 861.5 154.7 858.2 157.3 858.7 162.9 861.2 167.3 865.6 169.7 867.4 171.7 867.9 173.6 866.9 176.3 867.3 177.4 869.6 178.7 872.9 178.7 875.2 182.7 877.7 184.2 880.8 184.1 884.9 182.1 886.8 183.1 887.5 186.3 889.8 186.5 892.9 185.5 895.2 187.1 895 188.9 892.9 192.1 891.9 391.2Z"/>
+</defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16" y="26" font-size="18" font-weight="600" fill="#1f2328">Kansas (KS) beach coverage</text>
+<rect x="16" y="40" width="900" height="485.8" fill="#eaf2f8" stroke="#c9d6e0"/>
+<g clip-path="url(#mapclip)">
+<use id="land" xlink:href="#outline" fill="#fdfcf6" stroke="none"/>
+<g id="tiles-pulled" fill="none" stroke="#4f83b3" stroke-width="0.8" stroke-opacity="0.7">
+<rect x="33.3" y="356.1" width="9.4" height="152.4"><title>KS_36N_104W (pulled)</title></rect>
+<rect x="42.7" y="356.1" width="230.1" height="152.4"><title>KS_36N_102W (pulled)</title></rect>
+<rect x="272.8" y="356.1" width="230.1" height="152.4"><title>KS_36N_100W (pulled)</title></rect>
+<rect x="502.8" y="356.1" width="230.1" height="152.4"><title>KS_36N_98W (pulled)</title></rect>
+<rect x="732.9" y="356.1" width="165.8" height="152.4"><title>KS_36N_96W (pulled)</title></rect>
+<rect x="33.3" y="62.2" width="9.4" height="293.9"><title>KS_38N_104W (pulled)</title></rect>
+<rect x="42.7" y="62.2" width="230.1" height="293.9"><title>KS_38N_102W (pulled)</title></rect>
+<rect x="272.8" y="62.2" width="230.1" height="293.9"><title>KS_38N_100W (pulled)</title></rect>
+<rect x="502.8" y="62.2" width="230.1" height="293.9"><title>KS_38N_98W (pulled)</title></rect>
+<rect x="732.9" y="62.2" width="165.8" height="293.9"><title>KS_38N_96W (pulled)</title></rect>
+<rect x="33.3" y="57.3" width="9.4" height="4.9"><title>KS_40N_104W (pulled)</title></rect>
+<rect x="42.7" y="57.3" width="230.1" height="4.9"><title>KS_40N_102W (pulled)</title></rect>
+<rect x="272.8" y="57.3" width="230.1" height="4.9"><title>KS_40N_100W (pulled)</title></rect>
+<rect x="502.8" y="57.3" width="230.1" height="4.9"><title>KS_40N_98W (pulled)</title></rect>
+<rect x="732.9" y="57.3" width="165.8" height="4.9"><title>KS_40N_96W (pulled)</title></rect>
+</g>
+<g id="tiles-missing" fill="url(#hatch)" fill-opacity="0.75" stroke="#7d7d7d" stroke-width="1" stroke-dasharray="5 3">
+</g>
+<use xlink:href="#outline" fill="none" stroke="#5a5a5a" stroke-width="0.8" stroke-linejoin="round"/>
+<g id="beaches">
+<g class="minor nogrid" fill="none" stroke="#6e6e6e" stroke-width="1.1">
+<circle cx="713.1" cy="293.4" r="1.9"/>
+</g>
+<g class="minor" fill="#fa9fb5" stroke="#ae017e" stroke-width="0.5">
+<circle cx="505.8" cy="266.9" r="1.9"/>
+<circle cx="556.5" cy="472.9" r="1.9"/>
+<circle cx="556.6" cy="472.9" r="1.9"/>
+<circle cx="569.3" cy="394.5" r="1.9"/>
+<circle cx="569" cy="394" r="1.9"/>
+<circle cx="569.5" cy="394.5" r="1.9"/>
+<circle cx="569.4" cy="394.8" r="1.9"/>
+<circle cx="569.9" cy="395.6" r="1.9"/>
+<circle cx="480.5" cy="309.9" r="1.9"/>
+<circle cx="792.7" cy="188.3" r="1.9"/>
+<circle cx="800.6" cy="191.4" r="1.9"/>
+<circle cx="870.2" cy="211.8" r="1.9"/>
+<circle cx="505.9" cy="264" r="1.9"/>
+<circle cx="784.1" cy="259.9" r="1.9"/>
+<circle cx="778.4" cy="259.5" r="1.9"/>
+<circle cx="767.2" cy="280.7" r="1.9"/>
+<circle cx="766.5" cy="281.8" r="1.9"/>
+<circle cx="762.9" cy="280.3" r="1.9"/>
+<circle cx="804.9" cy="232.9" r="1.9"/>
+<circle cx="549.6" cy="260.4" r="1.9"/>
+<circle cx="611.9" cy="400.1" r="1.9"/>
+<circle cx="611.8" cy="400.2" r="1.9"/>
+<circle cx="612" cy="400.2" r="1.9"/>
+<circle cx="545.7" cy="414.4" r="1.9"/>
+<circle cx="545.4" cy="413" r="1.9"/>
+<circle cx="776.5" cy="208.5" r="1.9"/>
+<circle cx="715.6" cy="106.1" r="1.9"/>
+<circle cx="869.6" cy="408.4" r="1.9"/>
+<circle cx="726.4" cy="406.7" r="1.9"/>
+<circle cx="628.8" cy="195.3" r="1.9"/>
+<circle cx="523" cy="397.1" r="1.9"/>
+<circle cx="594.5" cy="349.4" r="1.9"/>
+<circle cx="594.5" cy="348.4" r="1.9"/>
+<circle cx="445.7" cy="219.9" r="1.9"/>
+<circle cx="443.8" cy="221.1" r="1.9"/>
+<circle cx="465" cy="135.1" r="1.9"/>
+<circle cx="497.5" cy="77.5" r="1.9"/>
+<circle cx="166.7" cy="255" r="1.9"/>
+<circle cx="222.7" cy="478.9" r="1.9"/>
+<circle cx="302.7" cy="237.9" r="1.9"/>
+<circle cx="776.9" cy="207.6" r="1.9"/>
+<circle cx="759" cy="209.2" r="1.9"/>
+<circle cx="614.9" cy="494.7" r="1.9"/>
+<circle cx="446.6" cy="220.3" r="1.9"/>
+<circle cx="804.3" cy="218.6" r="1.9"/>
+<circle cx="871.1" cy="211.1" r="1.9"/>
+<circle cx="874.3" cy="202.4" r="1.9"/>
+<circle cx="856.6" cy="259.9" r="1.9"/>
+<circle cx="711.4" cy="229.1" r="1.9"/>
+<circle cx="666.1" cy="171.9" r="1.9"/>
+<circle cx="820.3" cy="188.5" r="1.9"/>
+<circle cx="862.7" cy="227.1" r="1.9"/>
+</g>
+<g class="secondary nogrid" fill="none" stroke="#6e6e6e" stroke-width="1.1">
+<circle cx="879.9" cy="300" r="2.8"/>
+</g>
+<g class="secondary" fill="#dd3497" stroke="#ffffff" stroke-width="0.5">
+<circle cx="859.3" cy="257.7" r="2.8"/>
+<circle cx="638.2" cy="379.9" r="2.8"/>
+<circle cx="642.2" cy="377.2" r="2.8"/>
+<circle cx="527.7" cy="394.7" r="2.8"/>
+<circle cx="522.7" cy="396.9" r="2.8"/>
+<circle cx="521.7" cy="396.1" r="2.8"/>
+<circle cx="758.3" cy="466.1" r="2.8"/>
+<circle cx="631.1" cy="450.6" r="2.8"/>
+<circle cx="805.7" cy="222.9" r="2.8"/>
+<circle cx="865.4" cy="269.6" r="2.8"/>
+<circle cx="851" cy="221.9" r="2.8"/>
+</g>
+</g>
+</g>
+<g id="summary" fill="#1f2328">
+<text x="16" y="551.8">Run date 2026-10-21   pack_hash 806c753dffa9</text>
+<text x="16" y="570.8">Beaches 65: primary 0, secondary 12, minor 53</text>
+<text x="16" y="589.8">Water: sea 0, lake 62, river 1, none 2</text>
+<text x="16" y="608.8">With grid 63 (without 2),  terrain heights 63,  tide station 0</text>
+<text x="16" y="627.8">Tiles pulled 15 of 15 (0 coastal, 15 inland; raw 2026-10)</text>
+<text x="16" y="646.8">Sources skipped or with errors: none</text>
+<text x="16" y="665.8">outline: US Census TIGER/Line 2024</text>
+</g>
+<g id="legend" fill="#1f2328">
+<circle cx="734" cy="546.8" r="4" fill="#7a0177" stroke="#7a0177" stroke-width="0.5"/>
+<text x="750" y="551.3">primary</text>
+<circle cx="734" cy="565.8" r="2.8" fill="#dd3497" stroke="#dd3497" stroke-width="0.5"/>
+<text x="750" y="570.3">secondary</text>
+<circle cx="734" cy="584.8" r="1.9" fill="#fa9fb5" stroke="#ae017e" stroke-width="0.5"/>
+<text x="750" y="589.3">minor</text>
+<circle cx="734" cy="603.8" r="2.8" fill="none" stroke="#6e6e6e" stroke-width="1.1"/>
+<text x="750" y="608.3">no grid (any tier)</text>
+<rect x="727" y="616.8" width="14" height="12" fill="none" stroke="#4f83b3" stroke-opacity="0.7"/>
+<text x="750" y="627.3">tile pulled</text>
+<rect x="727" y="635.8" width="14" height="12" fill="url(#hatch)" stroke="#7d7d7d" stroke-dasharray="5 3"/>
+<text x="750" y="646.3">tile not yet pulled</text>
+<rect x="727" y="654.8" width="14" height="12" fill="#fdfcf6" stroke="#5a5a5a" stroke-width="0.8"/>
+<text x="750" y="665.3">state outline</text>
+</g>
+<text x="916" y="704.8" font-size="10" fill="#57606a" text-anchor="end">Beaches © OpenStreetMap contributors (ODbL); outline US Census TIGER/Line</text>
+</svg>

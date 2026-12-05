@@ -1,4 +1,4 @@
-"""python3 -m beachx_pack <pull|build|run|dist|diff|export|stats|show> --state XX, or publish"""
+"""python3 -m beachx_pack <pull|build|run|dist|diff|export|stats|show|map> --state XX, or publish"""
 
 from __future__ import annotations
 
@@ -342,6 +342,20 @@ def cmd_stats(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_map(args: argparse.Namespace) -> int:
+    """maps/<st>.svg: outline, tiles pulled and not yet pulled, beaches by tier, summary."""
+    from . import svgmap
+    from .sources.common import downloads_dir
+    codes = svgmap.states_to_draw(PACK_ROOT, RAW_ROOT) if args.all else [where(args).code]
+    tiger = downloads_dir() / "tiger" / states.FILE
+    for code in codes:
+        w = Where(code)
+        path = ROOT / "maps" / f"{code.lower()}.svg"
+        svgmap.write(path, svgmap.draw(code, w.pack, w.raw, tiger))
+        print(f"map {code}: {path.relative_to(ROOT)}  {path.stat().st_size / 1e3:.1f} KB")
+    return 0
+
+
 def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="python3 -m beachx_pack", description=__doc__)
     sub = p.add_subparsers(dest="command", required=True)
@@ -409,12 +423,17 @@ def parser() -> argparse.ArgumentParser:
     sp = sub.add_parser("stats", help="block table, counts, top beaches, largest grids")
     state_arg(sp)
     sp.add_argument("--top", type=int, default=25)
+    sp = sub.add_parser("map", help="SVG coverage map -> maps/<st>.svg")
+    group = sp.add_mutually_exclusive_group(required=True)
+    group.add_argument("--state", help="the state to draw, a USPS code such as HI")
+    group.add_argument("--all", action="store_true",
+                       help="every state in pack/index.json and every state with raw tiles")
     return p
 
 
 COMMANDS = {"pull": cmd_pull, "build": cmd_build, "run": cmd_run, "diff": cmd_diff,
             "export": cmd_export, "stats": cmd_stats, "show": cmd_show, "dist": cmd_dist,
-            "publish": cmd_publish}
+            "publish": cmd_publish, "map": cmd_map}
 
 
 def main(argv: list[str] | None = None) -> int:
