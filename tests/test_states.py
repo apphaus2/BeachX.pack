@@ -8,12 +8,14 @@ from beachx_pack import states, tiles
 from beachx_pack.pipeline import build_pack
 from beachx_pack.sources import timezone
 from tests.test_pack import beach_tiles, write_raw
+from tests import full
 
 
 def square(s, w, n, e):
     return [(s, w), (n, w), (n, e), (s, e), (s, w)]
 
 
+@full
 class StateTests(unittest.TestCase):
     def setUp(self):
         self.hi = states.State("HI", "Hawaii", "15", [square(21.0, -158.5, 22.0, -157.0)])
@@ -52,6 +54,7 @@ class StateTests(unittest.TestCase):
                 self.assertTrue((pack / name).exists(), name)
 
 
+@full
 class TileTests(unittest.TestCase):
     def test_coastal_state_keeps_its_tiles_inland_state_gets_generated_ones(self):
         self.assertEqual(tiles.tiles_for_state("HI"), tiles.select_tiles("hawaii"))
@@ -88,6 +91,7 @@ if __name__ == "__main__":
     unittest.main()
 
 
+@full
 class InlandStationTests(unittest.TestCase):
     """A lake or inland beach is never tied to a tide station or buoy on a far coast."""
 

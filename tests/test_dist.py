@@ -8,8 +8,10 @@ from pathlib import Path
 from beachx_pack import cells, dist
 from beachx_pack.pipeline import build_pack
 from tests.test_pack import beach_tiles, write_raw
+from tests import full
 
 
+@full
 class SqliteTests(unittest.TestCase):
     def test_dist_writes_tables_index_and_blob(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -42,6 +44,7 @@ class SqliteTests(unittest.TestCase):
             near = db.execute("SELECT id FROM beaches WHERE latitude BETWEEN 21 AND 22 "
                               "AND longitude BETWEEN -158 AND -157 ORDER BY id").fetchall()
             self.assertEqual([r[0] for r in near], ["beach_osm_n5", "beach_osm_w1"])
+            db.close()  # Windows cannot delete an open file
 
 
 if __name__ == "__main__":

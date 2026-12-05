@@ -1,6 +1,7 @@
 import unittest
 
 from beachx_pack.sources import datums
+from tests import full
 
 STATIONS = {
     "A": {"id": "A", "lat": 32.70, "lng": -117.20, "reference_id": None},   # no NAVD 88, no HAT
@@ -19,6 +20,7 @@ VALUES = {
 }
 
 
+@full
 class FillTests(unittest.TestCase):
     def setUp(self):
         self.asked = []

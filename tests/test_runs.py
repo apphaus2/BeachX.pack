@@ -6,9 +6,11 @@ from unittest import mock
 
 from beachx_pack import blocks, cli
 from beachx_pack.files import listed
+from tests import full
 
 
 class RunMonthTests(unittest.TestCase):
+    @full
     def test_status_files_carry_the_day_they_were_written(self):
         with tempfile.TemporaryDirectory() as tmp:
             raw = Path(tmp) / "2026-10"
@@ -17,6 +19,7 @@ class RunMonthTests(unittest.TestCase):
             self.assertEqual(got["date"], blocks.today_utc())
             self.assertEqual(got["calls"], 1)
 
+    @full
     def test_run_date_is_the_newest_status_day(self):
         with tempfile.TemporaryDirectory() as tmp:
             raw = Path(tmp) / "2026-10"
@@ -25,6 +28,7 @@ class RunMonthTests(unittest.TestCase):
             blocks.write_status(raw, "nws", {"date": "2026-10-03"})
             self.assertEqual(blocks.run_date(raw), "2026-10-21")
 
+    @full
     def test_run_date_without_dated_statuses_is_the_first_of_the_month(self):
         with tempfile.TemporaryDirectory() as tmp:
             raw = Path(tmp) / "2026-10"
@@ -33,6 +37,7 @@ class RunMonthTests(unittest.TestCase):
                                                                   "block": "geometry"}))
             self.assertEqual(blocks.run_date(raw), "2026-10-01")
 
+    @full
     def test_latest_run_takes_month_folders_with_a_status(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -44,6 +49,7 @@ class RunMonthTests(unittest.TestCase):
                     mock.patch.object(cli, "ROOT", root):
                 self.assertEqual(cli._latest_run(cli.Where("HI")), "2026-11")
 
+    @full
     def test_day_folders_alone_are_not_a_run(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -52,6 +58,7 @@ class RunMonthTests(unittest.TestCase):
                     mock.patch.object(cli, "ROOT", root), mock.patch("builtins.print"):
                 self.assertIsNone(cli._latest_run(cli.Where("KS")))
 
+    @full
     def test_appledouble_sidecars_are_not_read(self):
         with tempfile.TemporaryDirectory() as tmp:
             raw = Path(tmp) / "2026-10"

@@ -12,8 +12,10 @@ from beachx_pack.sources.common import Nearest
 from beachx_pack.geometry import (clean_ring, join_ways, point_in_polygon, polygon_area_m2,
                                   simplify_ring, from_local)
 from tests.fixtures import LAT0, LNG0, marker, rect, tile, way
+from tests import full
 
 
+@full
 class TileTests(unittest.TestCase):
     def test_tile_ids_unique_and_hawaii_selection(self):
         self.assertEqual(len({t.id for t in tiles.TILES}), len(tiles.TILES))
@@ -72,6 +74,7 @@ class ScoreTests(unittest.TestCase):
         self.assertEqual(score.tier(self.rec(name=None), 12), "minor")
 
 
+@full
 class GeometryTests(unittest.TestCase):
     def test_square_way_area(self):
         ring = clean_ring(rect(100, 100, 0))
@@ -108,6 +111,7 @@ class GeometryTests(unittest.TestCase):
         self.assertEqual(len(simplify_ring(ring, 3.0, LAT0, LNG0)), 5)
 
 
+@full
 class GridTests(unittest.TestCase):
     def test_rotated_rectangle(self):
         ring = clean_ring(rect(200, 40, 30))
@@ -170,6 +174,7 @@ def beach_tiles():
             tile("HI_B", [beach, marker("US", ["way/1"]), marker("US-HI", ["way/1"])])]
 
 
+@full
 class BuildTests(unittest.TestCase):
     def test_geometry_block_places_dedupes_and_excludes_foreign(self):
         geo, report = normalize.geometry_blocks(beach_tiles(), {})
@@ -197,6 +202,7 @@ class BuildTests(unittest.TestCase):
                          (None, None, None, "open_way"))
 
 
+@full
 class HashAndCacheTests(unittest.TestCase):
     def test_element_hash_is_stable_and_sensitive(self):
         el = way(1, rect(100, 20, 0), {"natural": "beach", "b": "2", "a": "1"})
@@ -290,6 +296,7 @@ class BlockTests(unittest.TestCase):
             blocks.choose("weather,surf", None, False, None, date(2026, 10, 21))
 
 
+@full
 class SourceTests(unittest.TestCase):
     def test_timezone_rules(self):
         z = timezone.zone
@@ -371,6 +378,7 @@ class SourceTests(unittest.TestCase):
         self.assertEqual(score.tier(rec, score.score(rec)), "secondary")
 
 
+@full
 class ServerAnswerTests(unittest.TestCase):
     def test_nearby_canary_rejects_silent_empty_around(self):
         from beachx_pack.http import FetchError
@@ -405,6 +413,7 @@ class ServerAnswerTests(unittest.TestCase):
             check_areas({"elements": [el, marker("US", ["way/1"]), zero]})
 
 
+@full
 class DiffTests(unittest.TestCase):
     def test_categories(self):
         def r(rid, name, lat, tier="minor", geo="g1", near="n1"):
@@ -437,6 +446,7 @@ if __name__ == "__main__":
     unittest.main()
 
 
+@full
 class EmptyTileTests(unittest.TestCase):
     def test_nearby_and_water_are_not_asked_for_a_tile_without_beaches(self):
         from unittest import mock
@@ -458,6 +468,7 @@ class EmptyTileTests(unittest.TestCase):
                 overpass.summarize(payload, kind)
 
 
+@full
 class StaleServerTests(unittest.TestCase):
     def test_an_old_overpass_database_is_refused_and_the_next_endpoint_asked(self):
         from datetime import datetime, timezone
@@ -500,6 +511,7 @@ class StaleServerTests(unittest.TestCase):
         self.assertEqual(asked, ["https://stale", "https://fresh"])  # the stale one only once
 
 
+@full
 class NoAreaServerTests(unittest.TestCase):
     def test_a_server_without_areas_is_asked_again_without_them(self):
         from unittest import mock

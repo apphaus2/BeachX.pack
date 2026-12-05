@@ -5,12 +5,14 @@ from pathlib import Path
 from unittest import mock
 
 from beachx_pack.sources import gazetteer, padus
+from tests import full
 
 
 def rec(rid: str, lat: float, lng: float) -> dict:
     return {"id": rid, "state": "CA", "_point": (lat, lng), "latitude": lat, "longitude": lng}
 
 
+@full
 class LaterTilesTests(unittest.TestCase):
     """A sources pass run while the Overpass queue is still writing tiles must
     not leave the beaches of later tiles without the local lookups."""

@@ -5,6 +5,7 @@ from pathlib import Path
 from unittest import mock
 
 from beachx_pack import nearby, overpass, subbox, tiles, water
+from tests import full
 
 
 def count(n: int, w: int, r: int) -> dict:
@@ -15,6 +16,7 @@ def count(n: int, w: int, r: int) -> dict:
 TILE = tiles.Tile("CA_32N_119W", 32.0, -119.0, 34.0, -117.0, "CA", "US", "pacific")
 
 
+@full
 class PartTests(unittest.TestCase):
     def test_cells_touched_by_beach_bounds(self):
         els = [
@@ -50,6 +52,7 @@ class PartTests(unittest.TestCase):
         self.assertEqual(len(diag), 2)
 
 
+@full
 class QueryTests(unittest.TestCase):
     BOXES = [(32.7, -117.25, 32.71, -117.24)]
 
@@ -77,6 +80,7 @@ class QueryTests(unittest.TestCase):
             subbox.bbox_query("node(around.x:5);\n", self.BOXES)
 
 
+@full
 class MergeTests(unittest.TestCase):
     def test_merge_dedupes_and_sums_the_counts(self):
         a = {"elements": [{"type": "node", "id": 5}, {"type": "way", "id": 5}, count(1, 2, 0),
@@ -103,6 +107,7 @@ class MergeTests(unittest.TestCase):
             check({"elements": []})
 
 
+@full
 class FetchTests(unittest.TestCase):
     def test_fetch_tile_asks_each_part_once_and_resumes(self):
         t = TILE

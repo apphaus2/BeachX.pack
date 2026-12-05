@@ -3,6 +3,7 @@ import unittest
 from beachx_pack import normalize
 from beachx_pack.geometry import from_local
 from tests.fixtures import LAT0, LNG0, marker, rect, tile, way
+from tests import full
 
 
 def node(osm_id, east, north, tags):
@@ -17,6 +18,7 @@ def run(elements):
     return geo, report
 
 
+@full
 class MergeTests(unittest.TestCase):
     def test_same_sand_mapped_twice_is_one_beach(self):
         a = way(1, rect(200, 40, 30), {"natural": "beach", "name": "Long Beach"})

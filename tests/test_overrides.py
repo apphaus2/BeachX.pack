@@ -8,6 +8,7 @@ from beachx_pack.geometry import from_local
 from beachx_pack.pipeline import build_pack
 from tests.fixtures import LAT0, LNG0
 from tests.test_pack import beach_tiles, write_raw
+from tests import full
 
 
 class OverrideTests(unittest.TestCase):
@@ -25,6 +26,7 @@ class OverrideTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 overrides.validate(bad)
 
+    @full
     def test_name_tier_and_water_edge_are_applied_at_build(self):
         a = from_local(-100, -60, LAT0, LNG0)
         b = from_local(100, -60, LAT0, LNG0)

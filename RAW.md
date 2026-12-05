@@ -20,7 +20,9 @@ Windows, in Command Prompt run as administrator or with Developer Mode on:
 mklink /D raw \\192.168.0.4\smorey2\_APPS\BeachX.pack\raw
 ```
 
-Windows, in PowerShell with the same rights:
+With Developer Mode on, `mklink` works without administrator; Windows PowerShell 5.1's `New-Item` still asks for administrator, so call `cmd /c 'mklink /D raw \\192.168.0.4\smorey2\_APPS\BeachX.pack\raw'` from PowerShell. From Git Bash, run it through PowerShell: Bash eats one of the leading backslashes.
+
+Windows, in PowerShell run as administrator:
 
 ```powershell
 New-Item -ItemType SymbolicLink -Path raw -Target \\192.168.0.4\smorey2\_APPS\BeachX.pack\raw

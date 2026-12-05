@@ -1,4 +1,4 @@
-"""python3 -m beachx_pack <pull|build|run|dist|diff|export|stats|show> --state XX"""
+"""python3 -m beachx_pack <pull|build|run|dist|diff|export|stats|show> --state XX, or publish"""
 
 from __future__ import annotations
 
@@ -294,6 +294,18 @@ def cmd_dist(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_publish(args: argparse.Namespace) -> int:
+    """Every committed state pack to the gh-pages branch and a release. Run by hand."""
+    from . import publish
+    try:
+        publish.publish(ROOT, remote=args.remote, tag=args.tag, dry_run=args.dry_run,
+                        release_too=not args.no_release)
+    except RuntimeError as err:
+        print(f"error: {err}", file=sys.stderr)
+        return 1
+    return 0
+
+
 def cmd_show(args: argparse.Namespace) -> int:
     """A beach's record, boundary, and grid with its rows decoded, for review."""
     from . import cells
@@ -376,6 +388,13 @@ def parser() -> argparse.ArgumentParser:
     sp.add_argument("--nearby", action="store_true", help="JSON: include nearby items")
     sp = sub.add_parser("dist", help="pack/us/<st>/ -> dist/us/<st>.sqlite.gz and dist/index.json")
     state_arg(sp)
+    sp = sub.add_parser("publish", help="every state in pack/index.json -> dist/, force-pushed "
+                                        "as one orphan commit to gh-pages, plus a gh release")
+    sp.add_argument("--dry-run", action="store_true",
+                    help="build dist/ and the commit, push nothing")
+    sp.add_argument("--no-release", action="store_true", help="push gh-pages only")
+    sp.add_argument("--tag", help="release tag (default: packs-<UTC date>, .2, .3 if taken)")
+    sp.add_argument("--remote", default="origin", help="git remote to publish to (default: origin)")
     sp = sub.add_parser("show", help="one beach's record and decoded grid rows, as JSON")
     state_arg(sp)
     sp.add_argument("beach_id")
@@ -386,7 +405,8 @@ def parser() -> argparse.ArgumentParser:
 
 
 COMMANDS = {"pull": cmd_pull, "build": cmd_build, "run": cmd_run, "diff": cmd_diff,
-            "export": cmd_export, "stats": cmd_stats, "show": cmd_show, "dist": cmd_dist}
+            "export": cmd_export, "stats": cmd_stats, "show": cmd_show, "dist": cmd_dist,
+            "publish": cmd_publish}
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -1,6 +1,7 @@
 import unittest
 
 from beachx_pack.sources import padus
+from tests import full
 
 
 KML = """<?xml version="1.0" encoding="UTF-8"?>
@@ -25,6 +26,7 @@ DOMAINS = """junk<GPCodedValueDomain2 xsi:type='x'><DomainName>Agency Name</Doma
 </GPCodedValueDomain2>"""
 
 
+@full
 class PadusTests(unittest.TestCase):
     def test_kml_attributes_decoded_from_domains(self):
         units = padus.read_kml(KML.encode(), padus.read_domains(DOMAINS))
@@ -56,6 +58,7 @@ if __name__ == "__main__":
     unittest.main()
 
 
+@full
 class GazetteerTests(unittest.TestCase):
     def test_parse_and_generated_names(self):
         from beachx_pack.assemble import display_name, with_display_name

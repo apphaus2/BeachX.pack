@@ -6,6 +6,7 @@ import zlib
 from pathlib import Path
 
 from beachx_pack import cells, geotiff
+from tests import full
 
 FIXTURE = Path(__file__).parent / "rows_fixture.json"
 
@@ -42,6 +43,7 @@ class RecordTests(unittest.TestCase):
         self.assertEqual(fx["grid"]["cell_record_version"], 1)
 
 
+@full
 class DeriveTests(unittest.TestCase):
     def grid(self, n_rows: int, width: int = 3) -> dict:
         rows = [[y, [[0, width - 1]]] for y in range(n_rows)]
@@ -158,6 +160,7 @@ def tiny_tiff(values, width, height, x0, y0, step, compression=8):
     return head + struct.pack("<H", n) + b"".join(out) + struct.pack("<I", 0) + blobs + data
 
 
+@full
 class GeotiffTests(unittest.TestCase):
     def test_reads_deflate_and_plain_strips_and_samples_bilinearly(self):
         for compression in (1, 8):

@@ -4,6 +4,7 @@ import unittest
 from beachx_pack import grid, normalize, shore
 from beachx_pack.geometry import from_local
 from tests.fixtures import LAT0, LNG0, geom, marker, rect, tile, way
+from tests import full
 
 
 def coastline(osm_id, points_en, tags=None):
@@ -25,6 +26,7 @@ def build(beach, water):
     return geo["beach_osm_w1"]["data"]["shape"]
 
 
+@full
 class ShoreTests(unittest.TestCase):
     def test_water_edge_turns_y_up_the_beach(self):
         beach = way(1, rect(200, 40, 30), {"natural": "beach"})
