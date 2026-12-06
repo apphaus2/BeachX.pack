@@ -1,0 +1,439 @@
+{
+  "name": "BeachX.pack",
+  "pipeline_version": "1.0.0",
+  "country": "US",
+  "state": "OH",
+  "cell_record_version": 1,
+  "run_date": "2026-12-05",
+  "derive": "tol=3.0|cell=5|dec=7|edge=10.0|water=500|near=60.0|y=up|side=water|edge=outside|lines_yield=2|lines=canal10/river20/stream5",
+  "pack_hash": "77dd9c86baf982628cd69235e5b8cb1c9f43b14fa11fb66b258f93b1da9f7bc0",
+  "attribution": "© OpenStreetMap contributors (ODbL-1.0). Wikidata facts CC0. Wikipedia descriptions CC BY-SA 4.0 (source URL per beach). NOAA, NWS, US Census, USGS PAD-US, and USGS 3DEP data are US public domain.",
+  "sources": [
+    {
+      "name": "OpenStreetMap via the Overpass API",
+      "block": "geometry, nearby",
+      "url": "https://www.openstreetmap.org/copyright",
+      "endpoints": [
+        "https://overpass-api.de/api/interpreter",
+        "https://overpass.kumi.systems/api/interpreter"
+      ],
+      "license": "ODbL-1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors"
+    },
+    {
+      "name": "NOAA CO-OPS tide prediction stations",
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations.json?type=tidepredictions",
+      "license": "Public domain (US government work)",
+      "attribution": "NOAA CO-OPS",
+      "block": "stations"
+    },
+    {
+      "name": "NOAA NDBC station table",
+      "url": "https://www.ndbc.noaa.gov/data/stations/station_table.txt",
+      "license": "Public domain (US government work)",
+      "attribution": "NOAA NDBC",
+      "block": "stations"
+    },
+    {
+      "name": "NOAA CO-OPS tidal datums",
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/<station>/datums.json",
+      "license": "Public domain (US government work)",
+      "attribution": "NOAA CO-OPS",
+      "block": "stations"
+    },
+    {
+      "name": "NOAA NDBC standard meteorological data (WVHT)",
+      "url": "https://www.ndbc.noaa.gov/data/historical/stdmet/{id}h{year}.txt.gz",
+      "license": "Public domain (US government work)",
+      "attribution": "NOAA NDBC",
+      "block": "stations"
+    },
+    {
+      "name": "US Census Geocoder (geographies by coordinates)",
+      "url": "https://geocoding.geo.census.gov/geocoder/geographies/coordinates",
+      "license": "Public domain (US government work)",
+      "attribution": "US Census Bureau",
+      "block": "places"
+    },
+    {
+      "name": "Built-in state to IANA time zone table",
+      "url": null,
+      "license": "n/a (rules in beachx_pack/sources/timezone.py)",
+      "attribution": null,
+      "block": "places"
+    },
+    {
+      "name": "US Census Gazetteer, places (2025)",
+      "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2025_Gazetteer/2025_Gaz_place_national.zip",
+      "license": "Public domain (US government work)",
+      "attribution": "US Census Bureau",
+      "block": "places"
+    },
+    {
+      "name": "USGS PAD-US 4.1 (Protected Areas Database of the United States), state download, Combined layer",
+      "url": "https://www.sciencebase.gov/catalog/item/6759abcfd34edfeb8710a004",
+      "fallback": "https://services.arcgis.com/v01gqwM5QqNysAAi/arcgis/rest/services/PADUS_Public_Access/FeatureServer/0",
+      "license": "Public domain (US government work)",
+      "attribution": "USGS Gap Analysis Project, PAD-US",
+      "block": "land"
+    },
+    {
+      "name": "National Weather Service API (points)",
+      "url": "https://api.weather.gov",
+      "license": "Public domain (US government work)",
+      "attribution": "NOAA National Weather Service",
+      "block": "weather"
+    },
+    {
+      "name": "Wikidata (wbgetentities)",
+      "url": "https://www.wikidata.org/w/api.php",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Wikidata",
+      "block": "wiki"
+    },
+    {
+      "name": "Wikipedia (MediaWiki API, extracts)",
+      "url": "https://www.wikipedia.org",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Wikipedia contributors (text under CC BY-SA 4.0; each description links its article in description_source_url)",
+      "block": "wiki"
+    },
+    {
+      "name": "USGS 3D Elevation Program (3DEP) bare-earth DEM, dynamic image service",
+      "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+      "license": "Public domain (US government work)",
+      "attribution": "U.S. Geological Survey, 3D Elevation Program",
+      "block": "terrain"
+    },
+    {
+      "name": "US Census TIGER/Line state boundaries (2024)",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2024/STATE/tl_2024_us_state.zip",
+      "license": "Public domain (US government work)",
+      "attribution": "US Census Bureau",
+      "block": "state assignment"
+    }
+  ],
+  "blocks": {
+    "geometry": {
+      "cadence_days": 365,
+      "last_run": "2026-12-05",
+      "status": "ok with notes",
+      "beaches": 621,
+      "pack_hash": "a08782d34bc00ed1ef0a167814a5d17f76bfd644c6d7c85ad08fa0bbf5a73652",
+      "sources": {
+        "osm": {
+          "calls": 6,
+          "ok": 4,
+          "errors": 2,
+          "cached": 3,
+          "eligible": 9,
+          "endpoint": "https://overpass-api.de/api/interpreter",
+          "note": "2 tiles failed; re-run to resume",
+          "seconds": 1443.0,
+          "failed_tiles": [
+            "OH_40N_84W",
+            "OH_40N_82W"
+          ],
+          "run_date": "2026-12-05"
+        },
+        "osm_water": {
+          "calls": 8,
+          "ok": 1,
+          "errors": 7,
+          "cached": 1,
+          "eligible": 9,
+          "endpoint": "https://overpass-api.de/api/interpreter",
+          "note": "7 tiles failed; re-run to resume",
+          "seconds": 4800.2,
+          "failed_tiles": [
+            "OH_41N_83W",
+            "PA_41N_81W",
+            "OH_38N_86W",
+            "OH_38N_84W",
+            "OH_40N_86W",
+            "OH_40N_84W",
+            "OH_40N_82W"
+          ],
+          "run_date": "2026-12-05"
+        }
+      }
+    },
+    "nearby": {
+      "cadence_days": 90,
+      "last_run": "2026-12-05",
+      "status": "ok with notes",
+      "beaches": 434,
+      "pack_hash": "b730f3f3dabe113a8db9a15ea5bc9ae524dab12e8bf3b83a7b8aca83f1f177ef",
+      "sources": {
+        "osm_nearby": {
+          "calls": 6,
+          "ok": 1,
+          "errors": 5,
+          "cached": 3,
+          "eligible": 9,
+          "endpoint": "https://overpass-api.de/api/interpreter",
+          "note": "5 tiles failed; re-run to resume",
+          "seconds": 3361.8,
+          "failed_tiles": [
+            "OH_38N_84W",
+            "OH_38N_82W",
+            "OH_40N_86W",
+            "OH_40N_84W",
+            "OH_40N_82W"
+          ],
+          "run_date": "2026-12-05"
+        }
+      }
+    },
+    "stations": {
+      "cadence_days": 365,
+      "last_run": "2026-12-05",
+      "status": "ok",
+      "beaches": 621,
+      "pack_hash": "3f4a93724f509e813a9d4059c1d21bf73633d5b09f7e57de2b227d6bf0026202",
+      "sources": {
+        "tides": {
+          "calls": 1,
+          "ok": 1,
+          "errors": 0,
+          "cached": 0,
+          "endpoint": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations.json?type=tidepredictions",
+          "note": null,
+          "seconds": 1.1,
+          "run_date": "2026-12-05"
+        },
+        "buoys": {
+          "calls": 1,
+          "ok": 1,
+          "errors": 0,
+          "cached": 0,
+          "endpoint": "https://www.ndbc.noaa.gov/data/stations/station_table.txt",
+          "note": null,
+          "seconds": 0.5,
+          "run_date": "2026-12-05"
+        },
+        "datums": {
+          "calls": 0,
+          "ok": 0,
+          "errors": 0,
+          "cached": 0,
+          "endpoint": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/{id}/datums.json",
+          "note": null,
+          "eligible": 0,
+          "seconds": 0.6,
+          "run_date": "2026-12-05"
+        },
+        "waves": {
+          "calls": 37,
+          "ok": 23,
+          "errors": 0,
+          "cached": 0,
+          "endpoint": "https://www.ndbc.noaa.gov/data/historical/stdmet/{id}h{year}.txt.gz",
+          "note": null,
+          "eligible": 23,
+          "seconds": 31.2,
+          "run_date": "2026-12-05"
+        }
+      }
+    },
+    "places": {
+      "cadence_days": 730,
+      "last_run": "2026-12-05",
+      "status": "ok with notes",
+      "beaches": 621,
+      "pack_hash": "2da0f886c27faf0ae3c5b137043cdb12c38bafa7ed31156a5d0547d4de145304",
+      "sources": {
+        "census": {
+          "calls": 37,
+          "ok": 37,
+          "errors": 0,
+          "cached": 0,
+          "eligible": 37,
+          "endpoint": "https://geocoding.geo.census.gov/geocoder/geographies/coordinates",
+          "note": null,
+          "seconds": 42.9,
+          "run_date": "2026-12-05"
+        },
+        "timezone": {
+          "calls": 0,
+          "ok": 0,
+          "errors": 0,
+          "cached": 0,
+          "endpoint": null,
+          "note": "built-in table",
+          "seconds": 0.0,
+          "run_date": "2026-12-05"
+        },
+        "gazetteer": {
+          "calls": 1,
+          "ok": 1,
+          "errors": 0,
+          "cached": 0,
+          "endpoint": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2025_Gazetteer/2025_Gaz_place_national.zip",
+          "note": null,
+          "seconds": 1.1,
+          "run_date": "2026-12-05"
+        }
+      }
+    },
+    "land": {
+      "cadence_days": 365,
+      "last_run": "2026-12-05",
+      "status": "ok",
+      "beaches": 621,
+      "pack_hash": "43bd288c5cc2cf8c44ba6f82bd8a5953c1891100fdff8e021353d228c3d121a7",
+      "sources": {
+        "padus": {
+          "calls": 1,
+          "ok": 1,
+          "errors": 0,
+          "cached": 0,
+          "eligible": 621,
+          "endpoint": "https://www.sciencebase.gov/catalog/item/6759abcfd34edfeb8710a004",
+          "note": null,
+          "seconds": 80.6,
+          "run_date": "2026-12-05"
+        }
+      }
+    },
+    "weather": {
+      "cadence_days": 365,
+      "last_run": "2026-12-05",
+      "status": "ok",
+      "beaches": 37,
+      "pack_hash": "594c65cf895c9d7ecb9e9dd043de7534886c6f1f1ce914e1d68ebbbf862e2083",
+      "sources": {
+        "nws": {
+          "calls": 37,
+          "ok": 37,
+          "errors": 0,
+          "cached": 0,
+          "eligible": 37,
+          "endpoint": "https://api.weather.gov/points/41.3952,-82.5421",
+          "note": null,
+          "seconds": 43.6,
+          "run_date": "2026-12-05"
+        }
+      }
+    },
+    "wiki": {
+      "cadence_days": 90,
+      "last_run": "2026-12-05",
+      "status": "ok with notes",
+      "beaches": 0,
+      "pack_hash": null,
+      "sources": {
+        "wikidata": {
+          "calls": 0,
+          "ok": 0,
+          "errors": 1,
+          "cached": 0,
+          "endpoint": null,
+          "note": "skipped: FetchError: FetchError: wikidata maxlag (https://www.wikidata.org/w/api.php)",
+          "seconds": 140.6,
+          "run_date": "2026-12-05"
+        },
+        "wikipedia": {
+          "calls": 0,
+          "ok": 0,
+          "errors": 0,
+          "cached": 0,
+          "eligible": 0,
+          "endpoint": null,
+          "note": null,
+          "seconds": 0.0,
+          "run_date": "2026-12-05"
+        }
+      }
+    },
+    "terrain": {
+      "cadence_days": 730,
+      "last_run": "2026-12-05",
+      "status": "ok",
+      "beaches": 597,
+      "pack_hash": "ab8b6b7ac58d1965dcf516dd5bde625246e9957bf7911e4f113c60caa2e31bb8",
+      "sources": {
+        "terrain": {
+          "calls": 290,
+          "ok": 76,
+          "errors": 0,
+          "cached": 0,
+          "eligible": 597,
+          "endpoint": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+          "note": null,
+          "seconds": 5908.9,
+          "run_date": "2026-12-05"
+        }
+      }
+    }
+  },
+  "tiles": [
+    "MI_41N_85W",
+    "OH_38N_82W",
+    "OH_38N_84W",
+    "OH_38N_86W",
+    "OH_40N_86W",
+    "OH_41N_83W",
+    "PA_41N_81W"
+  ],
+  "counts": {
+    "beaches": 621,
+    "by_tier": {
+      "primary": 6,
+      "secondary": 36,
+      "minor": 579
+    },
+    "by_state": {
+      "OH": 621
+    },
+    "by_country": {
+      "US": 621
+    },
+    "seed_space": 6,
+    "with_boundary": 616,
+    "with_grid": 597,
+    "grid_cells": 119605,
+    "with_webcam": 2,
+    "geometry_pipeline": {
+      "beaches": 1048,
+      "cells_back": 679,
+      "cells_dry": 60425,
+      "cells_unknown": 43648,
+      "cells_wash": 1590,
+      "cells_wet": 13263,
+      "elements": 1174,
+      "excluded_foreign": 123,
+      "geometry_merged": 3,
+      "geometry_node": 9,
+      "geometry_ok": 1036,
+      "merged_beaches": 3,
+      "merged_elements": 6,
+      "nearby_items": 2438,
+      "other_state": 427,
+      "shapes_computed": 1048
+    },
+    "overrides": {
+      "applied": 0,
+      "unmatched": []
+    },
+    "block_changes": {
+      "geometry_changed": 1048,
+      "land_changed": 621,
+      "nearby_changed": 434,
+      "places_changed": 621,
+      "stations_changed": 621,
+      "terrain_changed": 597,
+      "weather_changed": 37
+    }
+  },
+  "files": {
+    "beaches": "beaches.json",
+    "csv": "beaches.csv",
+    "boundaries": "boundaries.json",
+    "grids": "grids.json",
+    "nearby": "nearby.json"
+  }
+}

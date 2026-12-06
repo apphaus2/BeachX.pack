@@ -34,6 +34,17 @@
       "pack_hash": "64a230afdd356f94ce77303236b9273406cf55ae7ffe164a9014ab73d6ce21c5",
       "run_date": "2026-12-05",
       "cell_record_version": 1
+    },
+    {
+      "country": "us",
+      "state": "oh",
+      "path": "us/oh/",
+      "beaches": 621,
+      "primary": 6,
+      "grid_cells": 119605,
+      "pack_hash": "77dd9c86baf982628cd69235e5b8cb1c9f43b14fa11fb66b258f93b1da9f7bc0",
+      "run_date": "2026-12-05",
+      "cell_record_version": 1
     }
   ]
 }

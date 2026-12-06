@@ -2,7 +2,7 @@
 
 The beach catalog for Beachin. It pulls every mapped beach in a US state, computes the fixed grid the app lays on each one, and packs the result per state for phones to download. The app never computes a catalog beach's grid. It is computed here, once, and registered on the phone when someone arrives.
 
-Status, 21 October 2026: the pipeline takes one state at a time and three states are built: Hawaii, Kansas (the inland test), and California (the first mainland coast). See the table under **States built** below. The full national pull has not been run. Publishing is `python3 -m beachx_pack publish`, run by hand (no GitHub Actions); it has been dry-run but not yet pushed. See `DECISIONS.md` for every rule and why, and `NEXT.md` for what is left.
+Status, 21 October 2026: the pipeline takes one state at a time and four states are built: Hawaii, Kansas (the inland test), California (the first mainland coast), and Ohio (the Great Lakes test, still partial). See the table under **States built** below. The full national pull has not been run. Publishing is `python3 -m beachx_pack publish`, run by hand (no GitHub Actions); it has been dry-run but not yet pushed. See `DECISIONS.md` for every rule and why, and `NEXT.md` for what is left.
 
 ## States built
 
@@ -13,6 +13,7 @@ One row per state. Built 21 October 2026, pack commit d180376; rebuilt 5 Decembe
 | Hawaii | 4 of 4 | 472 | 463 | 83 / 136 / 244 | 441 | 524,288 | 440 sea, 2 lake | 6 / 13 / 77 / 4 | 2.3 MB | overpass-api.de |
 | Kansas | 7 of 15 | 67, 2 out of state | 65 | 0 / 12 / 53 | 63 | 9,001 | 62 lake, 1 river | 4 / 6 / 90 / 0 | 0.1 MB | overpass-api.de, then .fr from tile 7 |
 | California | 10 of 11 | 1,560, 128 out of state | 1,401 | 250 / 274 / 877 | 1,285 | 3,574,106 | 1,139 sea, 102 lake, 44 river | 31 / 16 / 49 / 4 | 12.3 MB | overpass-api.de, .fr for the northern 5 |
+| Ohio (partial) | 7 of 9 pulled | 1,174, 427 out of state | 621 | 6 / 36 / 579 | 597 | 119,605 | 370 lake, 4 river, 247 none | 1 / 11 / 51 / 1, 36 unknown | 0.75 MB | overpass-api.de until it blocked this machine |
 
 Each state has a coverage map in `maps/<st>.svg` ([Hawaii](maps/hi.svg), [Kansas](maps/ks.svg), [California](maps/ca.svg), [Ohio](maps/oh.svg)): beaches by tier, and in grey the tiles not yet pulled and the beaches with no grid.
 
@@ -21,6 +22,7 @@ Notes per state:
 - **Hawaii.** 9 merges of 18 elements, 22 node beaches with no grid. Every sea grid has a tide station; the terrain datum is the lidar's flattened sea. Waikiki is first. Primary rose from 56 to 83 once PAD-US covered every beach. Waikiki reads 99% dry. Pack JSON 8.4 MB, SQLite 7.4 MB.
 - **Kansas.** The inland test: generated 2° tiles over the TIGER box, reservoirs as lakes, no tide station or buoy by rule. Bloomington Beach on Clinton Lake is first. 56 wash or wet cells sit more than 20 m from the water on flat reservoir beaches that were below pool at flight. Pack JSON 0.5 MB, SQLite 0.5 MB.
 - **California.** 29 merges of 60 elements, 116 node beaches with no grid, 108 Oregon and 20 foreign elements left to their own runs. Every sea beach has its nearest NOAA station with a datum of MHW over NAVD 88, gaps filled from the nearest station within 50 km. Venice, Zuma, and Santa Monica lead. 587,171 wash cells (16%) are open sea inside oversized outlines near Crescent City and Humboldt Bay, and 244 grids rise more than 10 m where outlines take in bluffs and dunes; the surface byte is the planned answer. Pack JSON 46 MB, SQLite 38.6 MB.
+- **Ohio (partial, 5 December 2026).** The Great Lakes test, committed with gaps. Water was pulled for 2 of 9 tiles (MI_41N_85W and OH_38N_82W); the Lake Erie shore tiles OH_41N_83W and PA_41N_81W have none, so no beach is flagged `great_lakes` yet and 247 have no water kind, their cells unknown. Beaches are missing for OH_40N_84W and OH_40N_82W (central Ohio), and nearby for five tiles. No beach has a tide station. 58 beaches with no water found take a Lake Erie buoy (45xxx) by the no-water reach rule. 24 node beaches with no grid. overpass-api.de answered HTTP 406 to this machine after hours of retries, so the rest waits for it or another machine. Pack SQLite 4.3 MB.
 
 ## Run a state end to end
 
