@@ -18,10 +18,10 @@
       "state": "hi",
       "path": "us/hi/",
       "beaches": 463,
-      "primary": 83,
-      "grid_cells": 524273,
-      "pack_hash": "3bdd0dade9cb2c7f670fc51c2f9f97b943c6defe3ece518a87dca3d0f1eef9fc",
-      "run_date": "2026-12-05",
+      "primary": 85,
+      "grid_cells": 524299,
+      "pack_hash": "aefc3bf41c69454c353490d29135f53131a0afbe7f7331d2c3f6e74bb243eba5",
+      "run_date": "2026-12-07",
       "cell_record_version": 1
     },
     {

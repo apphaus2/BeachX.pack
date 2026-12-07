@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="932" height="875.5" viewBox="0 0 932 875.5" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="932" height="894.5" viewBox="0 0 932 894.5" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13">
 <title>Hawaii (HI) beach coverage</title>
 <defs>
 <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#e2e2e2"/><path d="M0 0V6" stroke="#a6a6a6" stroke-width="1.6"/></pattern>
@@ -363,7 +363,6 @@
 <circle cx="675.3" cy="478" r="2.8"/>
 <circle cx="417.2" cy="209.3" r="2.8"/>
 <circle cx="583.3" cy="295.3" r="2.8"/>
-<circle cx="684.4" cy="330" r="2.8"/>
 <circle cx="684.2" cy="331.5" r="2.8"/>
 <circle cx="615.1" cy="321.6" r="2.8"/>
 <circle cx="684.7" cy="325.9" r="2.8"/>
@@ -376,7 +375,6 @@
 <circle cx="592.2" cy="284.9" r="2.8"/>
 <circle cx="618.7" cy="340.3" r="2.8"/>
 <circle cx="618.5" cy="339.8" r="2.8"/>
-<circle cx="630.8" cy="298.4" r="2.8"/>
 <circle cx="443.7" cy="242.3" r="2.8"/>
 <circle cx="626.9" cy="301.2" r="2.8"/>
 <circle cx="502.2" cy="259.7" r="2.8"/>
@@ -474,9 +472,11 @@
 <circle cx="199.1" cy="140.4" r="4"><title>Kalapaki Beach</title></circle>
 <circle cx="437.7" cy="236.5" r="4"><title>Waimanalo Beach</title></circle>
 <circle cx="693.7" cy="523.7" r="4"><title>Kapahukapu (Manini Beach)</title></circle>
+<circle cx="684.4" cy="330" r="4"><title>Kōkī Beach</title></circle>
 <circle cx="681.8" cy="320.8" r="4"><title>Blacksand Beach</title></circle>
 <circle cx="685" cy="326.3" r="4"><title>Red Sand Beach</title></circle>
 <circle cx="617.8" cy="345.1" r="4"><title>Big Beach</title></circle>
+<circle cx="630.8" cy="298.4" r="4"><title>Hookipa Park Beach</title></circle>
 <circle cx="733.4" cy="606.1" r="4"><title>Papakōlea Beach</title></circle>
 <circle cx="675.2" cy="486" r="4"><title>Wawaloli Beach</title></circle>
 <circle cx="431.1" cy="224.5" r="4"><title>Kailua Beach</title></circle>
@@ -498,13 +498,14 @@
 </g>
 </g>
 <g id="summary" fill="#1f2328">
-<text x="16" y="716.5">Run date 2026-12-05   pack_hash 3bdd0dade9cb</text>
-<text x="16" y="735.5">Beaches 463: primary 83, secondary 136, minor 244</text>
+<text x="16" y="716.5">Run date 2026-12-07   pack_hash aefc3bf41c69</text>
+<text x="16" y="735.5">Beaches 463: primary 85, secondary 134, minor 244</text>
 <text x="16" y="754.5">Water: sea 440, lake 2, river 0, none 21</text>
 <text x="16" y="773.5">With grid 441 (without 22),  terrain heights 441,  tide station 461</text>
-<text x="16" y="792.5">Tiles pulled 4 of 4 (4 coastal, 0 inland; raw 2026-10)</text>
-<text x="16" y="811.5">Sources skipped or with errors: osm_water (3 errors)</text>
-<text x="16" y="830.5">outline: US Census TIGER/Line 2024; cropped to the tiles</text>
+<text x="16" y="792.5">Tiles pulled 4 of 4 (4 coastal, 0 inland; raw 2026-12)</text>
+<text x="16" y="811.5">Sources skipped or with errors: wikidata (1 errors; skipped: FetchError: FetchError:</text>
+<text x="16" y="830.5">  wikidata maxlag (https://www.wikidata.org/w/api.php))</text>
+<text x="16" y="849.5">outline: US Census TIGER/Line 2024; cropped to the tiles</text>
 </g>
 <g id="legend" fill="#1f2328">
 <circle cx="734" cy="711.5" r="4" fill="#7a0177" stroke="#7a0177" stroke-width="0.5"/>
@@ -522,5 +523,5 @@
 <rect x="727" y="819.5" width="14" height="12" fill="#fdfcf6" stroke="#5a5a5a" stroke-width="0.8"/>
 <text x="750" y="830">state outline</text>
 </g>
-<text x="916" y="869.5" font-size="10" fill="#57606a" text-anchor="end">Beaches © OpenStreetMap contributors (ODbL); outline US Census TIGER/Line</text>
+<text x="916" y="888.5" font-size="10" fill="#57606a" text-anchor="end">Beaches © OpenStreetMap contributors (ODbL); outline US Census TIGER/Line</text>
 </svg>

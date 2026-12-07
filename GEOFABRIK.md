@@ -59,7 +59,7 @@ Geofabrik publishes every US state as an `.osm.pbf` file, refreshed daily, with 
 - **Nearby:** the same but for edits since October (8 items deleted, 2 retagged `disused:amenity`, a few new) and one parking lot exactly 300 m away.
 - **Built pack:** the same 463 beaches, water kinds, and water sources. Two beaches rose to primary on amenities mapped since October (Hookipa Park Beach a shower, Kōkī Beach a toilet). 215 shapes were recomputed, mostly for river lines Overpass never returned for three of the four tiles, and their 68 grids need terrain pulled again before the pack is committed. `osm_changeset` is null, as Geofabrik strips it; nothing else in a record changes.
 
-The built pack was not committed: the next step is the sources queue for `2026-12`, so terrain covers the new grids.
+The sources queue for `2026-12` then re-measured terrain for the 68 new grids from rasters already on disk, and the pack was rebuilt and committed: no grid without terrain, no tide station or wiki entry lost.
 
 ## Decisions for Sky
 
