@@ -1,6 +1,6 @@
 # Geofabrik route: plan
 
-Status, 7 December 2026: built and checked on Hawaii (see **Hawaii, 7 December 2026** below); Kansas and California passed on 7 December too (see below); Overpass is still the default until Ohio passes. It replaces the Overpass queue's three queries (`osm`, `osm_nearby`, `osm_water`) with one download per state from Geofabrik, filtered on this machine with `osmium`. Nothing after the Overpass queue changes. Sky chose osmium over a pure-Python reader on 7 December: minutes per state instead of hours, at the cost of one program to install per machine.
+Status, 7 December 2026: built and checked on Hawaii (see **Hawaii, 7 December 2026** below); Kansas, California, and Ohio passed on 7 December too (see below); making it the default is step 6. It replaces the Overpass queue's three queries (`osm`, `osm_nearby`, `osm_water`) with one download per state from Geofabrik, filtered on this machine with `osmium`. Nothing after the Overpass queue changes. Sky chose osmium over a pure-Python reader on 7 December: minutes per state instead of hours, at the cost of one program to install per machine.
 
 ## Why
 
@@ -47,7 +47,7 @@ Geofabrik publishes every US state as an `.osm.pbf` file, refreshed daily, with 
 2. Done. **Look at Hawaii's file.** Coastline is included (642 ways), with versions and timestamps. Downloaded 7 December 2026: `hawaii-261206.osm.pbf`, 27.8 MB, md5 checked. Count beaches, coastline ways, water areas, river lines, and nearby items with osmium; confirm version and timestamp are present and coastline is included. If coastline is missing, add `osmdata.openstreetmap.de` coastline lines (also a download) before going further.
 3. Done: `beachx_pack/geofabrik.py`, `pull --via geofabrik`, `tests/test_geofabrik.py`. **The osmium wrapper and the extractor to tile files**, with the TIGER markers. Unit tests on small OPL fixtures, no osmium needed: in box, within 500 m, within 300 m, a crossing multipolygon, a foreign point. One full-tier test runs osmium on a tiny `.osm.pbf` made by `osmium cat` from an OPL fixture, skipped when osmium is absent.
 4. Done, see above. **Hawaii against its Overpass pull.** Extract Hawaii into a new month folder and build it. Every element id in October's Overpass tiles should be in the extract's tiles, except edits made since; the built pack should keep its 463 beaches, tiers, water kinds, and stations. Write down every difference and its cause.
-5. **Kansas, then California, then Ohio.** Kansas checks inland tiles and reservoirs, California the big file and the speed, Ohio the Great Lakes and the border buffer. Ohio's Lake Erie beaches should come out `great_lakes`, with 45xxx buoys and no tide station, which is NEXT.md step 12's test.
+5. Done 7 December 2026, see below. **Kansas, then California, then Ohio.** Kansas checks inland tiles and reservoirs, California the big file and the speed, Ohio the Great Lakes and the border buffer. Ohio's Lake Erie beaches should come out `great_lakes`, with 45xxx buoys and no tide station, which is NEXT.md step 12's test.
 6. **Make Geofabrik the default**, update `RAW.md`, `DECISIONS.md`, `README.md`, and NEXT.md step 13 (the national pull becomes 53 downloads and 53 filters instead of thousands of queries).
 
 ## Hawaii, 7 December 2026
@@ -73,3 +73,10 @@ One background run pulled both from their 6 December snapshots, then ran the sou
 - **Kansas:** every beach and field as in the committed pack, plus one beach mapped on 21 November. The two neighbour elements Overpass tiles brought back are not in Kansas's file, as step 5 of the design expects.
 - **California:** inland tiles were walked for the first time (20 of 38 tiles held a beach), adding 176 beaches, 135 on lakes and rivers. Six October beaches are gone: four were merged into polygons mapped since, two were deleted or retagged in OSM. 80 grids changed size, mostly coastline beaches; 13 were redrawn in OSM. One inland beach near Auburn now has a river and so no tide station (it had borrowed one 55 km away). Out-of-state elements fell from 128 to 9.
 - **A bug found on Ohio:** a beach whose terrain was measured for an earlier grid but that has no grid now was sent to be measured again and crashed the build. `assemble._terrain` now skips beaches without a grid (`tests/test_assemble_terrain.py`).
+
+## Ohio, 7 December 2026
+
+All 9 tiles in 11 minutes, replacing the partial Overpass pull: 684 beaches (63 more, none lost), every one with water but 9, no unknown cells.
+
+- **Great Lakes:** the first build flagged none. Ohio's file has no `natural=coastline` at all: OSM maps the Great Lakes as water multipolygons (Lake Erie is relation 4039900), and the 5 December rule looked only for coastline. The rule now takes the five lakes' polygons by Wikidata id or name, and the polygons within 10 m of them (DECISIONS.md). Then 292 Lake Erie beaches came out `great_lakes`, all with 45xxx buoys and no tide station: NEXT.md step 12's test. Hawaii, Kansas, and California rebuilt under the new derive key with no beach changed.
+- **Border buffer:** Geofabrik's `ohio.poly` (181 points) comes within 500 m of 11 beaches, the nearest 172 m, by the Michigan line and on the Ohio River at Steubenville. Ways and multipolygons crossing the edge are whole, so the Ohio River and the Michigan lakes were found; only water lying wholly across the line within 500 m could be missed. If that matters, filter the neighbour's file for those beaches' boxes.

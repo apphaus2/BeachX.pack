@@ -250,7 +250,7 @@ def place(tags: dict, lat: float, lon: float, codes: set, tiles_of: list[dict],
 GREAT_LAKES = "great_lakes"
 DERIVE_KEY = (f"tol={SIMPLIFY_TOLERANCE_M}|cell={gridlib.CELL_SIZE_M}|dec={COORD_DECIMALS}"
               f"|edge={shore.EDGE_TOL_M}|water={waterlib.SEARCH_M}|near={shore.NEAR_M}|y=up|side=water|edge=outside"
-              f"|lines_yield=2|lines={'/'.join(f'{k}{v:g}' for k, v in sorted(waterlib.LINE_WIDTH_M.items()))}")
+              f"|lines_yield=2|great_lakes=polygon|lines={'/'.join(f'{k}{v:g}' for k, v in sorted(waterlib.LINE_WIDTH_M.items()))}")
 
 
 def core_fields(el: dict, tags: dict, lat: float, lon: float, bbox, where: tuple) -> dict:
@@ -380,9 +380,11 @@ class WaterIndex:
                 f["hash"] = el.get("source_hash") or element_hash(el)
                 f["bbox"] = shore._bbox(f["lines"])
                 f["coastline"] = el.get("tags", {}).get("natural") == "coastline"
-                if f["coastline"] and f["great_lakes_tile"]:
+                f["great_lake"] = waterlib.is_great_lake(tags) or (
                     # the Great Lakes are the only coastline in a Great Lakes tile; an
                     # inland lake polygon there stays an ordinary lake
+                    f["coastline"] and f["great_lakes_tile"])
+                if f["great_lake"]:
                     f["kind"] = GREAT_LAKES
                 self.features.append(f)
         self._open_to_sea()
@@ -395,44 +397,49 @@ class WaterIndex:
     def _open_to_sea(self) -> None:
         """A lake or river polygon whose outline comes within
         water.OPENS_TO_SEA_M of the coastline opens to the sea: its water is
-        tidal, so it counts as sea (a lagoon, a harbour, a river mouth). In a
-        Great Lakes tile it opens to a Great Lake instead and counts as one.
+        tidal, so it counts as sea (a lagoon, a harbour, a river mouth). One
+        that comes that close to a Great Lake's polygon, or to the coastline
+        in a Great Lakes tile, opens to a Great Lake instead and counts as one.
         A river centre line (no polygons) never opens to the sea: it stays a
         river even where it ends at the coastline."""
         step = 0.001
         coast: dict[tuple[int, int], list] = {}
         for f in self.features:
-            if not f["coastline"]:
+            if not (f["coastline"] or f["great_lake"]):
                 continue
             for line in f["lines"]:
                 for a, b in zip(line, line[1:]):
                     for i in range(math.floor(min(a[0], b[0]) / step), math.floor(max(a[0], b[0]) / step) + 1):
                         for j in range(math.floor(min(a[1], b[1]) / step),
                                        math.floor(max(a[1], b[1]) / step) + 1):
-                            coast.setdefault((i, j), []).append((a, b))
+                            coast.setdefault((i, j), []).append((a, b, f["great_lake"]))
         if not coast:
             return
         for f in self.features:
-            if f["kind"] == "sea" or not f["polygons"]:
+            if f["kind"] == GREAT_LAKES or f["coastline"] or not (f["polygons"] or f["kind"] == "sea"):
                 continue
             for line in f["lines"]:
-                if any(self._near_coast(coast, lat, lng, step) for lat, lng in line):
-                    f["kind"] = GREAT_LAKES if f["great_lakes_tile"] else "sea"
+                hit = next((h for h in (self._near_coast(coast, lat, lng, step)
+                                        for lat, lng in line) if h is not None), None)
+                if hit is not None and (f["kind"] != "sea" or hit):  # sea-tagged water opens only onto a Great Lake
+                    f["kind"] = GREAT_LAKES if hit or f["great_lakes_tile"] else "sea"
                     f["opens_to_sea"] = True
                     break
 
     @staticmethod
-    def _near_coast(coast: dict, lat: float, lng: float, step: float) -> bool:
+    def _near_coast(coast: dict, lat: float, lng: float, step: float) -> bool | None:
+        """None when no coastline or Great Lake outline is within reach, else
+        whether the nearest one found is a Great Lake."""
         i, j = math.floor(lat / step), math.floor(lng / step)
         kx = 111320.0 * math.cos(math.radians(lat))
         for a in (i - 1, i, i + 1):
             for b in (j - 1, j, j + 1):
-                for (y1, x1), (y2, x2) in coast.get((a, b), ()):
+                for (y1, x1), (y2, x2), great in coast.get((a, b), ()):
                     ax, ay = (x1 - lng) * kx, (y1 - lat) * 110540.0
                     bx, by = (x2 - lng) * kx, (y2 - lat) * 110540.0
                     if shore._seg_dist(0.0, 0.0, ax, ay, bx, by) <= waterlib.OPENS_TO_SEA_M:
-                        return True
-        return False
+                        return great
+        return None
 
     def near(self, bbox) -> list[dict]:
         """Features whose box comes within water.SEARCH_M of the beach box."""

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="932" height="1182" viewBox="0 0 932 1182" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="932" height="1144" viewBox="0 0 932 1144" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13">
 <title>Ohio (OH) beach coverage</title>
 <defs>
 <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#e2e2e2"/><path d="M0 0V6" stroke="#a6a6a6" stroke-width="1.6"/></pattern>
@@ -18,15 +18,19 @@
 <rect x="175" y="618" width="283.5" height="304.7"><title>OH_38N_84W (pulled)</title></rect>
 <rect x="458.5" y="618" width="214" height="304.7"><title>OH_38N_82W (pulled)</title></rect>
 <rect x="54.6" y="431.1" width="120.5" height="186.9"><title>OH_40N_86W (pulled)</title></rect>
+<rect x="175" y="431.1" width="283.5" height="186.9"><title>OH_40N_84W (pulled)</title></rect>
+<rect x="458.5" y="431.1" width="214" height="186.9"><title>OH_40N_82W (pulled)</title></rect>
 </g>
 <g id="tiles-missing" fill="url(#hatch)" fill-opacity="0.75" stroke="#7d7d7d" stroke-width="1" stroke-dasharray="5 3">
-<rect x="175" y="431.1" width="283.5" height="186.9"><title>OH_40N_84W (not yet pulled)</title></rect>
-<rect x="458.5" y="431.1" width="214" height="186.9"><title>OH_40N_82W (not yet pulled)</title></rect>
 </g>
 <use xlink:href="#outline" fill="none" stroke="#5a5a5a" stroke-width="0.8" stroke-linejoin="round"/>
 <g id="beaches">
 <g class="minor nogrid" fill="none" stroke="#6e6e6e" stroke-width="1.1">
+<circle cx="564.4" cy="516.8" r="1.9"/>
+<circle cx="565.2" cy="515.6" r="1.9"/>
 <circle cx="252.2" cy="294.7" r="1.9"/>
+<circle cx="472.1" cy="531.7" r="1.9"/>
+<circle cx="471.4" cy="527.7" r="1.9"/>
 <circle cx="119.8" cy="779.8" r="1.9"/>
 <circle cx="536.1" cy="728.3" r="1.9"/>
 <circle cx="515.4" cy="372" r="1.9"/>
@@ -35,13 +39,12 @@
 <circle cx="227.2" cy="403.1" r="1.9"/>
 <circle cx="226.7" cy="403.2" r="1.9"/>
 <circle cx="255.2" cy="317.4" r="1.9"/>
-<circle cx="646.4" cy="419.9" r="1.9"/>
 <circle cx="234.1" cy="361.1" r="1.9"/>
 <circle cx="344.3" cy="305.5" r="1.9"/>
 <circle cx="342.2" cy="302.8" r="1.9"/>
 <circle cx="132.2" cy="427.1" r="1.9"/>
 <circle cx="151.2" cy="427.1" r="1.9"/>
-<circle cx="145.9" cy="434.9" r="1.9"/>
+<circle cx="145.7" cy="434.8" r="1.9"/>
 <circle cx="145.9" cy="434.2" r="1.9"/>
 <circle cx="317.4" cy="786.3" r="1.9"/>
 <circle cx="472.9" cy="360.4" r="1.9"/>
@@ -67,14 +70,18 @@
 <circle cx="323.6" cy="740.3" r="1.9"/>
 <circle cx="347.6" cy="330" r="1.9"/>
 <circle cx="247.5" cy="626.3" r="1.9"/>
+<circle cx="441.5" cy="614.9" r="1.9"/>
 <circle cx="491.4" cy="339.2" r="1.9"/>
 <circle cx="492.1" cy="339.3" r="1.9"/>
 <circle cx="492.3" cy="339.5" r="1.9"/>
 <circle cx="490.8" cy="339.1" r="1.9"/>
+<circle cx="535.8" cy="457.9" r="1.9"/>
+<circle cx="535.6" cy="457.7" r="1.9"/>
 <circle cx="342.4" cy="309" r="1.9"/>
 <circle cx="343" cy="308.8" r="1.9"/>
 <circle cx="128.5" cy="754.7" r="1.9"/>
 <circle cx="338.6" cy="304.1" r="1.9"/>
+<circle cx="385.5" cy="606.6" r="1.9"/>
 <circle cx="343.2" cy="309.7" r="1.9"/>
 <circle cx="343.3" cy="309.9" r="1.9"/>
 <circle cx="343.4" cy="310.1" r="1.9"/>
@@ -119,6 +126,7 @@
 <circle cx="587.9" cy="403.6" r="1.9"/>
 <circle cx="585.6" cy="405.4" r="1.9"/>
 <circle cx="246.7" cy="316.7" r="1.9"/>
+<circle cx="598.7" cy="611" r="1.9"/>
 <circle cx="156.8" cy="493.7" r="1.9"/>
 <circle cx="667.3" cy="328.7" r="1.9"/>
 <circle cx="666.5" cy="323" r="1.9"/>
@@ -126,6 +134,7 @@
 <circle cx="667.7" cy="327.3" r="1.9"/>
 <circle cx="667.6" cy="327.5" r="1.9"/>
 <circle cx="666.1" cy="317.6" r="1.9"/>
+<circle cx="176.2" cy="468.6" r="1.9"/>
 <circle cx="339.7" cy="313.5" r="1.9"/>
 <circle cx="340.3" cy="313.3" r="1.9"/>
 <circle cx="340.7" cy="313" r="1.9"/>
@@ -135,15 +144,31 @@
 <circle cx="530.8" cy="717" r="1.9"/>
 <circle cx="398.7" cy="831.6" r="1.9"/>
 <circle cx="659.5" cy="395.2" r="1.9"/>
+<circle cx="646.4" cy="419.9" r="1.9"/>
 <circle cx="103" cy="516.4" r="1.9"/>
 <circle cx="480.2" cy="340" r="1.9"/>
 <circle cx="129.6" cy="768.1" r="1.9"/>
 <circle cx="155.7" cy="351.4" r="1.9"/>
 <circle cx="222.8" cy="417.6" r="1.9"/>
+<circle cx="224.1" cy="432.3" r="1.9"/>
+<circle cx="223.9" cy="432.2" r="1.9"/>
+<circle cx="224" cy="432" r="1.9"/>
+<circle cx="224.1" cy="432" r="1.9"/>
 <circle cx="352.1" cy="329.1" r="1.9"/>
 <circle cx="468.4" cy="339.5" r="1.9"/>
 <circle cx="584.1" cy="403.9" r="1.9"/>
+<circle cx="657.2" cy="531.2" r="1.9"/>
+<circle cx="657.3" cy="530.9" r="1.9"/>
+<circle cx="657.2" cy="531.4" r="1.9"/>
+<circle cx="657.1" cy="531.7" r="1.9"/>
+<circle cx="656.9" cy="532.1" r="1.9"/>
+<circle cx="656.7" cy="532.6" r="1.9"/>
+<circle cx="656.4" cy="533.1" r="1.9"/>
+<circle cx="656" cy="534" r="1.9"/>
+<circle cx="657.4" cy="530.1" r="1.9"/>
+<circle cx="656.8" cy="528" r="1.9"/>
 <circle cx="479.9" cy="652.1" r="1.9"/>
+<circle cx="515.1" cy="489.7" r="1.9"/>
 <circle cx="83.6" cy="565" r="1.9"/>
 <circle cx="239.4" cy="737.7" r="1.9"/>
 <circle cx="232.8" cy="359.9" r="1.9"/>
@@ -193,6 +218,7 @@
 <circle cx="342.9" cy="304.7" r="1.9"/>
 <circle cx="342.8" cy="304" r="1.9"/>
 <circle cx="342.5" cy="303.7" r="1.9"/>
+<circle cx="574.6" cy="557.6" r="1.9"/>
 <circle cx="177.1" cy="704.5" r="1.9"/>
 <circle cx="517.7" cy="323.9" r="1.9"/>
 <circle cx="518.6" cy="323.1" r="1.9"/>
@@ -285,6 +311,7 @@
 <circle cx="343.8" cy="301.9" r="1.9"/>
 <circle cx="343.5" cy="301.8" r="1.9"/>
 <circle cx="343.3" cy="301.8" r="1.9"/>
+<circle cx="637.2" cy="527.2" r="1.9"/>
 <circle cx="249.3" cy="769" r="1.9"/>
 <circle cx="558.7" cy="357.2" r="1.9"/>
 <circle cx="263.7" cy="642.4" r="1.9"/>
@@ -292,6 +319,7 @@
 <circle cx="347.3" cy="336.6" r="1.9"/>
 <circle cx="571.2" cy="347.6" r="1.9"/>
 <circle cx="571.6" cy="347.9" r="1.9"/>
+<circle cx="233.4" cy="436.3" r="1.9"/>
 <circle cx="85.8" cy="342.1" r="1.9"/>
 <circle cx="146.2" cy="429.9" r="1.9"/>
 <circle cx="287.8" cy="342.6" r="1.9"/>
@@ -309,6 +337,7 @@
 <circle cx="343" cy="325.2" r="1.9"/>
 <circle cx="68.9" cy="366.1" r="1.9"/>
 <circle cx="137.5" cy="414.5" r="1.9"/>
+<circle cx="246.2" cy="466.5" r="1.9"/>
 <circle cx="145.2" cy="431.6" r="1.9"/>
 <circle cx="145.8" cy="431.7" r="1.9"/>
 <circle cx="145.8" cy="431.9" r="1.9"/>
@@ -322,7 +351,7 @@
 <circle cx="559.9" cy="330.4" r="1.9"/>
 <circle cx="126.3" cy="412.4" r="1.9"/>
 <circle cx="122.6" cy="411.6" r="1.9"/>
-<circle cx="145.7" cy="434.8" r="1.9"/>
+<circle cx="145.9" cy="434.9" r="1.9"/>
 <circle cx="146.3" cy="435.6" r="1.9"/>
 <circle cx="135" cy="423.2" r="1.9"/>
 <circle cx="133.8" cy="408.5" r="1.9"/>
@@ -330,8 +359,10 @@
 <circle cx="125.4" cy="459.4" r="1.9"/>
 <circle cx="121" cy="385.3" r="1.9"/>
 <circle cx="128.8" cy="529.2" r="1.9"/>
+<circle cx="271.7" cy="440.5" r="1.9"/>
 <circle cx="128.1" cy="435.1" r="1.9"/>
 <circle cx="124.7" cy="432.8" r="1.9"/>
+<circle cx="529.6" cy="604.1" r="1.9"/>
 <circle cx="309.4" cy="803.2" r="1.9"/>
 <circle cx="309.9" cy="802.2" r="1.9"/>
 <circle cx="310" cy="801.8" r="1.9"/>
@@ -420,6 +451,7 @@
 <circle cx="339.6" cy="771.4" r="1.9"/>
 <circle cx="339.2" cy="770.4" r="1.9"/>
 <circle cx="339.2" cy="768.8" r="1.9"/>
+<circle cx="493.4" cy="616.6" r="1.9"/>
 <circle cx="328.4" cy="779.5" r="1.9"/>
 <circle cx="328.4" cy="780" r="1.9"/>
 <circle cx="313.3" cy="804.4" r="1.9"/>
@@ -443,6 +475,8 @@
 <circle cx="229.6" cy="864" r="1.9"/>
 <circle cx="575.4" cy="283.4" r="1.9"/>
 <circle cx="549.8" cy="295.6" r="1.9"/>
+<circle cx="504.1" cy="454.6" r="1.9"/>
+<circle cx="504.4" cy="454.9" r="1.9"/>
 <circle cx="510.3" cy="376.3" r="1.9"/>
 <circle cx="510.3" cy="376.5" r="1.9"/>
 <circle cx="510.3" cy="375.9" r="1.9"/>
@@ -461,13 +495,19 @@
 <circle cx="428.2" cy="405.9" r="1.9"/>
 <circle cx="525.1" cy="316.4" r="1.9"/>
 <circle cx="526.1" cy="315.9" r="1.9"/>
+<circle cx="573.1" cy="494.3" r="1.9"/>
 <circle cx="263.4" cy="303.5" r="1.9"/>
+<circle cx="562.7" cy="517.4" r="1.9"/>
+<circle cx="189.7" cy="522.7" r="1.9"/>
 <circle cx="62.2" cy="645.7" r="1.9"/>
 <circle cx="167.4" cy="476.7" r="1.9"/>
 <circle cx="167.6" cy="476.7" r="1.9"/>
 <circle cx="540" cy="406.4" r="1.9"/>
 <circle cx="534" cy="400.7" r="1.9"/>
 <circle cx="78.6" cy="300.9" r="1.9"/>
+<circle cx="564.8" cy="517.8" r="1.9"/>
+<circle cx="308.5" cy="548.5" r="1.9"/>
+<circle cx="224" cy="458.8" r="1.9"/>
 <circle cx="362.1" cy="317.1" r="1.9"/>
 <circle cx="359.6" cy="321.3" r="1.9"/>
 <circle cx="358.6" cy="320.5" r="1.9"/>
@@ -475,12 +515,15 @@
 <circle cx="358.4" cy="320.4" r="1.9"/>
 <circle cx="405.9" cy="352.1" r="1.9"/>
 <circle cx="408" cy="351.3" r="1.9"/>
+<circle cx="616.8" cy="468" r="1.9"/>
+<circle cx="474.8" cy="457.6" r="1.9"/>
 <circle cx="266.3" cy="334.2" r="1.9"/>
 <circle cx="91.5" cy="300" r="1.9"/>
 <circle cx="561.6" cy="373.9" r="1.9"/>
 <circle cx="67.9" cy="697.4" r="1.9"/>
 <circle cx="68" cy="697.6" r="1.9"/>
 <circle cx="270.5" cy="300.3" r="1.9"/>
+<circle cx="187.7" cy="524.5" r="1.9"/>
 <circle cx="347" cy="304.5" r="1.9"/>
 <circle cx="346.9" cy="304.4" r="1.9"/>
 <circle cx="357.4" cy="332" r="1.9"/>
@@ -488,11 +531,13 @@
 <circle cx="357.4" cy="332" r="1.9"/>
 <circle cx="360.8" cy="321.5" r="1.9"/>
 <circle cx="361.7" cy="320.6" r="1.9"/>
+<circle cx="333.1" cy="597.5" r="1.9"/>
 <circle cx="430.8" cy="344.4" r="1.9"/>
 <circle cx="387.2" cy="359.8" r="1.9"/>
 <circle cx="401.6" cy="658.2" r="1.9"/>
 <circle cx="284.5" cy="689.4" r="1.9"/>
 <circle cx="385.6" cy="359.3" r="1.9"/>
+<circle cx="530.4" cy="602.1" r="1.9"/>
 <circle cx="603.4" cy="270.9" r="1.9"/>
 <circle cx="80.6" cy="615.5" r="1.9"/>
 <circle cx="498.1" cy="388.7" r="1.9"/>
@@ -512,9 +557,16 @@
 <circle cx="212.6" cy="627.4" r="1.9"/>
 <circle cx="624.8" cy="311.8" r="1.9"/>
 <circle cx="625.3" cy="312.3" r="1.9"/>
+<circle cx="580.3" cy="470.7" r="1.9"/>
 <circle cx="307" cy="621" r="1.9"/>
 <circle cx="155.1" cy="658.6" r="1.9"/>
+<circle cx="575.7" cy="526.7" r="1.9"/>
+<circle cx="575.8" cy="526.3" r="1.9"/>
+<circle cx="576.2" cy="525.3" r="1.9"/>
+<circle cx="576.1" cy="524.4" r="1.9"/>
+<circle cx="578" cy="523.9" r="1.9"/>
 <circle cx="406.7" cy="351.6" r="1.9"/>
+<circle cx="503.2" cy="431.6" r="1.9"/>
 <circle cx="325.6" cy="334.5" r="1.9"/>
 <circle cx="145.1" cy="490.1" r="1.9"/>
 <circle cx="314.9" cy="328.9" r="1.9"/>
@@ -569,6 +621,7 @@
 <circle cx="457.4" cy="334.9" r="1.9"/>
 <circle cx="344.1" cy="307.2" r="1.9"/>
 <circle cx="365.8" cy="345.3" r="1.9"/>
+<circle cx="319.9" cy="573.9" r="1.9"/>
 <circle cx="560.2" cy="288.8" r="1.9"/>
 <circle cx="273.1" cy="358.4" r="1.9"/>
 <circle cx="271.5" cy="361.7" r="1.9"/>
@@ -583,6 +636,7 @@
 <circle cx="156.2" cy="332" r="1.9"/>
 <circle cx="105" cy="412.1" r="1.9"/>
 <circle cx="251.2" cy="296" r="1.9"/>
+<circle cx="481.1" cy="562.8" r="1.9"/>
 <circle cx="499" cy="337.7" r="1.9"/>
 <circle cx="492.9" cy="339.6" r="1.9"/>
 <circle cx="492.5" cy="339.5" r="1.9"/>
@@ -626,9 +680,13 @@
 <circle cx="342.3" cy="302.5" r="2.8"/>
 <circle cx="249.3" cy="770.8" r="2.8"/>
 <circle cx="271.5" cy="788.5" r="2.8"/>
+<circle cx="280.6" cy="617.4" r="2.8"/>
 <circle cx="342.4" cy="324.5" r="2.8"/>
+<circle cx="522.1" cy="435.4" r="2.8"/>
 <circle cx="422.7" cy="418.5" r="2.8"/>
 <circle cx="216" cy="302" r="2.8"/>
+<circle cx="573.5" cy="492.3" r="2.8"/>
+<circle cx="191.8" cy="529" r="2.8"/>
 <circle cx="172.5" cy="709" r="2.8"/>
 <circle cx="519.6" cy="322" r="2.8"/>
 <circle cx="519.9" cy="321.7" r="2.8"/>
@@ -637,11 +695,15 @@
 <circle cx="570.6" cy="346.1" r="2.8"/>
 <circle cx="359.2" cy="316.7" r="2.8"/>
 <circle cx="344.6" cy="326.8" r="2.8"/>
+<circle cx="410.2" cy="535.8" r="2.8"/>
+<circle cx="409.3" cy="536.1" r="2.8"/>
+<circle cx="409" cy="540.4" r="2.8"/>
 <circle cx="551.5" cy="356.3" r="2.8"/>
 <circle cx="536.4" cy="306.7" r="2.8"/>
 <circle cx="493.5" cy="339.7" r="2.8"/>
 <circle cx="343.3" cy="309.2" r="2.8"/>
 <circle cx="369.4" cy="876" r="2.8"/>
+<circle cx="523" cy="436.9" r="2.8"/>
 <circle cx="189.3" cy="733.6" r="2.8"/>
 <circle cx="340.6" cy="298" r="2.8"/>
 <circle cx="495.4" cy="339.8" r="2.8"/>
@@ -652,6 +714,7 @@
 <circle cx="339.8" cy="310.9" r="4"><title>Stone Beach</title></circle>
 <circle cx="381.7" cy="357.3" r="4"><title>Nickel Plate Beach</title></circle>
 <circle cx="561.2" cy="289.3" r="4"><title>Fairport Harbor Lakefront Park</title></circle>
+<circle cx="320.9" cy="582.4" r="4"><title>Alum Creek Beach</title></circle>
 <circle cx="263.4" cy="302.9" r="4"><title>Erie Beach</title></circle>
 <circle cx="362.2" cy="340.7" r="4"><title>Cedar Point Beach</title></circle>
 <circle cx="662.1" cy="250.6" r="4"><title>Conneaut Beach</title></circle>
@@ -659,16 +722,14 @@
 </g>
 </g>
 <g id="summary" fill="#1f2328">
-<text x="16" y="966">Run date 2026-12-05   pack_hash 77dd9c86baf9</text>
-<text x="16" y="985">Beaches 621: primary 6, secondary 36, minor 579</text>
-<text x="16" y="1004">Water: sea 0, lake 370, river 4, none 247</text>
-<text x="16" y="1023">With grid 597 (without 24),  terrain heights 597,  tide station 0</text>
-<text x="16" y="1042">Tiles pulled 7 of 9 (3 coastal, 6 inland; raw 2026-12)</text>
-<text x="16" y="1061">Not yet pulled: OH_40N_84W, OH_40N_82W</text>
-<text x="16" y="1080">Sources skipped or with errors: osm (2 errors), osm_water (7 errors), osm_nearby (5 errors),</text>
-<text x="16" y="1099">  wikidata (1 errors; skipped: FetchError: FetchError: wikidata maxlag</text>
-<text x="16" y="1118">  (https://www.wikidata.org/w/api.php))</text>
-<text x="16" y="1137">outline: US Census TIGER/Line 2024</text>
+<text x="16" y="966">Run date 2026-12-07   pack_hash c4672b47520c</text>
+<text x="16" y="985">Beaches 684: primary 7, secondary 44, minor 633</text>
+<text x="16" y="1004">Water: sea 0, lake 592, river 83, none 9</text>
+<text x="16" y="1023">With grid 657 (without 27),  terrain heights 657,  tide station 0</text>
+<text x="16" y="1042">Tiles pulled 9 of 9 (3 coastal, 6 inland; raw 2026-12)</text>
+<text x="16" y="1061">Sources skipped or with errors: wikidata (1 errors; skipped: FetchError: FetchError:</text>
+<text x="16" y="1080">  wikidata maxlag (https://www.wikidata.org/w/api.php))</text>
+<text x="16" y="1099">outline: US Census TIGER/Line 2024</text>
 </g>
 <g id="legend" fill="#1f2328">
 <circle cx="734" cy="961" r="4" fill="#7a0177" stroke="#7a0177" stroke-width="0.5"/>
@@ -686,5 +747,5 @@
 <rect x="727" y="1069" width="14" height="12" fill="#fdfcf6" stroke="#5a5a5a" stroke-width="0.8"/>
 <text x="750" y="1079.5">state outline</text>
 </g>
-<text x="916" y="1176" font-size="10" fill="#57606a" text-anchor="end">Beaches © OpenStreetMap contributors (ODbL); outline US Census TIGER/Line</text>
+<text x="916" y="1138" font-size="10" fill="#57606a" text-anchor="end">Beaches © OpenStreetMap contributors (ODbL); outline US Census TIGER/Line</text>
 </svg>

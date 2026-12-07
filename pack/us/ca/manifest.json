@@ -5,8 +5,8 @@
   "state": "CA",
   "cell_record_version": 1,
   "run_date": "2026-12-07",
-  "derive": "tol=3.0|cell=5|dec=7|edge=10.0|water=500|near=60.0|y=up|side=water|edge=outside|lines_yield=2|lines=canal10/river20/stream5",
-  "pack_hash": "225e0630cab2fd120248237968be153669b5ece216457f280bc47bb1892eaa84",
+  "derive": "tol=3.0|cell=5|dec=7|edge=10.0|water=500|near=60.0|y=up|side=water|edge=outside|lines_yield=2|great_lakes=polygon|lines=canal10/river20/stream5",
+  "pack_hash": "402a2c5fbcbfe5e34d737f1ef256b06798799ff6325af823cbfce82b5b0b411d",
   "attribution": "© OpenStreetMap contributors (ODbL-1.0). Wikidata facts CC0. Wikipedia descriptions CC BY-SA 4.0 (source URL per beach). NOAA, NWS, US Census, USGS PAD-US, and USGS 3DEP data are US public domain.",
   "sources": [
     {
@@ -401,39 +401,32 @@
       "cells_wash": 1121736,
       "cells_wet": 580444,
       "elements": 1616,
-      "geometry_merged": 25,
-      "geometry_node": 54,
-      "geometry_ok": 680,
+      "geometry_merged": 34,
+      "geometry_node": 128,
+      "geometry_ok": 1416,
+      "geometry_open_way": 2,
       "merged_beaches": 34,
       "merged_elements": 70,
       "nearby_items": 5736,
       "other_state": 9,
-      "shapes_computed": 759,
-      "shapes_reused": 821
+      "shapes_computed": 1580
     },
     "overrides": {
       "applied": 0,
       "unmatched": []
     },
     "block_changes": {
-      "geometry_changed": 759,
-      "geometry_removed": 6,
-      "geometry_unchanged": 821,
-      "land_changed": 177,
-      "land_unchanged": 1394,
-      "nearby_changed": 222,
-      "nearby_unchanged": 1349,
-      "places_changed": 210,
-      "places_unchanged": 1361,
-      "stations_changed": 212,
-      "stations_unchanged": 1359,
-      "terrain_changed": 246,
+      "geometry_changed": 9,
+      "geometry_unchanged": 1571,
+      "land_unchanged": 1571,
+      "nearby_unchanged": 1571,
+      "places_unchanged": 1571,
+      "stations_unchanged": 1571,
       "terrain_kept": 1192,
-      "weather_changed": 69,
-      "weather_unchanged": 493,
-      "wiki_changed": 3,
+      "terrain_unchanged": 246,
+      "weather_unchanged": 562,
       "wiki_kept": 193,
-      "wiki_unchanged": 15
+      "wiki_unchanged": 18
     }
   },
   "files": {

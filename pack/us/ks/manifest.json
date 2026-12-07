@@ -5,8 +5,8 @@
   "state": "KS",
   "cell_record_version": 1,
   "run_date": "2026-12-07",
-  "derive": "tol=3.0|cell=5|dec=7|edge=10.0|water=500|near=60.0|y=up|side=water|edge=outside|lines_yield=2|lines=canal10/river20/stream5",
-  "pack_hash": "99f0482946a5924dee04f8f76548f273fc7d9175b349e6101c0798bda5042818",
+  "derive": "tol=3.0|cell=5|dec=7|edge=10.0|water=500|near=60.0|y=up|side=water|edge=outside|lines_yield=2|great_lakes=polygon|lines=canal10/river20/stream5",
+  "pack_hash": "8e4309504bbf5e97e3840795d759787cfa86e5099e1da097e87e57a5562320a5",
   "attribution": "© OpenStreetMap contributors (ODbL-1.0). Wikidata facts CC0. Wikipedia descriptions CC BY-SA 4.0 (source URL per beach). NOAA, NWS, US Census, USGS PAD-US, and USGS 3DEP data are US public domain.",
   "sources": [
     {
@@ -388,29 +388,23 @@
       "cells_wash": 394,
       "cells_wet": 545,
       "elements": 66,
-      "geometry_node": 1,
-      "geometry_ok": 29,
+      "geometry_node": 2,
+      "geometry_ok": 64,
       "nearby_items": 249,
-      "shapes_computed": 30,
-      "shapes_reused": 36
+      "shapes_computed": 66
     },
     "overrides": {
       "applied": 0,
       "unmatched": []
     },
     "block_changes": {
-      "geometry_changed": 30,
-      "geometry_unchanged": 36,
-      "land_changed": 1,
-      "land_unchanged": 65,
-      "nearby_changed": 2,
-      "nearby_unchanged": 64,
-      "places_changed": 1,
-      "places_unchanged": 65,
-      "stations_changed": 1,
-      "stations_unchanged": 65,
-      "terrain_changed": 1,
+      "geometry_unchanged": 66,
+      "land_unchanged": 66,
+      "nearby_unchanged": 66,
+      "places_unchanged": 66,
+      "stations_unchanged": 66,
       "terrain_kept": 63,
+      "terrain_unchanged": 1,
       "weather_unchanged": 12
     }
   },

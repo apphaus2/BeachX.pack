@@ -259,6 +259,36 @@ class InlandStationTests(unittest.TestCase):
             water = geo["beach_osm_w1"]["data"]["shape"]["water"]
             self.assertEqual((water["kind"], water["great_lakes"]), ("lake", True))
 
+    def test_great_lake_polygon_and_the_bay_beside_it_are_great_lakes(self):
+        # OSM maps the Great Lakes as natural=water multipolygons, not coastline
+        # (Ohio's file has no coastline at all); a bay polygon that opens onto one
+        # is Great Lakes water too, in any tile, and never sea.
+        from beachx_pack import normalize
+        from tests.fixtures import marker, rect, tile, way
+        from tests.test_shore import along, coastline
+
+        def shape(water, region):
+            beach = way(1, rect(100, 30, 0), {"natural": "beach"})
+            t = tile("OH_A", [beach, marker("US", ["way/1"]), marker("US-OH", ["way/1"])], "OH")
+            w = tile("OH_A", water, "OH")
+            w["tile"]["region"] = region
+            geo, _ = normalize.geometry_blocks([t], {}, water_tiles=[w])
+            return geo["beach_osm_w1"]["data"]["shape"]["water"]
+
+        def box(oid, near, far, tags):
+            c = [along(0, -150, near), along(0, 150, near), along(0, 150, far), along(0, -150, far)]
+            return coastline(oid, c + c[:1], tags)
+
+        erie = {"natural": "water", "water": "lake", "name": "Lake Erie", "wikidata": "Q5492"}
+        for region in ("great_lakes", "inland"):
+            water = shape([box(5, 15, 3000, erie)], region)
+            self.assertEqual((water["kind"], water["great_lakes"]), ("lake", True), region)
+            bay = box(6, 15, 400, {"natural": "water", "water": "bay"})
+            water = shape([bay, box(5, 400, 3000, erie)], region)
+            self.assertEqual((water["kind"], water["great_lakes"]), ("lake", True), region)
+        other = shape([box(5, 15, 3000, {"natural": "water", "name": "Mosquito Lake"})], "great_lakes")
+        self.assertEqual((other["kind"], other["great_lakes"]), ("lake", False))
+
     def test_great_lakes_buoy_and_margin_only_on_the_great_lakes_shore(self):
         from beachx_pack.sources import waves
         (self.raw / waves.NAME).mkdir()

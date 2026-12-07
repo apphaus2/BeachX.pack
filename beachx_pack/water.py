@@ -59,6 +59,17 @@ def build_query(bbox: tuple[float, float, float, float]) -> str:
     return "\n".join(lines) + "\n"
 
 
+# The five Great Lakes by Wikidata id, names as a fallback. OSM maps them as
+# natural=water multipolygons (Lake Erie is relation 4039900), not coastline.
+GREAT_LAKES_QIDS = {"Q1066", "Q1169", "Q1383", "Q5492", "Q1062"}  # Superior, Michigan, Huron, Erie, Ontario
+GREAT_LAKES_NAMES = {"Lake Superior", "Lake Michigan", "Lake Huron", "Lake Erie", "Lake Ontario"}
+
+
+def is_great_lake(tags: dict) -> bool:
+    return tags.get("natural") == "water" and (tags.get("wikidata") in GREAT_LAKES_QIDS
+                                               or tags.get("name") in GREAT_LAKES_NAMES)
+
+
 def kind_of(tags: dict) -> str | None:
     """sea (coastline, or salt or tidal water), lake, or river. A lake
     polygon that touches the coastline is turned into sea later
