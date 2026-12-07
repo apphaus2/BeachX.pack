@@ -49,6 +49,7 @@ One folder per state and run month (`YYYY-MM`, UTC), plus the whole-file downloa
 | `raw/<st>/<run-month>/_status/<source>.json` | what the last pull of that source did: date, calls, ok, errors, cached, seconds, endpoint, note. A block counts as pulled in this run when one of its sources has a status file here. The newest `date` is the run date the build stamps on the pack. |
 | `raw/downloads/padus/PADUS4_1_State_<ST>_GDB_KMZ.zip` | the PAD-US state download (or `<ST>_export.geojson`, the fallback) |
 | `raw/downloads/tiger/tl_2024_us_state.zip` | Census TIGER/Line state boundaries |
+| `raw/downloads/geofabrik/<YYMMDD>/<slug>-<YYMMDD>.osm.pbf` and `.md5` | a state's Geofabrik snapshot (`--via geofabrik`), with `<slug>-<YYMMDD>.beaches.opl.gz`, `.near.opl.gz`, and `.filter.json`, what osmium kept of it; osmium itself works on a local copy under the system temp folder (`BEACHX_OSMIUM_WORK`), since WSL cannot read the share |
 | `raw/downloads/gazetteer/2025_Gaz_place_national.zip` | Census Gazetteer places |
 
 Keep a run's folder until its pack is reviewed and committed; keep the latest run with terrain rasters if you may change grid rules or add water-edge overrides.

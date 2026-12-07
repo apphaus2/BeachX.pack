@@ -109,10 +109,17 @@ def pull_overpass(args: argparse.Namespace, raw_dir: Path, chosen: list[str],
         print("overpass queue: nothing selected")
         return True
     tiles = args._tiles
-    print(f"overpass queue: {len(tiles)} tiles, queries {', '.join(kinds)}")
+    via = getattr(args, "via", None) or "overpass"
+    print(f"overpass queue: {len(tiles)} tiles, queries {', '.join(kinds)}, via {via}")
     ok = True
-    for kind, st in overpass.pull_tiles(tiles, raw_dir, kinds=kinds, force=args.force,
-                                        endpoints=args.endpoint or None).items():
+    if via == "geofabrik":
+        from . import geofabrik
+        results = geofabrik.pull_tiles(args.state.upper(), tiles, raw_dir, kinds=kinds,
+                                       force=args.force)
+    else:
+        results = overpass.pull_tiles(tiles, raw_dir, kinds=kinds, force=args.force,
+                                      endpoints=args.endpoint or None)
+    for kind, st in results.items():
         blocks.write_status(raw_dir, kind, st)
         ok &= not st["failed_tiles"]
         print(f"overpass {kind}: {st['calls']} calls, {st['cached']} cached, "
@@ -387,6 +394,10 @@ def parser() -> argparse.ArgumentParser:
         sp.add_argument("--wikipedia-limit", type=int, default=1000)
         sp.add_argument("--endpoint", action="append",
                         help="Overpass endpoint to use instead of the defaults (repeatable)")
+        sp.add_argument("--via", choices=("overpass", "geofabrik"), default="overpass",
+                        help="where the overpass queue gets OSM data: overpass (the Overpass API, "
+                             "default) or geofabrik (the state's .osm.pbf snapshot, filtered with "
+                             "osmium; see GEOFABRIK.md)")
         sp.add_argument("--queue", choices=("overpass", "sources", "both"), default="both",
                         help="overpass: geometry and nearby tiles; sources: everything else, "
                              "from the tiles on disk; both (default): overpass, then sources")

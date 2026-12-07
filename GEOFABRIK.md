@@ -1,6 +1,6 @@
 # Geofabrik route: plan
 
-Status, 7 December 2026: a plan, not built. It replaces the Overpass queue's three queries (`osm`, `osm_nearby`, `osm_water`) with one download per state from Geofabrik, filtered on this machine with `osmium`. Nothing after the Overpass queue changes. Sky chose osmium over a pure-Python reader on 7 December: minutes per state instead of hours, at the cost of one program to install per machine.
+Status, 7 December 2026: built and checked on Hawaii (see **Hawaii, 7 December 2026** below); Overpass is still the default until Kansas, California, and Ohio pass. It replaces the Overpass queue's three queries (`osm`, `osm_nearby`, `osm_water`) with one download per state from Geofabrik, filtered on this machine with `osmium`. Nothing after the Overpass queue changes. Sky chose osmium over a pure-Python reader on 7 December: minutes per state instead of hours, at the cost of one program to install per machine.
 
 ## Why
 
@@ -43,12 +43,23 @@ Geofabrik publishes every US state as an `.osm.pbf` file, refreshed daily, with 
 
 ## Steps
 
-1. **Install osmium** in WSL here (Sky runs the apt line) and with brew on the Mac.
-2. **Look at Hawaii's file.** Downloaded 7 December 2026: `hawaii-261206.osm.pbf`, 27.8 MB, md5 checked. Count beaches, coastline ways, water areas, river lines, and nearby items with osmium; confirm version and timestamp are present and coastline is included. If coastline is missing, add `osmdata.openstreetmap.de` coastline lines (also a download) before going further.
-3. **The osmium wrapper and the extractor to tile files**, with the TIGER markers. Unit tests on small OPL fixtures, no osmium needed: in box, within 500 m, within 300 m, a crossing multipolygon, a foreign point. One full-tier test runs osmium on a tiny `.osm.pbf` made by `osmium cat` from an OPL fixture, skipped when osmium is absent.
-4. **Hawaii against its Overpass pull.** Extract Hawaii into a new month folder and build it. Every element id in October's Overpass tiles should be in the extract's tiles, except edits made since; the built pack should keep its 463 beaches, tiers, water kinds, and stations. Write down every difference and its cause.
+1. Done 7 December 2026. **Install osmium** in WSL here (1.16.0); on the Mac with brew when it pulls.
+2. Done. **Look at Hawaii's file.** Coastline is included (642 ways), with versions and timestamps. Downloaded 7 December 2026: `hawaii-261206.osm.pbf`, 27.8 MB, md5 checked. Count beaches, coastline ways, water areas, river lines, and nearby items with osmium; confirm version and timestamp are present and coastline is included. If coastline is missing, add `osmdata.openstreetmap.de` coastline lines (also a download) before going further.
+3. Done: `beachx_pack/geofabrik.py`, `pull --via geofabrik`, `tests/test_geofabrik.py`. **The osmium wrapper and the extractor to tile files**, with the TIGER markers. Unit tests on small OPL fixtures, no osmium needed: in box, within 500 m, within 300 m, a crossing multipolygon, a foreign point. One full-tier test runs osmium on a tiny `.osm.pbf` made by `osmium cat` from an OPL fixture, skipped when osmium is absent.
+4. Done, see above. **Hawaii against its Overpass pull.** Extract Hawaii into a new month folder and build it. Every element id in October's Overpass tiles should be in the extract's tiles, except edits made since; the built pack should keep its 463 beaches, tiers, water kinds, and stations. Write down every difference and its cause.
 5. **Kansas, then California, then Ohio.** Kansas checks inland tiles and reservoirs, California the big file and the speed, Ohio the Great Lakes and the border buffer. Ohio's Lake Erie beaches should come out `great_lakes`, with 45xxx buoys and no tide station, which is NEXT.md step 12's test.
 6. **Make Geofabrik the default**, update `RAW.md`, `DECISIONS.md`, `README.md`, and NEXT.md step 13 (the national pull becomes 53 downloads and 53 filters instead of thousands of queries).
+
+## Hawaii, 7 December 2026
+
+`pull --state HI --queue overpass --via geofabrik --run-month 2026-12` took 38 s, 7 s of it osmium, against hours from Overpass. Against October's Overpass tiles:
+
+- **Beaches:** identical, 474 of 474 element ids in every tile, with the same state markers.
+- **Water:** the same but for edits since October (5 ponds deleted, a few new), and one tile where the December Overpass re-pull returned 33 more: `subbox.py` asks for widened, merged boxes around the beaches, wider than 500 m, while the extractor keeps exactly what lies within 500 m. The build reads only water within 500 m, so nothing is lost.
+- **Nearby:** the same but for edits since October (8 items deleted, 2 retagged `disused:amenity`, a few new) and one parking lot exactly 300 m away.
+- **Built pack:** the same 463 beaches, water kinds, and water sources. Two beaches rose to primary on amenities mapped since October (Hookipa Park Beach a shower, Kōkī Beach a toilet). 215 shapes were recomputed, mostly for river lines Overpass never returned for three of the four tiles, and their 68 grids need terrain pulled again before the pack is committed. `osm_changeset` is null, as Geofabrik strips it; nothing else in a record changes.
+
+The built pack was not committed: the next step is the sources queue for `2026-12`, so terrain covers the new grids.
 
 ## Decisions for Sky
 
