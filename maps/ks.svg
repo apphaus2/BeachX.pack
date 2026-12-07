@@ -75,6 +75,7 @@
 <circle cx="166.7" cy="255" r="1.9"/>
 <circle cx="222.7" cy="478.9" r="1.9"/>
 <circle cx="302.7" cy="237.9" r="1.9"/>
+<circle cx="336.5" cy="149.2" r="1.9"/>
 <circle cx="776.9" cy="207.6" r="1.9"/>
 <circle cx="759" cy="209.2" r="1.9"/>
 <circle cx="614.9" cy="494.7" r="1.9"/>
@@ -107,12 +108,12 @@
 </g>
 </g>
 <g id="summary" fill="#1f2328">
-<text x="16" y="551.8">Run date 2026-12-05   pack_hash 64a230afdd35</text>
-<text x="16" y="570.8">Beaches 65: primary 0, secondary 12, minor 53</text>
-<text x="16" y="589.8">Water: sea 0, lake 62, river 1, none 2</text>
-<text x="16" y="608.8">With grid 63 (without 2),  terrain heights 63,  tide station 0</text>
-<text x="16" y="627.8">Tiles pulled 15 of 15 (0 coastal, 15 inland; raw 2026-10)</text>
-<text x="16" y="646.8">Sources skipped or with errors: osm_water (1 errors)</text>
+<text x="16" y="551.8">Run date 2026-12-07   pack_hash 99f0482946a5</text>
+<text x="16" y="570.8">Beaches 66: primary 0, secondary 12, minor 54</text>
+<text x="16" y="589.8">Water: sea 0, lake 63, river 1, none 2</text>
+<text x="16" y="608.8">With grid 64 (without 2),  terrain heights 64,  tide station 0</text>
+<text x="16" y="627.8">Tiles pulled 15 of 15 (0 coastal, 15 inland; raw 2026-12)</text>
+<text x="16" y="646.8">Sources skipped or with errors: none</text>
 <text x="16" y="665.8">outline: US Census TIGER/Line 2024</text>
 </g>
 <g id="legend" fill="#1f2328">

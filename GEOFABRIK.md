@@ -1,6 +1,6 @@
 # Geofabrik route: plan
 
-Status, 7 December 2026: built and checked on Hawaii (see **Hawaii, 7 December 2026** below); Overpass is still the default until Kansas, California, and Ohio pass. It replaces the Overpass queue's three queries (`osm`, `osm_nearby`, `osm_water`) with one download per state from Geofabrik, filtered on this machine with `osmium`. Nothing after the Overpass queue changes. Sky chose osmium over a pure-Python reader on 7 December: minutes per state instead of hours, at the cost of one program to install per machine.
+Status, 7 December 2026: built and checked on Hawaii (see **Hawaii, 7 December 2026** below); Kansas and California passed on 7 December too (see below); Overpass is still the default until Ohio passes. It replaces the Overpass queue's three queries (`osm`, `osm_nearby`, `osm_water`) with one download per state from Geofabrik, filtered on this machine with `osmium`. Nothing after the Overpass queue changes. Sky chose osmium over a pure-Python reader on 7 December: minutes per state instead of hours, at the cost of one program to install per machine.
 
 ## Why
 
@@ -65,3 +65,11 @@ The sources queue for `2026-12` then re-measured terrain for the 68 new grids fr
 
 - **TIGER for state lines.** TIGER is the Census's own boundary and already on the share; OSM's admin areas, which Overpass used, can differ near water. Beaches near a state line may change state, and step 4 lists them.
 - **Downloads.** About 1.65 GB for Hawaii, Kansas, California, and Ohio, then about 11.5 GB a month for the national run, all on the share.
+
+## Kansas and California, 7 December 2026
+
+One background run pulled both from their 6 December snapshots, then ran the sources queue and built. Kansas took 4 minutes, California 33.
+
+- **Kansas:** every beach and field as in the committed pack, plus one beach mapped on 21 November. The two neighbour elements Overpass tiles brought back are not in Kansas's file, as step 5 of the design expects.
+- **California:** inland tiles were walked for the first time (20 of 38 tiles held a beach), adding 176 beaches, 135 on lakes and rivers. Six October beaches are gone: four were merged into polygons mapped since, two were deleted or retagged in OSM. 80 grids changed size, mostly coastline beaches; 13 were redrawn in OSM. One inland beach near Auburn now has a river and so no tide station (it had borrowed one 55 km away). Out-of-state elements fell from 128 to 9.
+- **A bug found on Ohio:** a beach whose terrain was measured for an earlier grid but that has no grid now was sent to be measured again and crashed the build. `assemble._terrain` now skips beaches without a grid (`tests/test_assemble_terrain.py`).

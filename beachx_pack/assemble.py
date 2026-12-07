@@ -230,8 +230,8 @@ def _terrain(raw_dir: Path, run_date: str, records: list[dict], statuses: dict, 
     fresh = terrainlib.load(raw_dir) if statuses.get("terrain") else {}
     keys = {r["id"]: terrainlib.grid_key(r["_shape"]["grid"]) for r in records
             if r["_shape"].get("grid")}
-    stale = [r for r in records if r["id"] in fresh and fresh[r["id"]].get("grid_key")
-             != keys.get(r["id"])]
+    stale = [r for r in records if r["id"] in fresh and r["id"] in keys
+             and fresh[r["id"]].get("grid_key") != keys[r["id"]]]  # a beach left with no grid has nothing to measure
     for rid, got in terrainlib.resample(raw_dir, stale).items():
         fresh[rid] = got  # the grid changed since the pull: measured again from the rasters
         stats["terrain_remeasured"] += 1

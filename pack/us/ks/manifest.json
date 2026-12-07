@@ -4,9 +4,9 @@
   "country": "US",
   "state": "KS",
   "cell_record_version": 1,
-  "run_date": "2026-12-05",
+  "run_date": "2026-12-07",
   "derive": "tol=3.0|cell=5|dec=7|edge=10.0|water=500|near=60.0|y=up|side=water|edge=outside|lines_yield=2|lines=canal10/river20/stream5",
-  "pack_hash": "64a230afdd356f94ce77303236b9273406cf55ae7ffe164a9014ab73d6ce21c5",
+  "pack_hash": "99f0482946a5924dee04f8f76548f273fc7d9175b349e6101c0798bda5042818",
   "attribution": "© OpenStreetMap contributors (ODbL-1.0). Wikidata facts CC0. Wikipedia descriptions CC BY-SA 4.0 (source URL per beach). NOAA, NWS, US Census, USGS PAD-US, and USGS 3DEP data are US public domain.",
   "sources": [
     {
@@ -119,88 +119,84 @@
   "blocks": {
     "geometry": {
       "cadence_days": 365,
-      "last_run": "2026-12-05",
-      "status": "ok with notes",
-      "beaches": 65,
-      "pack_hash": "5ec8f3574fd574e008355fc69a56ce64aa73e365e979f0b14b55cadd6e06fc5c",
+      "last_run": "2026-12-07",
+      "status": "ok",
+      "beaches": 66,
+      "pack_hash": "557a7643744454b8ecd50e933d64e6fb37068623d3639e68666628ab5cb56a4b",
       "sources": {
         "osm": {
-          "calls": 9,
-          "ok": 9,
+          "calls": 15,
+          "ok": 15,
           "errors": 0,
-          "cached": 6,
-          "eligible": 15,
-          "endpoint": "https://overpass.openstreetmap.fr/api/interpreter",
-          "note": null,
-          "seconds": 189.8,
-          "failed_tiles": [],
-          "run_date": "2026-10-21"
-        },
-        "osm_water": {
-          "calls": 8,
-          "ok": 7,
-          "errors": 1,
           "cached": 0,
           "eligible": 15,
-          "endpoint": "https://overpass-api.de/api/interpreter",
-          "note": "1 tiles failed; re-run to resume",
-          "seconds": 464.8,
-          "failed_tiles": [
-            "KS_38N_98W"
-          ],
-          "empty_tiles": 7,
-          "run_date": "2026-12-05"
+          "endpoint": "geofabrik:kansas-261206.osm.pbf",
+          "note": null,
+          "seconds": 248.0,
+          "failed_tiles": [],
+          "run_date": "2026-12-07"
+        },
+        "osm_water": {
+          "calls": 15,
+          "ok": 15,
+          "errors": 0,
+          "cached": 0,
+          "eligible": 15,
+          "endpoint": "geofabrik:kansas-261206.osm.pbf",
+          "note": null,
+          "seconds": 248.0,
+          "failed_tiles": [],
+          "run_date": "2026-12-07"
         }
       }
     },
     "nearby": {
       "cadence_days": 90,
-      "last_run": "2026-12-05",
+      "last_run": "2026-12-07",
       "status": "ok",
-      "beaches": 65,
-      "pack_hash": "38b25cf09cc0a1da94e2f5596f449f6a5e1225f1588ff74077f9ecac76127ec0",
+      "beaches": 66,
+      "pack_hash": "7cd241373f76000227e8f7cea43c5abaace478adf282aa2e9bc3e633664ddc19",
       "sources": {
         "osm_nearby": {
-          "calls": 5,
-          "ok": 5,
+          "calls": 15,
+          "ok": 15,
           "errors": 0,
-          "cached": 6,
+          "cached": 0,
           "eligible": 15,
-          "endpoint": "https://overpass.openstreetmap.fr/api/interpreter",
+          "endpoint": "geofabrik:kansas-261206.osm.pbf",
           "note": null,
-          "seconds": 116.5,
+          "seconds": 248.0,
           "failed_tiles": [],
-          "empty_tiles": 4,
-          "run_date": "2026-10-21"
+          "run_date": "2026-12-07"
         }
       }
     },
     "stations": {
       "cadence_days": 365,
-      "last_run": "2026-12-05",
+      "last_run": "2026-12-07",
       "status": "ok",
-      "beaches": 65,
-      "pack_hash": "f5ce062ea14a2fddfddb542343876bf7599828539928dd63b24596cb24cee21d",
+      "beaches": 66,
+      "pack_hash": "b7781eef2bc1d298e4a0abcc0654f415b785bbda78f9951d7f544be33d391677",
       "sources": {
         "tides": {
-          "calls": 0,
-          "ok": 0,
+          "calls": 1,
+          "ok": 1,
           "errors": 0,
-          "cached": 1,
+          "cached": 0,
           "endpoint": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations.json?type=tidepredictions",
           "note": null,
-          "seconds": 0.0,
-          "run_date": "2026-10-21"
+          "seconds": 1.0,
+          "run_date": "2026-12-07"
         },
         "buoys": {
-          "calls": 0,
-          "ok": 0,
+          "calls": 1,
+          "ok": 1,
           "errors": 0,
-          "cached": 1,
+          "cached": 0,
           "endpoint": "https://www.ndbc.noaa.gov/data/stations/station_table.txt",
           "note": null,
-          "seconds": 0.0,
-          "run_date": "2026-10-21"
+          "seconds": 0.5,
+          "run_date": "2026-12-07"
         },
         "datums": {
           "calls": 0,
@@ -210,8 +206,8 @@
           "endpoint": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/{id}/datums.json",
           "note": null,
           "eligible": 0,
-          "seconds": 0.1,
-          "run_date": "2026-10-21"
+          "seconds": 0.4,
+          "run_date": "2026-12-07"
         },
         "waves": {
           "calls": 0,
@@ -221,28 +217,28 @@
           "endpoint": "https://www.ndbc.noaa.gov/data/historical/stdmet/{id}h{year}.txt.gz",
           "note": null,
           "eligible": 0,
-          "seconds": 0.0,
-          "run_date": "2026-10-21"
+          "seconds": 0.2,
+          "run_date": "2026-12-07"
         }
       }
     },
     "places": {
       "cadence_days": 730,
-      "last_run": "2026-12-05",
+      "last_run": "2026-12-07",
       "status": "ok with notes",
-      "beaches": 65,
-      "pack_hash": "48ab8c00a450e2f1686163872e2748ba89bb7a8c5ae6fd5275f80b375b55c08b",
+      "beaches": 66,
+      "pack_hash": "0b2d3ebe77f8e921d11175522218ff4fe936a7d10768cef22b75e5c15bb3ffa1",
       "sources": {
         "census": {
-          "calls": 5,
-          "ok": 5,
+          "calls": 12,
+          "ok": 12,
           "errors": 0,
-          "cached": 7,
+          "cached": 0,
           "eligible": 12,
           "endpoint": "https://geocoding.geo.census.gov/geocoder/geographies/coordinates",
           "note": null,
-          "seconds": 5.2,
-          "run_date": "2026-10-21"
+          "seconds": 14.0,
+          "run_date": "2026-12-07"
         },
         "timezone": {
           "calls": 0,
@@ -252,7 +248,7 @@
           "endpoint": null,
           "note": "built-in table",
           "seconds": 0.0,
-          "run_date": "2026-10-21"
+          "run_date": "2026-12-07"
         },
         "gazetteer": {
           "calls": 1,
@@ -261,54 +257,54 @@
           "cached": 0,
           "endpoint": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2025_Gazetteer/2025_Gaz_place_national.zip",
           "note": null,
-          "seconds": 0.1,
-          "run_date": "2026-10-21"
+          "seconds": 0.9,
+          "run_date": "2026-12-07"
         }
       }
     },
     "land": {
       "cadence_days": 365,
-      "last_run": "2026-12-05",
+      "last_run": "2026-12-07",
       "status": "ok",
-      "beaches": 65,
-      "pack_hash": "091bf217bd4065d538a55ca16b521c54d8c972bd0aba1dfca990106050656d90",
+      "beaches": 66,
+      "pack_hash": "edd88cc1162ee4306146ffd91bd816784f65d06950ee9a8ceb282113a1996caf",
       "sources": {
         "padus": {
           "calls": 1,
           "ok": 1,
           "errors": 0,
           "cached": 0,
-          "eligible": 65,
+          "eligible": 66,
           "endpoint": "https://www.sciencebase.gov/catalog/item/6759abcfd34edfeb8710a004",
           "note": null,
-          "seconds": 0.2,
-          "run_date": "2026-10-21"
+          "seconds": 1.5,
+          "run_date": "2026-12-07"
         }
       }
     },
     "weather": {
       "cadence_days": 365,
-      "last_run": "2026-12-05",
+      "last_run": "2026-12-07",
       "status": "ok",
       "beaches": 12,
       "pack_hash": "eadf30a302b916e362b75df956ff2e594cecb383a8328478bbffbad7fe16f05c",
       "sources": {
         "nws": {
-          "calls": 5,
-          "ok": 5,
+          "calls": 12,
+          "ok": 12,
           "errors": 0,
-          "cached": 7,
+          "cached": 0,
           "eligible": 12,
-          "endpoint": "https://api.weather.gov/points/38.3817,-94.7222",
+          "endpoint": "https://api.weather.gov/points/38.6697,-94.9007",
           "note": null,
-          "seconds": 3.9,
-          "run_date": "2026-10-21"
+          "seconds": 14.2,
+          "run_date": "2026-12-07"
         }
       }
     },
     "wiki": {
       "cadence_days": 90,
-      "last_run": "2026-12-05",
+      "last_run": "2026-12-07",
       "status": "ok",
       "beaches": 0,
       "pack_hash": null,
@@ -320,9 +316,9 @@
           "cached": 0,
           "eligible": 0,
           "endpoint": "https://www.wikidata.org/w/api.php",
-          "seconds": 0.0,
+          "seconds": 0.1,
           "note": null,
-          "run_date": "2026-10-21"
+          "run_date": "2026-12-07"
         },
         "wikipedia": {
           "calls": 0,
@@ -333,27 +329,27 @@
           "endpoint": null,
           "note": null,
           "seconds": 0.0,
-          "run_date": "2026-10-21"
+          "run_date": "2026-12-07"
         }
       }
     },
     "terrain": {
       "cadence_days": 730,
-      "last_run": "2026-12-05",
+      "last_run": "2026-12-07",
       "status": "ok",
-      "beaches": 63,
-      "pack_hash": "f9f24090c4ae0f3a738e43a3f7045367d1e7fd4b9efbf559783542b56ed54d25",
+      "beaches": 64,
+      "pack_hash": "316cc3d83e18fc2b32306a66c5d901584cb4f2099754f002cf94fbb91aa1b6e1",
       "sources": {
         "terrain": {
-          "calls": 51,
-          "ok": 20,
+          "calls": 2,
+          "ok": 1,
           "errors": 0,
           "cached": 0,
-          "eligible": 39,
+          "eligible": 1,
           "endpoint": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
           "note": null,
-          "seconds": 175.2,
-          "run_date": "2026-10-21"
+          "seconds": 3.8,
+          "run_date": "2026-12-07"
         }
       }
     }
@@ -368,49 +364,53 @@
     "KS_38N_98W"
   ],
   "counts": {
-    "beaches": 65,
+    "beaches": 66,
     "by_tier": {
       "primary": 0,
       "secondary": 12,
-      "minor": 53
+      "minor": 54
     },
     "by_state": {
-      "KS": 65
+      "KS": 66
     },
     "by_country": {
-      "US": 65
+      "US": 66
     },
     "seed_space": 0,
-    "with_boundary": 63,
-    "with_grid": 63,
-    "grid_cells": 9001,
+    "with_boundary": 64,
+    "with_grid": 64,
+    "grid_cells": 9510,
     "with_webcam": 0,
     "geometry_pipeline": {
-      "beaches": 67,
+      "beaches": 66,
       "cells_back": 1,
-      "cells_dry": 8061,
+      "cells_dry": 8570,
       "cells_wash": 394,
       "cells_wet": 545,
-      "country_area_unresolved": 43,
-      "elements": 67,
-      "geometry_node": 2,
-      "geometry_ok": 65,
-      "nearby_items": 307,
-      "other_state": 2,
-      "shapes_computed": 67
+      "elements": 66,
+      "geometry_node": 1,
+      "geometry_ok": 29,
+      "nearby_items": 249,
+      "shapes_computed": 30,
+      "shapes_reused": 36
     },
     "overrides": {
       "applied": 0,
       "unmatched": []
     },
     "block_changes": {
-      "geometry_changed": 2,
-      "geometry_unchanged": 65,
+      "geometry_changed": 30,
+      "geometry_unchanged": 36,
+      "land_changed": 1,
       "land_unchanged": 65,
-      "nearby_unchanged": 65,
+      "nearby_changed": 2,
+      "nearby_unchanged": 64,
+      "places_changed": 1,
       "places_unchanged": 65,
+      "stations_changed": 1,
       "stations_unchanged": 65,
-      "terrain_unchanged": 63,
+      "terrain_changed": 1,
+      "terrain_kept": 63,
       "weather_unchanged": 12
     }
   },

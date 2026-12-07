@@ -6,11 +6,11 @@
       "country": "us",
       "state": "ca",
       "path": "us/ca/",
-      "beaches": 1401,
-      "primary": 250,
-      "grid_cells": 3574061,
-      "pack_hash": "73a4b97669048d76040b24741dedfdf009d44d07cd0330a4e8b10ff2db384e8f",
-      "run_date": "2026-12-05",
+      "beaches": 1571,
+      "primary": 262,
+      "grid_cells": 3667646,
+      "pack_hash": "225e0630cab2fd120248237968be153669b5ece216457f280bc47bb1892eaa84",
+      "run_date": "2026-12-07",
       "cell_record_version": 1
     },
     {
@@ -28,11 +28,11 @@
       "country": "us",
       "state": "ks",
       "path": "us/ks/",
-      "beaches": 65,
+      "beaches": 66,
       "primary": 0,
-      "grid_cells": 9001,
-      "pack_hash": "64a230afdd356f94ce77303236b9273406cf55ae7ffe164a9014ab73d6ce21c5",
-      "run_date": "2026-12-05",
+      "grid_cells": 9510,
+      "pack_hash": "99f0482946a5924dee04f8f76548f273fc7d9175b349e6101c0798bda5042818",
+      "run_date": "2026-12-07",
       "cell_record_version": 1
     },
     {
