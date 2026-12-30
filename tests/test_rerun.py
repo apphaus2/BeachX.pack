@@ -14,7 +14,7 @@ def rec(rid: str, lat: float, lng: float) -> dict:
 
 @full
 class LaterTilesTests(unittest.TestCase):
-    """A sources pass run while the Overpass queue is still writing tiles must
+    """A sources pass run while the osm queue is still writing tiles must
     not leave the beaches of later tiles without the local lookups."""
 
     def test_gazetteer_answers_again_when_beaches_arrive(self):

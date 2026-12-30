@@ -12,7 +12,7 @@ from pathlib import Path
 
 from dataclasses import dataclass
 
-from . import blocks, diffpack, export, overpass, previous, states, stats
+from . import blocks, diffpack, export, geofabrik, previous, states, stats, tilefiles, world
 from .assemble import assemble
 from .pipeline import build_pack
 from .sources import MODULES
@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RAW_ROOT = ROOT / "raw"
 PACK_ROOT = ROOT / "pack"
 OVERRIDES = ROOT / "overrides"
-ALL_SOURCES = tuple(overpass.KIND_BLOCK) + tuple(MODULES)
+ALL_SOURCES = tuple(tilefiles.KIND_BLOCK) + tuple(MODULES)
 COUNTRY = "us"  # the folder every US state and territory pack lives under
 
 
@@ -50,6 +50,17 @@ class Where:
     def overrides(self) -> dict:
         from .overrides import load
         return load(self.overrides_path)
+
+
+def camera_rules() -> dict:
+    path = OVERRIDES / "cameras.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def added_cameras(state: str) -> list[dict]:
+    path = OVERRIDES / "cameras_added.json"
+    found = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+    return [c for c in found if c["state"] == state]
 
 
 def where(args: argparse.Namespace) -> Where:
@@ -97,32 +108,27 @@ def _latest_run(w: Where) -> str | None:
     return months[-1] if months else None
 
 
-QUEUES = ("overpass", "sources")
+QUEUES = ("osm", "sources")
 
 
-def pull_overpass(args: argparse.Namespace, raw_dir: Path, chosen: list[str],
-                  only: set[str]) -> bool:
-    """The Overpass queue: geometry and nearby tiles, one atomic file per tile.
+def pull_osm(args: argparse.Namespace, raw_dir: Path, chosen: list[str],
+             only: set[str]) -> bool:
+    """The osm queue: geometry and nearby tiles from the state's Geofabrik
+    extract, one atomic file per tile.
     Returns True when every selected tile is on disk."""
-    kinds = tuple(k for k, b in overpass.KIND_BLOCK.items() if b in chosen and k in only)
+    kinds = tuple(k for k, b in tilefiles.KIND_BLOCK.items() if b in chosen and k in only)
     if not kinds:
-        print("overpass queue: nothing selected")
+        print("osm queue: nothing selected")
         return True
     tiles = args._tiles
-    via = getattr(args, "via", None) or "overpass"
-    print(f"overpass queue: {len(tiles)} tiles, queries {', '.join(kinds)}, via {via}")
+    print(f"osm queue: {len(tiles)} tiles, {', '.join(kinds)}, from Geofabrik")
     ok = True
-    if via == "geofabrik":
-        from . import geofabrik
-        results = geofabrik.pull_tiles(args.state.upper(), tiles, raw_dir, kinds=kinds,
-                                       force=args.force)
-    else:
-        results = overpass.pull_tiles(tiles, raw_dir, kinds=kinds, force=args.force,
-                                      endpoints=args.endpoint or None)
+    results = geofabrik.pull_tiles(args.state.upper(), tiles, raw_dir, kinds=kinds,
+                                   force=args.force, snapshot=args.snapshot)
     for kind, st in results.items():
         blocks.write_status(raw_dir, kind, st)
         ok &= not st["failed_tiles"]
-        print(f"overpass {kind}: {st['calls']} calls, {st['cached']} cached, "
+        print(f"osm queue {kind}: {st['calls']} written, {st['cached']} cached, "
               f"{st['errors']} failed, {st['seconds']}s")
     if not ok:
         print("some tiles failed; run the same command again to resume")
@@ -131,7 +137,7 @@ def pull_overpass(args: argparse.Namespace, raw_dir: Path, chosen: list[str],
 
 def pull_sources(args: argparse.Namespace, raw_dir: Path, chosen: list[str],
                  only: set[str], w: Where) -> None:
-    """The sources queue: every non-Overpass source, working from the tiles
+    """The sources queue: every non-OSM source, working from the tiles
     already on disk (this run's, else the previous pack's geometry)."""
     opts = {"force": args.force, "limit": args.limit, "wikidata_limit": args.wikidata_limit,
             "wikipedia_limit": args.wikipedia_limit}
@@ -172,7 +178,7 @@ def run_date_of(raw_dir: Path) -> str:
 
 
 def cmd_pull(args: argparse.Namespace) -> int:
-    """`pull --queue overpass`, `pull --queue sources`, or both in sequence.
+    """`pull --queue osm`, `pull --queue sources`, or both in sequence.
     The two queues can also run at the same time in two shells."""
     w = where(args)
     month = _month(args.run_month or _this_month())
@@ -195,8 +201,8 @@ def cmd_pull(args: argparse.Namespace) -> int:
           f"{', '.join(chosen) or '(none due)'}"
           f" -> {raw_dir.relative_to(ROOT)}")
     ok = True
-    if "overpass" in queues:
-        ok = pull_overpass(args, raw_dir, chosen, only)
+    if "osm" in queues:
+        ok = pull_osm(args, raw_dir, chosen, only)
     if "sources" in queues:
         pull_sources(args, raw_dir, chosen, only, w)
     return 0 if ok else 1
@@ -220,8 +226,11 @@ def cmd_build(args: argparse.Namespace) -> int:
     run_date = run_date_of(raw_dir)
     man, changes = build_pack(raw_dir, w.pack, run_date, keep=keeper(w.code),
                               overrides=overrides, state=w.code,
-                              country=COUNTRY_OF_STATE.get(w.code, "US"))
+                              country=COUNTRY_OF_STATE.get(w.code, "US"),
+                              dates=blocks.block_dates(raw_dir), camera_rules=camera_rules(),
+                              added_cameras=added_cameras(w.code))
     export.update_index(PACK_ROOT, man)
+    around = world.build(PACK_ROOT)
     c = man["counts"]
     if c["overrides"]["applied"] or c["overrides"]["unmatched"]:
         print(f"  overrides {w.overrides_path.relative_to(ROOT)}: {c['overrides']['applied']} "
@@ -237,6 +246,9 @@ def cmd_build(args: argparse.Namespace) -> int:
         print(f"  {name:<9} {b['status']:<14} last_run {b['last_run'] or '-':<10} "
               f"beaches {b['beaches']:>6}  {ch}")
     print(f"  geometry pipeline {c['geometry_pipeline']}")
+    print(f"  photos {c['with_photo']}  postal codes {c['with_postal_code']}  "
+          f"places {c['places']}  features {c['features']}  cameras {c['cameras']}")
+    print(f"world: {around['counts']} -> pack/world/")
     return 0
 
 
@@ -300,19 +312,24 @@ def cmd_dist(args: argparse.Namespace) -> int:
         return 1
     started = time.time()
     entry = dist.build(w.pack, ROOT / "dist")
-    print(f"dist {w.code}: dist/{entry['path']}  {entry['size'] / 1e6:.2f} MB gzipped "
-          f"({entry['sqlite_size'] / 1e6:.2f} MB SQLite), {entry['beaches']} beaches, "
-          f"{entry['grids']} grids, {entry['cells']} cells, sha256 {entry['sha256'][:16]}  "
+    db = entry["files"][0]
+    print(f"dist {w.code}: dist/{db['path']}  {db['size'] / 1e6:.2f} MB xz "
+          f"({db['unpacked_size'] / 1e6:.2f} MB SQLite), {entry['beaches']} beaches, "
+          f"{entry['grids']} grids, {entry['cells']} cells, sha256 {db['sha256'][:16]}  "
           f"({time.time() - started:.1f}s)")
+    around = dist.build_world(PACK_ROOT, ROOT / "dist")
+    if around:
+        db = around["files"][0]
+        print(f"dist world: dist/{db['path']}  {db['size'] / 1e3:.0f} KB xz "
+              f"({db['unpacked_size'] / 1e3:.0f} KB SQLite), {around['beaches']} beaches")
     return 0
 
 
 def cmd_publish(args: argparse.Namespace) -> int:
-    """Every committed state pack to the gh-pages branch and a release. Run by hand."""
+    """Every committed state pack to one GitHub release. Run by hand."""
     from . import publish
     try:
-        publish.publish(ROOT, remote=args.remote, tag=args.tag, dry_run=args.dry_run,
-                        release_too=not args.no_release)
+        publish.publish(ROOT, remote=args.remote, tag=args.tag, dry_run=args.dry_run)
     except RuntimeError as err:
         print(f"error: {err}", file=sys.stderr)
         return 1
@@ -383,6 +400,9 @@ def parser() -> argparse.ArgumentParser:
                         help="YYYY-MM folder under raw/<st>/ (default: this month, UTC); a pull "
                              "resumes what that folder already holds")
         sp.add_argument("--force", action="store_true", help="re-fetch what is already cached")
+        sp.add_argument("--snapshot", metavar="YYMMDD",
+                        help="osm queue: use this snapshot already in raw/downloads/geofabrik/, "
+                             "whatever its age, and download nothing")
         sp.add_argument("--blocks", help=f"only these blocks ({', '.join(blocks.NAMES)})")
         sp.add_argument("--skip-blocks", help="all blocks but these")
         sp.add_argument("--due", action="store_true",
@@ -392,15 +412,10 @@ def parser() -> argparse.ArgumentParser:
         sp.add_argument("--limit", type=int, help="cap per-point calls per source (try 10)")
         sp.add_argument("--wikidata-limit", type=int, default=5000)
         sp.add_argument("--wikipedia-limit", type=int, default=1000)
-        sp.add_argument("--endpoint", action="append",
-                        help="Overpass endpoint to use instead of the defaults (repeatable)")
-        sp.add_argument("--via", choices=("overpass", "geofabrik"), default="overpass",
-                        help="where the overpass queue gets OSM data: overpass (the Overpass API, "
-                             "default) or geofabrik (the state's .osm.pbf snapshot, filtered with "
-                             "osmium; see GEOFABRIK.md)")
-        sp.add_argument("--queue", choices=("overpass", "sources", "both"), default="both",
-                        help="overpass: geometry and nearby tiles; sources: everything else, "
-                             "from the tiles on disk; both (default): overpass, then sources")
+        sp.add_argument("--queue", choices=("osm", "sources", "both"), default="both",
+                        help="osm: geometry and nearby tiles, from the state's Geofabrik extract "
+                             "filtered with osmium (see GEOFABRIK.md); sources: everything else, "
+                             "from the tiles on disk; both (default): osm, then sources")
 
     pull_args(sub.add_parser("pull", help="fetch blocks into raw/<st>/<run-month>/"))
     pull_args(sub.add_parser("run", help="pull, then build"))
@@ -419,13 +434,12 @@ def parser() -> argparse.ArgumentParser:
     sp.add_argument("--boundaries", action="store_true", help="JSON: include boundary rings")
     sp.add_argument("--grids", action="store_true", help="JSON: include official grids")
     sp.add_argument("--nearby", action="store_true", help="JSON: include nearby items")
-    sp = sub.add_parser("dist", help="pack/us/<st>/ -> dist/us/<st>.sqlite.gz and dist/index.json")
+    sp = sub.add_parser("dist", help="pack/us/<st>/ -> dist/us-<st>.sqlite.xz and dist/index.json")
     state_arg(sp)
-    sp = sub.add_parser("publish", help="every state in pack/index.json -> dist/, force-pushed "
-                                        "as one orphan commit to gh-pages, plus a gh release")
+    sp = sub.add_parser("publish", help="every state in pack/index.json -> dist/ and one "
+                                        "GitHub release, marked latest")
     sp.add_argument("--dry-run", action="store_true",
-                    help="build dist/ and the commit, push nothing")
-    sp.add_argument("--no-release", action="store_true", help="push gh-pages only")
+                    help="build dist/, release nothing")
     sp.add_argument("--tag", help="release tag (default: packs-<UTC date>, .2, .3 if taken)")
     sp.add_argument("--remote", default="origin", help="git remote to publish to (default: origin)")
     sp = sub.add_parser("show", help="one beach's record and decoded grid rows, as JSON")

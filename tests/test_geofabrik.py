@@ -61,7 +61,7 @@ class OplTests(unittest.TestCase):
 
 @full
 class ElementTests(unittest.TestCase):
-    def test_way_as_overpass_prints_it(self):
+    def test_way_with_meta_and_geometry(self):
         el = g.element(objs(), "w", 10, meta=True, geom="geom")
         self.assertEqual(el["type"], "way")
         self.assertEqual(el["version"], 7)
@@ -88,7 +88,7 @@ class ElementTests(unittest.TestCase):
         self.assertNotIn("version", water)
         self.assertNotIn("timestamp", water)
 
-    def test_filters_match_the_overpass_queries(self):
+    def test_filters_match_exact_tag_values(self):
         self.assertTrue(g.is_water("w", {"natural": "coastline"}))
         self.assertFalse(g.is_water("r", {"natural": "coastline"}))
         self.assertTrue(g.is_water("r", {"natural": "water"}))
@@ -100,8 +100,11 @@ class ElementTests(unittest.TestCase):
         self.assertTrue(g.is_nearby({"man_made": "surveillance", "surveillance:type": "webcam"}))
         self.assertFalse(g.is_nearby({"man_made": "surveillance"}))
         self.assertTrue(g.is_nearby({"natural": "reef", "name": "Hale"}))
-        self.assertFalse(g.is_nearby({"natural": "reef"}))
-        self.assertFalse(g.is_nearby({"sport": "swimming;surfing"}))  # Overpass matches exactly
+        self.assertTrue(g.is_nearby({"natural": "reef"}))
+        self.assertTrue(g.is_nearby({"sport": "swimming;surfing"}))
+        self.assertFalse(g.is_nearby({"sport": "tennis"}))
+        self.assertFalse(g.is_nearby({"man_made": "pier"}))  # an unnamed dock
+        self.assertFalse(g.is_nearby({"shop": "car"}))
         self.assertFalse(g.is_nearby({"disused:amenity": "toilets"}))
 
 
@@ -151,7 +154,7 @@ class GeometryTests(unittest.TestCase):
 
 @full
 class TilePayloadTests(unittest.TestCase):
-    def test_payloads_shaped_like_the_overpass_queue(self):
+    def test_payloads_per_kind(self):
         o = objs()
         hi = State("HI", "Hawaii", "15", [square(18.0, -161.0, 23.0, -154.0)])
         info = {"snapshot": "hawaii-261206.osm.pbf", "osm_base": "2026-12-06T21:21:20Z"}
@@ -165,7 +168,7 @@ class TilePayloadTests(unittest.TestCase):
         self.assertEqual(water, [11, 13])  # not the stream 2 km off
         nearby = [e["id"] for e in out["osm_nearby"]["response"]["elements"]]
         self.assertEqual(nearby, [8])
-        from beachx_pack.overpass import summarize
+        from beachx_pack.tilefiles import summarize
         self.assertIn("US-HI:3", summarize(out["osm"], "osm"))
 
     def test_a_tile_with_no_beaches_is_empty(self):
@@ -174,6 +177,49 @@ class TilePayloadTests(unittest.TestCase):
         out = g.tile_payloads(empty, o, o, {"snapshot": "x", "osm_base": None}, {})
         self.assertEqual(out["osm_water"]["response"]["elements"], [])
         self.assertEqual(out["osm_water"]["empty"], "no beaches in the tile")
+
+
+@full
+class PullTests(unittest.TestCase):
+    """The osm queue has one source, the snapshot, and reads it only for missing tiles."""
+
+    def pull(self, raw, **kw):
+        info = {"snapshot": "hawaii-261206.osm.pbf", "osm_base": "2026-12-06T21:21:20Z"}
+        with mock.patch.object(g, "fetch_snapshot", return_value=Path("x")) as fetch, \
+                mock.patch.object(g, "filter_snapshot", return_value=("b", "n", info)), \
+                mock.patch.object(g, "read_opl", side_effect=lambda p: objs()), \
+                mock.patch("beachx_pack.states.load", return_value={}):
+            return g.pull_tiles("HI", [TILE], raw, log=lambda *a: None, **kw), fetch.call_count
+
+    def test_tiles_are_written_once_and_again_under_force(self):
+        from beachx_pack.tilefiles import KINDS, load_tiles
+        with tempfile.TemporaryDirectory() as tmp:
+            raw = Path(tmp)
+            status, fetched = self.pull(raw)
+            self.assertEqual(fetched, 1)
+            for kind in KINDS:
+                self.assertEqual((status[kind]["ok"], status[kind]["failed_tiles"]), (1, []))
+                self.assertEqual([t["endpoint"] for t in load_tiles(raw, kind)],
+                                 ["geofabrik:hawaii-261206.osm.pbf"])
+            status, fetched = self.pull(raw)
+            self.assertEqual((fetched, status["osm"]["cached"]), (0, 1))
+            status, fetched = self.pull(raw, force=True)
+            self.assertEqual((fetched, status["osm"]["ok"]), (1, 1))
+
+    def test_a_missing_snapshot_fails_every_tile(self):
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(g, "fetch_snapshot", side_effect=g.GeofabrikError("gone")):
+            status = g.pull_tiles("HI", [TILE], Path(tmp), log=lambda *a: None)
+        self.assertEqual(status["osm"]["failed_tiles"], [TILE.id])
+
+    def test_the_command_line_offers_no_other_osm_source(self):
+        import contextlib
+        import io
+        from beachx_pack.cli import parser
+        self.assertEqual(parser().parse_args(["pull", "--state", "HI", "--queue", "osm"]).queue, "osm")
+        for old in (["--queue", "overpass"], ["--via", "overpass"], ["--endpoint", "https://x"]):
+            with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+                parser().parse_args(["pull", "--state", "HI", *old])
 
 
 @full

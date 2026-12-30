@@ -1,4 +1,4 @@
-"""Small hand-made Overpass payloads for offline tests."""
+"""Small hand-made tile payloads for offline tests."""
 
 from __future__ import annotations
 

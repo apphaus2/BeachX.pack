@@ -36,20 +36,23 @@ One folder per state and run month (`YYYY-MM`, UTC), plus the whole-file downloa
 
 | Path | What |
 |---|---|
-| `raw/<st>/<run-month>/osm/<tile>.json` | Overpass beach query per tile: query, endpoint, fetch time, full unsimplified geometry, OSM metadata (including editor names, which never go to `pack/`), and a `source_hash` per element |
-| `raw/<st>/<run-month>/osm_nearby/<tile>.json` | Overpass nearby query per tile |
-| `raw/<st>/<run-month>/osm_water/<tile>.json` | Overpass coastline and water polygons near the tile's beaches |
+| `raw/<st>/<run-month>/osm/<tile>.json` | the tile's beaches: snapshot name, write time, full unsimplified geometry, OSM version and timestamp (files from before December 2026 also hold editor names, which never go to `pack/`), and a `source_hash` per element |
+| `raw/<st>/<run-month>/osm_nearby/<tile>.json` | things within 300 m of the tile's beaches |
+| `raw/<st>/<run-month>/osm_water/<tile>.json` | coastline, water polygons, and river lines near the tile's beaches |
 | `raw/<st>/<run-month>/tides/stations.json`, `buoys/station_table.json` | the two station downloads |
 | `raw/<st>/<run-month>/datums/<station>.json`, `waves/<buoy>.json` | tidal datums per station, median wave height per buoy |
 | `raw/<st>/<run-month>/<source>/<beach id>.json` | one per-point response (`census`, `nws`, `wikipedia`) with its URL, fetch time, and `response_hash` |
-| `raw/<st>/<run-month>/padus/lookup.json`, `gazetteer/nearest.json` | the local lookups for every beach |
+| `raw/<st>/<run-month>/padus/lookup.json`, `gazetteer/nearest.json`, `zcta/postal.json` | the local lookups for every beach |
+| `raw/<st>/<run-month>/commons/items.json`, `files.json` | each Wikidata item's picture and Commons category, and what Commons says of the files named there or in OSM |
+| `raw/<st>/<run-month>/commons_near/<beach id>.json`, `commons_category/<beach id>.json` | the photos Commons has within 500 m, or in the beach's category, so a ranking change needs no new search |
 | `raw/<st>/<run-month>/wikidata/batch_NNNN.json` | Wikidata facts for up to 50 QIDs, each with a `source_hash` |
 | `raw/<st>/<run-month>/terrain/<beach id>.json` | terrain fields and one height per cell, with the grid key they were measured for |
 | `raw/<st>/<run-month>/terrain/clusters/<id>.json`, `terrain/rasters/<id>_<n>.tif` | each 3DEP cluster's beaches, catalog items, and raster pieces, kept so a changed grid is re-measured without the network |
-| `raw/<st>/<run-month>/_status/<source>.json` | what the last pull of that source did: date, calls, ok, errors, cached, seconds, endpoint, note. A block counts as pulled in this run when one of its sources has a status file here. The newest `date` is the run date the build stamps on the pack. |
+| `raw/<st>/<run-month>/_status/<source>.json` | what the last pull of that source did: date, calls, ok, errors, cached, seconds, endpoint, note. A block counts as pulled in this run when one of its sources has a status file here. The build stamps each block with the newest `date` among its own sources, and the pack with the newest of all. |
 | `raw/downloads/padus/PADUS4_1_State_<ST>_GDB_KMZ.zip` | the PAD-US state download (or `<ST>_export.geojson`, the fallback) |
 | `raw/downloads/tiger/tl_2024_us_state.zip` | Census TIGER/Line state boundaries |
-| `raw/downloads/geofabrik/<YYMMDD>/<slug>-<YYMMDD>.osm.pbf` and `.md5` | a state's Geofabrik snapshot (`--via geofabrik`), with `<slug>-<YYMMDD>.beaches.opl.gz`, `.near.opl.gz`, and `.filter.json`, what osmium kept of it; osmium itself works on a local copy under the system temp folder (`BEACHX_OSMIUM_WORK`), since WSL cannot read the share |
+| `raw/downloads/geofabrik/<YYMMDD>/<slug>-<YYMMDD>.osm.pbf` and `.md5` | a state's Geofabrik snapshot, with `<slug>-<YYMMDD>.beaches.opl.gz`, `.near.opl.gz`, and `.filter.json`, what osmium kept of it; osmium itself works on a local copy under the system temp folder (`BEACHX_OSMIUM_WORK`), since WSL cannot read the share |
 | `raw/downloads/gazetteer/2025_Gaz_place_national.zip` | Census Gazetteer places |
+| `raw/downloads/zcta/cb_2020_us_zcta520_500k.zip` | Census ZIP Code Tabulation Areas (66.7 MB) |
 
 Keep a run's folder until its pack is reviewed and committed; keep the latest run with terrain rasters if you may change grid rules or add water-edge overrides.

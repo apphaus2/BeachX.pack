@@ -1,21 +1,20 @@
-"""The Overpass queue's three tile files, written from a Geofabrik state extract.
+"""The osm queue: three tile files per tile, written from a Geofabrik state extract.
 
-`pull --queue overpass --via geofabrik` downloads the state's newest dated
+`pull --queue osm` downloads the state's newest dated
 `.osm.pbf` snapshot once into raw/downloads/geofabrik/<YYMMDD>/, filters it
 with osmium in two passes, and writes raw/<st>/<run-month>/osm|osm_nearby|
-osm_water/<tile>.json in the shape the Overpass queries return, so normalize
-and build read them unchanged. See GEOFABRIK.md.
+osm_water/<tile>.json (tilefiles.py), which normalize and build read.
+No OSM query service is asked. See GEOFABRIK.md.
 
   pass 1  osmium tags-filter: beaches and beach resorts, with the nodes they need
   pass 2  osmium extract --strategy smart over squares 500 m around every beach,
           then osmium tags-filter: the water and nearby items inside them
 
-The rules that Overpass applied on its server are applied here: a beach is in
+The rules: a beach is in
 a tile when a point of it is in the tile's box; water is kept within
 water.SEARCH_M of a beach in the tile and nearby items within
-nearby.ATTACH_RADIUS_M, both measured to the beach's lines as Overpass's
-`around` does. Which beaches lie in which state comes from the TIGER state
-polygons (states.py) in place of Overpass's area database.
+nearby.ATTACH_RADIUS_M, both measured to the beach's lines. Which beaches lie in which state comes from the TIGER state
+polygons (states.py).
 
 osmium is an outside program (osmium-tool). It reads files only from paths,
 so each snapshot is copied to a local working folder; on Windows it runs in
@@ -41,16 +40,16 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from . import USER_AGENT
+from .appkinds import FOOD, FOOD_SHOPS, SHOPS, features_of
 from .hashing import element_hash
-from .nearby import AMENITY_KINDS, ATTACH_RADIUS_M
-from .overpass import MARKER_TYPE, KINDS, tile_path, write_payload
+from .nearby import AMENITY_KINDS, ATTACH_RADIUS_M, kind_of
+from .tilefiles import KINDS, MARKER_TYPE, summarize, tile_path, write_payload
 from .tiles import Tile, states_for_tile
 from .water import SEARCH_M
 
 BASE = "https://download.geofabrik.de/north-america/us"
-# extractor rules: a change here re-extracts every tile under --force, as a
-# changed Overpass query re-asks every cell
-VERSION = 1
+# extractor rules: a change here filters every snapshot again
+VERSION = 2
 SNAPSHOT_DAYS = 7  # newest dated snapshot looked for, and the oldest accepted
 GRID_DEG = 0.01  # squares of the pass-2 extract polygon
 PAD_M = 100.0  # beyond the widest reach, so a line just outside still arrives whole
@@ -79,9 +78,12 @@ BEACH_FILTERS = ["nwr/natural=beach", "nwr/leisure=beach_resort"]
 WATER_FILTERS = ["w/natural=coastline", "wr/natural=water", "wr/waterway=riverbank",
                  "wr/landuse=reservoir", "w/waterway=river,stream,canal"]
 NEARBY_FILTERS = ["nwr/man_made=surveillance", "nwr/contact:webcam", "nwr/webcam",
-                  "nwr/url:webcam", "nwr/sport=surfing", "nwr/natural=reef", "nwr/shop=surf",
-                  "nwr/amenity=surf_school", "nwr/emergency=lifeguard",
-                  "nwr/amenity=" + ",".join(AMENITY_KINDS)]
+                  "nwr/url:webcam", "nwr/sport", "nwr/natural=reef,bare_rock,rock",
+                  "nwr/shop=" + ",".join(sorted({*SHOPS, *FOOD_SHOPS})),
+                  "nwr/emergency=lifeguard", "nwr/leisure=slipway", "nwr/canoe", "nwr/kayak",
+                  "nwr/whitewater", "nwr/waterway=access_point", "nwr/water=tidal_pool",
+                  "nwr/man_made=pier",
+                  "nwr/amenity=" + ",".join(("surf_school", *AMENITY_KINDS, *FOOD))]
 
 
 class GeofabrikError(Exception):
@@ -180,9 +182,15 @@ def md5_of(path: Path) -> str:
     return h.hexdigest()
 
 
-def fetch_snapshot(code: str, downloads: Path, log=print) -> Path:
-    """The state's snapshot on the share: the newest one already there and
+def fetch_snapshot(code: str, downloads: Path, log=print, day: str | None = None) -> Path:
+    """`day` (YYMMDD) names a snapshot already on the share, whatever its age:
+    nothing is downloaded. Without it, the state's snapshot on the share: the newest one already there and
     checked, else the newest on Geofabrik, downloaded and checked."""
+    if day:
+        path = downloads / day / f"{SLUGS[code]}-{day}.osm.pbf"
+        if not path.exists() or not _checked(path):
+            raise GeofabrikError(f"no checked snapshot at {path}")
+        return path
     have = sorted(downloads.glob(f"*/{SLUGS[code]}-*.osm.pbf"), key=lambda p: p.name)
     if have and _fresh(have[-1].name) and _checked(have[-1]):
         return have[-1]
@@ -295,7 +303,7 @@ def way_points(objs: dict, wid: int) -> list[tuple[float, float]]:
 def lines_of(objs: dict, kind: str, oid: int) -> list[list[tuple[float, float]]]:
     """The element's geometry as polylines of (lat, lon): a node is one point,
     a relation its member ways and nodes (nested relations are skipped, as
-    Overpass prints them without geometry)."""
+    they carry no geometry)."""
     if kind == "n":
         n = objs["n"][oid]
         return [[(n["lat"], n["lon"])]] if "lat" in n else []
@@ -314,7 +322,7 @@ def lines_of(objs: dict, kind: str, oid: int) -> list[list[tuple[float, float]]]
 
 
 def element(objs: dict, kind: str, oid: int, *, meta: bool, geom: str) -> dict:
-    """One element as Overpass prints it: `geom` is "geom" (full geometry and
+    """One element in the tile files' shape: `geom` is "geom" (full geometry and
     bounds) or "center" (the centre of the bounds)."""
     o = objs[kind][oid]
     el: dict = {"type": TYPES[kind], "id": oid}
@@ -374,14 +382,8 @@ def is_water(kind: str, tags: dict) -> bool:
 
 
 def is_nearby(tags: dict) -> bool:
-    """The nearby query's filters, exact as Overpass matches them."""
-    return ((tags.get("man_made") == "surveillance" and tags.get("surveillance:type") == "webcam")
-            or any(k in tags for k in ("contact:webcam", "webcam", "url:webcam"))
-            or tags.get("sport") == "surfing"
-            or (tags.get("natural") == "reef" and "name" in tags)
-            or tags.get("shop") == "surf" or tags.get("amenity") == "surf_school"
-            or tags.get("emergency") == "lifeguard"
-            or tags.get("amenity") in AMENITY_KINDS)
+    """Whether nearby.py keeps it. The osmium filters above only have to be wider."""
+    return kind_of(tags) is not None
 
 
 # ---------------------------------------------------------------- geometry tests
@@ -571,7 +573,7 @@ def filter_snapshot(pbf: Path, log=print) -> tuple[Path, Path, dict]:
 # ---------------------------------------------------------------- tiles
 
 def area_markers(tile: Tile, beach_keys: list[tuple[str, int]], lines: dict, states: dict) -> list[dict]:
-    """The beachx_area elements Overpass made from its area database: per
+    """The beachx_area elements: per
     country and candidate state, the beaches with a point inside its TIGER
     polygon. A code with no polygon has no area_ids, as an unresolved area."""
     codes = [tile.country] + ([f"US-{st}" for st in states_for_tile(tile)] if tile.country == "US" else [])
@@ -594,7 +596,7 @@ def area_markers(tile: Tile, beach_keys: list[tuple[str, int]], lines: dict, sta
 
 def tile_payloads(tile: Tile, beaches: dict, near: dict, info: dict, states: dict,
                   kinds: tuple[str, ...] = KINDS) -> dict[str, dict]:
-    """The tile's payload per kind, as fetch_tile would have written it."""
+    """The tile's payload per kind."""
     keys = [(k, i) for k in "nwr" for i, o in beaches[k].items() if is_beach(o["tags"])]
     lines = {key: lines_of(beaches, *key) for key in keys}
     inside = [key for key in keys if in_box(lines[key], tile.bbox)]
@@ -621,7 +623,8 @@ def tile_payloads(tile: Tile, beaches: dict, near: dict, info: dict, states: dic
             for k in "nwr":
                 for oid, o in near[k].items():
                     if test(k, o["tags"]) and near_idx.within(lines_of(near, k, oid), reach):
-                        els.append(element(near, k, oid, meta=meta, geom=geom))
+                        full = kind == "osm_nearby" and k != "n" and features_of(o["tags"])
+                        els.append(element(near, k, oid, meta=meta, geom="geom" if full else geom))
         payload = {**head, "kind": kind, "query": f"geofabrik v{VERSION} {kind} {reach:g} m",
                    "response": {"osm3s": osm3s, "elements": els}}
         if not inside:
@@ -631,11 +634,11 @@ def tile_payloads(tile: Tile, beaches: dict, near: dict, info: dict, states: dic
 
 
 def pull_tiles(code: str, tiles: list[Tile], raw_dir: Path, *, kinds: tuple[str, ...] = KINDS,
-               force: bool = False, log=print) -> dict[str, dict]:
+               force: bool = False, snapshot: str | None = None,
+               log=print) -> dict[str, dict]:
     """Write every tile file not already on disk from the state's snapshot.
-    Returns a status per kind, shaped like overpass.pull_tiles'."""
+    Returns a status per kind."""
     from . import states as stateslib
-    from .overpass import summarize
     from .sources.common import downloads_dir
     status = {k: {"calls": 0, "ok": 0, "errors": 0, "cached": 0, "eligible": len(tiles),
                   "endpoint": None, "note": None, "seconds": 0.0, "failed_tiles": []}
@@ -648,7 +651,7 @@ def pull_tiles(code: str, tiles: list[Tile], raw_dir: Path, *, kinds: tuple[str,
         return status
     started = time.time()
     try:
-        pbf = fetch_snapshot(code, downloads_dir() / "geofabrik", log=log)
+        pbf = fetch_snapshot(code, downloads_dir() / "geofabrik", log=log, day=snapshot)
         beaches_opl, near_opl, info = filter_snapshot(pbf, log=log)
         beaches, near = read_opl(beaches_opl), read_opl(near_opl)
         states = stateslib.load(None, log=log)

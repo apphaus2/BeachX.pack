@@ -113,13 +113,6 @@ TILES: list[Tile] = [
 
 REGIONS = ("hawaii", "alaska", "atlantic", "gulf", "pacific", "great_lakes", "territories")
 
-# Overpass area filters used to drop foreign beaches that fall inside a tile.
-COUNTRY_AREA = {
-    "US": '["ISO3166-1"="US"]["admin_level"="2"]',
-    "PR": '["ISO3166-2"="US-PR"]',
-    "VI": '["ISO3166-2"="US-VI"]',
-}
-
 # Fallback state boxes: (south, west, north, east). Hand-entered approximations of
 # US Census state extents, then widened by MARGIN on every side. Used only when
 # OSM area membership and tags give no answer (state_confidence "bbox").

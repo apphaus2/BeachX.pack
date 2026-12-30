@@ -1,66 +1,24 @@
-"""Webcams, surf spots, surf shops, lifeguard posts, and amenities near beaches.
+"""Webcams, amenities, food, shops, and shore features near beaches.
 
-Pulled by a second Overpass query per tile (raw/<st>/<run-month>/osm_nearby/), then
-attached to every beach within ATTACH_RADIUS_M in build.
+Kept per tile from the state extract (raw/<st>/<run-month>/osm_nearby/, see
+geofabrik.py), then attached to every beach within ATTACH_RADIUS_M in build.
 """
 
 from __future__ import annotations
 
 import math
 
+from .appkinds import ROCKY_SHORE_M, features_of, places_of
 from .geometry import M_PER_DEG_LAT, M_PER_DEG_LNG, point_in_polygon
 from .hashing import sha256
 
 ATTACH_RADIUS_M = 300.0
-# A few beaches can legitimately miss the canary (for example a relation with
-# no way members), so only a real drop counts as a server failure.
-CANARY_MIN_SHARE = 0.9
 INDEX_CELL_DEG = 0.01
 KINDS = ("webcam", "surf_spot", "surf_shop", "lifeguard", "parking", "toilets", "shower",
-         "drinking_water")
+         "drinking_water", "food", "shop", "boat_ramp", "kayak_launch", "snorkel", "dive",
+         "reef", "rocky_shore", "tide_pool", "pier", "volleyball")
 WEBCAM_KEYS = ("contact:webcam", "webcam", "url:webcam")
 AMENITY_KINDS = ("parking", "toilets", "shower", "drinking_water")
-
-
-def build_query(bbox: tuple[float, float, float, float]) -> str:
-    """Beaches in the tile, then each kind of item within ATTACH_RADIUS_M of them.
-
-    Each filter carries its own `around` clause. (Filtering a prepared set with
-    `nwr.k(around.b:300)` returned nothing on overpass-api.de in testing.)
-    """
-    s, w, n, e = bbox
-    box = f"({s},{w},{n},{e})"
-    filters = [
-        '["man_made"="surveillance"]["surveillance:type"="webcam"]',
-        '["contact:webcam"]', '["webcam"]', '["url:webcam"]',
-        '["sport"="surfing"]', '["natural"="reef"]["name"]',
-        '["shop"="surf"]', '["amenity"="surf_school"]',
-        '["emergency"="lifeguard"]',
-        f'["amenity"~"^({"|".join(AMENITY_KINDS)})$"]',
-    ]
-    radius = f"{ATTACH_RADIUS_M:g}"
-    lines = ["[out:json][timeout:300];",
-             f'(nwr["natural"="beach"]{box}; nwr["leisure"="beach_resort"]{box};)->.b;', "("]
-    lines += [f"  nwr{f}(around.b:{radius});" for f in filters]
-    lines += [");", "out meta center qt;",
-              # canary: every beach is within 1 m of itself, so this count should
-              # match the beach count. Far less means `around` failed on the
-              # server (seen on overpass-api.de: ways dropped, nodes kept).
-              ".b out count;", 'nwr["natural"="beach"](around.b:1);', "out count;"]
-    return "\n".join(lines) + "\n"
-
-
-def check_canary(response: dict) -> None:
-    """Raise FetchError when the server's `around` silently returned nothing."""
-    from .http import FetchError
-    counts = [int(e["tags"]["total"]) for e in response.get("elements", [])
-              if e.get("type") == "count"]
-    if len(counts) != 2:
-        raise FetchError("nearby response is missing its canary counts")
-    beaches, canary = counts
-    if canary < CANARY_MIN_SHARE * beaches:
-        raise FetchError(f"around found {canary} of {beaches} beaches within 1 m of themselves "
-                         "(server-side); retrying")
 
 
 def kind_of(tags: dict) -> str | None:
@@ -77,7 +35,8 @@ def kind_of(tags: dict) -> str | None:
         return "surf_spot"
     if tags.get("amenity") in AMENITY_KINDS:
         return tags["amenity"]
-    return None
+    found = [k for k, _, _ in places_of(tags)] + features_of(tags)
+    return found[0] if found else None
 
 
 def webcam_url(tags: dict) -> str | None:
@@ -91,8 +50,19 @@ def webcam_url(tags: dict) -> str | None:
 def item_point(el: dict) -> tuple[float, float] | None:
     if "lat" in el:
         return el["lat"], el["lon"]
-    c = el.get("center")
-    return (c["lat"], c["lon"]) if c else None
+    c, b = el.get("center"), el.get("bounds")
+    if c:
+        return c["lat"], c["lon"]
+    return ((b["minlat"] + b["maxlat"]) / 2, (b["minlon"] + b["maxlon"]) / 2) if b else None
+
+
+def item_lines(el: dict) -> list[list[tuple[float, float]]]:
+    """A feature's own outline, when the tile file carries it (large things:
+    a pier's or reef's middle can be far from the beach it touches)."""
+    if not features_of(el.get("tags", {})):
+        return []
+    lines = [el.get("geometry")] + [m.get("geometry") for m in el.get("members", [])]
+    return [[(p["lat"], p["lon"]) for p in line if p] for line in lines if line]
 
 
 def item_record(el: dict) -> dict | None:
@@ -110,7 +80,7 @@ def item_record(el: dict) -> dict | None:
         "distance_m": None,
         "website": tags.get("website") or tags.get("contact:website"),
         "webcam_url": webcam_url(tags),
-        "tags": dict(sorted(tags.items())),
+        "tags": dict(sorted(tags.items())), "_lines": item_lines(el),
     }
 
 
@@ -148,6 +118,49 @@ def distance_m(lat: float, lng: float, shape: dict) -> float:
     return best
 
 
+def closest(lines: list, shape: dict) -> tuple[float, tuple[float, float]]:
+    """(metres, point) of the outline's nearest approach to the beach. Long
+    segments are stepped every 20 m."""
+    best, where = math.inf, None
+    for line in lines:
+        for a, b in list(zip(line, line[1:])) or [(line[0], line[0])]:
+            n = max(1, math.ceil(math.hypot(*_local(*b, *a)) / 20.0))
+            for k in range(n + 1):
+                p = (a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n)
+                d = distance_m(*p, shape)
+                if d < best:
+                    best, where = d, p
+                if best == 0.0:
+                    return best, where
+    return best, where
+
+
+CENTRED = ("pier", "volleyball", "surf_spot", "boat_ramp", "kayak_launch")
+
+
+def place_item(item: dict, shape: dict) -> dict | None:
+    """The item as this beach sees it, or None beyond ATTACH_RADIUS_M. A thing
+    with an outline is measured to its nearest edge; reefs, rock, and pools
+    are placed there too, everything else at its middle."""
+    lines = item.get("_lines")
+    out = {k: v for k, v in item.items() if k != "_lines"}
+    d, where = distance_m(item["latitude"], item["longitude"], shape), None
+    if lines:
+        near, where = closest(lines, shape)
+        d = min(d, near)
+    if d > ATTACH_RADIUS_M:
+        return None
+    if where and not any(k in CENTRED for k in features_of(item["tags"])):
+        out["latitude"], out["longitude"] = round(where[0], 7), round(where[1], 7)
+    out["distance_m"] = round(d, 1)
+    if "rocky_shore" in features_of(item["tags"]):
+        edge = shape.get("edge") or []
+        mine = lines or [[(item["latitude"], item["longitude"])]]
+        if not any(closest(mine, {"kind": "line", "line": e})[0] <= ROCKY_SHORE_M for e in edge):
+            out["inland"] = True  # bare rock, but not on this beach's shore
+    return out
+
+
 def _cells(s: float, w: float, n: float, e: float):
     for i in range(math.floor(s / INDEX_CELL_DEG), math.floor(n / INDEX_CELL_DEG) + 1):
         for j in range(math.floor(w / INDEX_CELL_DEG), math.floor(e / INDEX_CELL_DEG) + 1):
@@ -168,12 +181,14 @@ def attach(shapes: dict[str, dict], items: list[dict]) -> dict[str, list[dict]]:
             index.setdefault(cell, []).append(rid)
     out: dict[str, list[dict]] = {}
     for item in items:
-        lat, lng = item["latitude"], item["longitude"]
-        cell = (math.floor(lat / INDEX_CELL_DEG), math.floor(lng / INDEX_CELL_DEG))
-        for rid in index.get(cell, []):
-            d = distance_m(lat, lng, shapes[rid])
-            if d <= ATTACH_RADIUS_M:
-                out.setdefault(rid, []).append({**item, "distance_m": round(d, 1)})
+        pts = [(item["latitude"], item["longitude"])] + [p for line in item.get("_lines") or []
+                                                         for p in line]
+        box = (min(p[0] for p in pts), min(p[1] for p in pts),
+               max(p[0] for p in pts), max(p[1] for p in pts))
+        for rid in sorted({r for cell in _cells(*box) for r in index.get(cell, [])}):
+            got = place_item(item, shapes[rid])
+            if got:
+                out.setdefault(rid, []).append(got)
     for rid in out:
         out[rid].sort(key=lambda it: (KINDS.index(it["kind"]), it["distance_m"],
                                       it["osm_type"], it["osm_id"]))

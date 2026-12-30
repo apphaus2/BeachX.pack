@@ -1,6 +1,6 @@
 """Water near beaches: the OSM coastline, water polygons, and river lines.
 
-A third Overpass query per tile (raw/<st>/<run-month>/osm_water/) returns every
+The osm_water tile files (raw/<st>/<run-month>/osm_water/, see geofabrik.py) hold every
 `natural=coastline` way, every water polygon (`natural=water`,
 `waterway=riverbank`, and the older `landuse=reservoir` still on many
 reservoirs), and every river, canal, and stream centre line
@@ -30,33 +30,6 @@ WIDTH_TAG = re.compile(r"^\s*(\d+(?:\.\d+)?)\s*(?:m|metres?|meters?)?\s*$", re.I
 
 # Where a beach's water came from (the record's `water_source`).
 COASTLINE, AREA, RIVER_LINE = "coastline", "area", "river_line"
-
-
-def build_query(bbox: tuple[float, float, float, float]) -> str:
-    """Beaches in the tile, then coastline, water polygons, and river centre
-    lines near them, then the same `around` canary as the nearby query."""
-    s, w, n, e = bbox
-    box = f"({s},{w},{n},{e})"
-    r = f"{SEARCH_M:g}"
-    lines = [
-        "[out:json][timeout:600];",
-        f'(nwr["natural"="beach"]{box}; nwr["leisure"="beach_resort"]{box};)->.b;',
-        "(",
-        f'  way["natural"="coastline"](around.b:{r});',
-        f'  way["natural"="water"](around.b:{r});',
-        f'  relation["natural"="water"](around.b:{r});',
-        f'  way["waterway"="riverbank"](around.b:{r});',
-        f'  relation["waterway"="riverbank"](around.b:{r});',
-        f'  way["landuse"="reservoir"](around.b:{r});',
-        f'  relation["landuse"="reservoir"](around.b:{r});',
-        f'  way["waterway"~"^(river|stream|canal)$"](around.b:{r});',
-        ");",
-        "out geom qt;",
-        ".b out count;",
-        'nwr["natural"="beach"](around.b:1);',
-        "out count;",
-    ]
-    return "\n".join(lines) + "\n"
 
 
 # The five Great Lakes by Wikidata id, names as a fallback. OSM maps them as

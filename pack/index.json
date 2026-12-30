@@ -9,9 +9,10 @@
       "beaches": 1571,
       "primary": 262,
       "grid_cells": 3667646,
-      "pack_hash": "402a2c5fbcbfe5e34d737f1ef256b06798799ff6325af823cbfce82b5b0b411d",
-      "run_date": "2026-12-07",
-      "cell_record_version": 1
+      "pack_hash": "1fb73acf4b1ca46a24c00c7a13b63657903cde0c5e9f3a86c6c55dbaba8c4f9a",
+      "run_date": "2026-12-29",
+      "cell_record_version": 1,
+      "schema_version": 2
     },
     {
       "country": "us",
@@ -20,9 +21,10 @@
       "beaches": 463,
       "primary": 85,
       "grid_cells": 524299,
-      "pack_hash": "2544b69a6bd31b7d1b24a6cf183011ed61326ba62afac4b5de9e0e9f67f9880d",
-      "run_date": "2026-12-07",
-      "cell_record_version": 1
+      "pack_hash": "28438281c7d669d3eaf9a5fa129f82b1dbaa80a7f34b52c41a90d3366c92a743",
+      "run_date": "2026-12-29",
+      "cell_record_version": 1,
+      "schema_version": 2
     },
     {
       "country": "us",
@@ -31,9 +33,10 @@
       "beaches": 66,
       "primary": 0,
       "grid_cells": 9510,
-      "pack_hash": "8e4309504bbf5e97e3840795d759787cfa86e5099e1da097e87e57a5562320a5",
-      "run_date": "2026-12-07",
-      "cell_record_version": 1
+      "pack_hash": "b1edd1629087b11fe87547bb12bd4cd15f1b728a4d78a29d11da4c5f514b8918",
+      "run_date": "2026-12-29",
+      "cell_record_version": 1,
+      "schema_version": 2
     },
     {
       "country": "us",
@@ -42,9 +45,17 @@
       "beaches": 684,
       "primary": 7,
       "grid_cells": 131748,
-      "pack_hash": "c4672b47520cae7237b4396bf58258aa4a744c4d5f094dc6449c9c14fedb12c9",
-      "run_date": "2026-12-07",
-      "cell_record_version": 1
+      "pack_hash": "3f5849de5f3272a3f09800d88385d8e3cb64eae8bf0b175168784a77ddeef159",
+      "run_date": "2026-12-29",
+      "cell_record_version": 1,
+      "schema_version": 2
     }
-  ]
+  ],
+  "world": {
+    "path": "world/",
+    "beaches": 367,
+    "pack_hash": "f62ea879734781ce4040a7685dd4b055c88e2fa1531e14269cd6b70166924815",
+    "run_date": "2026-12-29",
+    "schema_version": 2
+  }
 }

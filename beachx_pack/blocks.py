@@ -33,8 +33,8 @@ BLOCKS: tuple[Block, ...] = (
           "near them: boundary, water edge, area, score, tier, grid"),
     Block("nearby", 90, ("osm_nearby",), False,
           ("nearby_counts", "has_webcam", "has_surf_spot"),
-          "webcams, surf spots, surf shops, lifeguard posts, parking, toilets, showers, "
-          "drinking water within 300 m"),
+          "webcams, amenities, food, shops, lifeguard posts, surf spots, launches, reefs, "
+          "rocky shore, piers, and courts within 300 m"),
     Block("stations", 365, ("tides", "buoys", "datums", "waves"), False,
           ("tide_station_id", "tide_station_name", "tide_station_distance_km",
            "wave_buoy_id", "wave_buoy_name", "wave_buoy_distance_km",
@@ -43,11 +43,11 @@ BLOCKS: tuple[Block, ...] = (
            "wave_typical_m", "wave_margin_m", "wave_margin_source"),
           "nearest NOAA CO-OPS tide station and NDBC buoy (two downloads), the station's "
           "tidal datums, and the buoy's typical wave height"),
-    Block("places", 730, ("census", "timezone", "gazetteer"), True,
+    Block("places", 730, ("census", "timezone", "gazetteer", "zcta"), True,
           ("county", "county_fips", "place", "place_fips", "census_state", "timezone",
-           "nearest_place", "nearest_place_km"),
+           "nearest_place", "nearest_place_km", "nearest_place_state", "postal_code"),
           "Census county and place (per point), time zone (table, every tier), nearest "
-          "Census place (one download, every tier)"),
+          "Census place and postal code (one download each, every tier)"),
     Block("land", 365, ("padus",), False,
           ("public_access", "land_manager_type", "land_manager_name", "designation",
            "padus_unit_name"),
@@ -60,6 +60,10 @@ BLOCKS: tuple[Block, ...] = (
           ("wikidata_label", "wikidata_sitelinks", "wikidata_is_beach", "wikidata_is_park",
            "description", "description_license", "description_source_url"),
           "Wikidata sitelinks and facts, Wikipedia first paragraph (primary only)"),
+    Block("photo", 365, ("commons",), True,
+          ("photo_url", "photo_page_url", "photo_author", "photo_license", "photo_license_url",
+           "photo_source"),
+          "One free-licensed Wikimedia Commons photo with its credit"),
     Block("terrain", 730, ("terrain",), False,
           ("terrain_source", "terrain_project", "terrain_flight_start", "terrain_flight_end",
            "terrain_resolution_m", "terrain_datum", "terrain_lowest_m", "terrain_water_m"),
@@ -125,6 +129,16 @@ def run_date(raw_dir: Path) -> str:
     folder with no dated status files stands for its first day."""
     days = [s["date"] for s in read_statuses(raw_dir).values() if s.get("date")]
     return max(days) if days else f"{raw_dir.name}-01"
+
+
+def block_dates(raw_dir: Path) -> dict[str, str]:
+    """Block -> the newest day one of its own sources ran, so a block pulled
+    later in the month does not make the others look newer than they are."""
+    out: dict[str, str] = {}
+    for s in read_statuses(raw_dir).values():
+        if s.get("date") and not s.get("skipped"):
+            out[s["block"]] = max(out.get(s["block"], ""), s["date"])
+    return out
 
 
 def read_statuses(raw_dir: Path) -> dict[str, dict]:

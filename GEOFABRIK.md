@@ -1,6 +1,10 @@
-# Geofabrik route: plan
+# Geofabrik route
+
+Status, 29 December 2026: this is the only way the pack gets OSM data. The Overpass code is deleted and the queue is `pull --queue osm`. What follows is the plan and its record as written on 7 December, when both routes existed.
 
 Status, 7 December 2026: built and checked on Hawaii (see **Hawaii, 7 December 2026** below); Kansas, California, and Ohio passed on 7 December too (see below); making it the default is step 6. It replaces the Overpass queue's three queries (`osm`, `osm_nearby`, `osm_water`) with one download per state from Geofabrik, filtered on this machine with `osmium`. Nothing after the Overpass queue changes. Sky chose osmium over a pure-Python reader on 7 December: minutes per state instead of hours, at the cost of one program to install per machine.
+
+Since 29 December 2026 the extractor is version 2: it also keeps food, beach shops, slipways, put-ins, reefs, bare rock, piers, and courts, and `--snapshot YYMMDD` reads a snapshot already on the share without downloading.
 
 ## Why
 
@@ -39,7 +43,7 @@ Geofabrik publishes every US state as an `.osm.pbf` file, refreshed daily, with 
    `normalize`, `build`, `dist`, and the maps read these files unchanged. Each payload records `endpoint: geofabrik:<slug>-<YYMMDD>.osm.pbf` and `query` as an extractor version, so `--force` re-extracts exactly when the rules change, as it re-asks Overpass cells today.
 4. **State membership from TIGER, not Overpass areas.** Overpass answered "which of these beaches lie in Ohio" with its area database. The extractor builds the same `beachx_area` markers by testing each beach's lookup point against `raw/downloads/tiger/tl_2024_us_state.zip` (read with `states.read_shp`). TIGER state polygons reach into the Great Lakes and coastal water, so a beach on the shore falls in its state. A point in no US polygon is foreign, as Overpass's country area made it. The Waikiki canary becomes a test.
 5. **A state reads only its own file.** Overpass tiles crossed state lines (Ohio's `PA_41N_81W`, `MI_41N_85W`) and brought back the neighbour's beaches, which the build then dropped as `other_state`. A Geofabrik file is clipped to a buffer around its state, so it holds every beach in the state and the water just across the line. Tiles that reach beyond the buffer simply find nothing there. Each of the 53 files is filtered once per snapshot. The buffer's width is not published: step 5 measures the distance from Ohio's TIGER outline to its `.poly`, which must exceed the 500 m water reach, and reads the neighbour's file only if it does not.
-6. **Overpass stays as an option.** `pull --queue overpass --via geofabrik|overpass`, default `geofabrik` once step 4 passes. The Overpass code is kept for a single-tile fix or a quick check.
+6. **Overpass is gone** (29 December 2026). It was first kept as an option for a single-tile fix; Sky dropped it.
 
 ## Steps
 
@@ -48,7 +52,7 @@ Geofabrik publishes every US state as an `.osm.pbf` file, refreshed daily, with 
 3. Done: `beachx_pack/geofabrik.py`, `pull --via geofabrik`, `tests/test_geofabrik.py`. **The osmium wrapper and the extractor to tile files**, with the TIGER markers. Unit tests on small OPL fixtures, no osmium needed: in box, within 500 m, within 300 m, a crossing multipolygon, a foreign point. One full-tier test runs osmium on a tiny `.osm.pbf` made by `osmium cat` from an OPL fixture, skipped when osmium is absent.
 4. Done, see above. **Hawaii against its Overpass pull.** Extract Hawaii into a new month folder and build it. Every element id in October's Overpass tiles should be in the extract's tiles, except edits made since; the built pack should keep its 463 beaches, tiers, water kinds, and stations. Write down every difference and its cause.
 5. Done 7 December 2026, see below. **Kansas, then California, then Ohio.** Kansas checks inland tiles and reservoirs, California the big file and the speed, Ohio the Great Lakes and the border buffer. Ohio's Lake Erie beaches should come out `great_lakes`, with 45xxx buoys and no tide station, which is NEXT.md step 12's test.
-6. **Make Geofabrik the default**, update `RAW.md`, `DECISIONS.md`, `README.md`, and NEXT.md step 13 (the national pull becomes 53 downloads and 53 filters instead of thousands of queries).
+6. Done 29 December 2026, and further: Geofabrik is the only route. **Make Geofabrik the default**, update `RAW.md`, `DECISIONS.md`, `README.md`, and NEXT.md step 13 (the national pull becomes 53 downloads and 53 filters instead of thousands of queries).
 
 ## Hawaii, 7 December 2026
 

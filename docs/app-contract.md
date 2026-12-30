@@ -1,0 +1,190 @@
+# What the app reads
+
+The app reads one index, one world pack, and one pack per state. This page is the contract for `schema_version` 2 (29 December 2026). Where this page and the code differ, `beachx_pack/dist.py` is what is shipped.
+
+Rules that hold everywhere:
+
+- Latitude and longitude are WGS 84 degrees. Lengths and distances are metres. Bearings are degrees clockwise from true north, 0 up to 360.
+- `NULL` means **we do not know**, never "there is none", unless the field says otherwise below. A beach with no rows in `places`, `features`, or `cameras` means OpenStreetMap has nothing mapped there. Do not tell people a beach has no restroom; say none is listed.
+- Flags are integers, 0 or 1.
+- Open the SQLite file read-only. Columns are only ever added within a schema version; read them by name.
+
+## index.json
+
+The packs are files on a GitHub release. The app knows one address, and it always answers with the newest release:
+
+`https://github.com/apphaus2/BeachX.pack/releases/latest/download/index.json`
+
+Both that address and the files answer with a redirect, so follow redirects. Fetch each file from `base_url` + its `path`: `base_url` names the release the index belongs to, so a release made between two downloads cannot mix old and new.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `release` | text | the release's tag, `packs-2026-12-30` |
+| `base_url` | text | where this release's files are, ending in `/` |
+| `states[]` | list | one entry per state pack |
+| `states[].country`, `.state` | text | lower case, `us` and `hi` |
+| `states[].files[]` | list | the pack's files; see below |
+| `states[].pack_hash` | text | changes only when the content does: skip the download when it matches what the phone holds |
+| `states[].schema_version` | integer | refuse a pack with a higher one than the app knows |
+| `states[].cell_record_version` | integer | the 8-byte cell record, still 1 |
+| `states[].beaches`, `.grids`, `.cells` | integer | counts |
+| `states[].run_date`, `.built` | date | newest pull in the pack, and the day the file was made |
+| `world` | object | the world pack, with the same `files`, `pack_hash`, `beaches`, `schema_version`, `run_date`, `built`. It is beside `states`, not in it, so a loop over states never opens it as one |
+
+Each item of `files`:
+
+| Field | Type | Meaning |
+|---|---|---|
+| `kind` | text | what the file is. `database` is the SQLite file, one per pack, and the only kind today. **Skip a kind you do not know**: more may be added, such as images, without a new schema version |
+| `path` | text | file name, no folders: `us-hi.sqlite.xz` |
+| `compression` | text | `xz`: one xz stream, LZMA2 with an 8 MiB dictionary, CRC64 check, the settings QRX.pack and VoiceLib.pack use |
+| `size`, `unpacked_size` | integer, bytes | as downloaded, and unpacked |
+| `sha256` | text | of the file as downloaded; check it before unpacking |
+
+## World pack: `world.sqlite.xz`
+
+Every state's primary beaches. A state with fewer than ten is topped up with its best-scored named beaches to ten, so check `tier` if you need primary only. Keep this file on the phone always.
+
+### `manifest` (one row)
+
+Same columns as in a state pack. `country` is `world` and `state` is an empty string. `json` holds `built_from`: each state pack and the `pack_hash` it was built from.
+
+### `beaches`
+
+| Column | Type | Empty means |
+|---|---|---|
+| `id` | text, primary key | never empty. The same id as in the state pack |
+| `display_name` | text | never empty |
+| `latitude`, `longitude` | real | never empty |
+| `state` | text, `HI` | outside the US, where there may be no state |
+| `country` | text, `US` | never empty |
+| `pack` | text, `us/hi` | never empty. The pack that holds the full beach: match it to `country/state` in the index. Use this, not `state`, to choose the download |
+| `tier` | text: `primary`, `secondary`, `minor` | never empty |
+| `photo_url`, `photo_page_url`, `photo_author`, `photo_license`, `photo_license_url` | text | no photo; see [Photos](#photos) |
+| `has_camera` | flag | never empty; see [Cameras](#cameras) |
+| `has_surf_spot` | flag | never empty; 1 when the state pack's `features` has a `surf_spot` |
+
+## State pack: `us-<st>.sqlite.xz`
+
+### `manifest` (one row)
+
+`country`, `state`, `run_date`, `pack_hash`, `cell_record_version`, `schema_version`, `attribution`, and the whole manifest as `json`.
+
+### `beaches`
+
+Unchanged from version 1 except for the added columns. `json` still holds the whole record, new fields included.
+
+| Column | Type | Empty means |
+|---|---|---|
+| `id`, `display_name`, `latitude`, `longitude` | text, text, real, real | never empty |
+| `name` | text | the beach has no name in OSM; show `display_name` |
+| `tier`, `score`, `seed_space` | text, integer, flag | never empty |
+| `timezone` | text, IANA | never seen empty in the four states |
+| `tide_station_id` | text, NOAA CO-OPS | the beach is on a lake or river, or its water is unknown and no station is near |
+| `wave_buoy_id` | text, NDBC | the same, except that Great Lakes beaches have one. A buoy may not report waves |
+| `water_kind` | text: `sea`, `lake`, `river` | no water found within 500 m |
+| **`city`** | text | no Census place in the beach's own state within 30 km |
+| **`city_is_nearest`** | flag | `city` is empty. 0: the beach is in that city. 1: it is only the nearest one; write "near Hāna", not "Hāna" |
+| `state` | text, `HI` | never empty |
+| **`postal_code`** | text, 5 digits, keep leading zeros | the beach is in no Census ZIP area |
+| **`water_edge_m`** | real, metres | no outline, or no water touches it. The length of sand that meets water, following its curves; on an island or a deep cove this is well over the straight distance |
+| **`sea_bearing_degrees`** | real | which side the water is on is not known. The direction you face looking out over the water (sea, lake, or river). Do not use `orientation`, which says how the heading was found, or `grids.heading_degrees`, which points the other way |
+| **`has_camera`** | flag | never empty; see [Cameras](#cameras) |
+| **`has_surf_spot`** | flag | never empty |
+| **`photo_url`** and the other `photo_` columns | text | no photo; see [Photos](#photos) |
+| `description`, `description_source_url` | text | no Wikipedia article; almost always |
+| `surface`, `access`, `lifeguard` | text, raw OSM values | not tagged |
+| `area_m2` | real | do not show the size of the sand |
+| `json` | text | never empty |
+
+The NWS zones for the forecast are in `json` as `nws_forecast_zone`, `nws_county_zone`, `nws_office`, and `nws_grid` (`{"gridId", "gridX", "gridY"}`). They are looked up for primary and secondary beaches only, so a minor beach has `null` there: ask the NWS points service with its position when someone opens it.
+
+### `boundaries`
+
+`water_edge` is the simplified shoreline: a JSON list of lines, each a list of `[latitude, longitude]`, or `NULL` when no water touches the outline. Draw every line; about one beach in ten has several. `rings`, `holes`, and `parts` are unchanged.
+
+### `places`
+
+What someone at the beach may need, within 300 m of the sand. Read by `beach_id` (indexed). Rows are in kind order, nearest first.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `beach_id` | text | the beach. A thing near two beaches has a row for each |
+| `kind` | text | `restroom`, `shower`, `water`, `food`, `parking`, `shop`, `lifeguard`: the app's own `FindKind` names |
+| `subtype` | text or `NULL` | food: `restaurant`, `cafe`, `fast_food`, `ice_cream`, `bar`, `pub`, `food_court`, `biergarten`, `kiosk`. Shop: the OSM `shop` value. Lifeguard: `tower`, `base`, or whatever OSM says; `NULL` when it does not say |
+| `name` | text | never empty: the real name, else a plain one such as "Restrooms" |
+| `named` | flag | 1 when `name` is the real name |
+| `latitude`, `longitude` | real | the middle of the building or lot |
+| `distance_m` | real | from the beach outline; 0 is on the sand |
+| `osm_type`, `osm_id` | text, integer | the OSM element. `kind` + `osm_type` + `osm_id` is a stable id within a beach |
+
+Things marked private, no access, or permit only are left out. Parking marked for customers is kept. Only a `tower` is sure to be a lifeguard tower; most others are not described.
+
+`Place.east` and `.north` in the app are metres from the beach's centre: `east = (longitude - beach.longitude) × 111320 × cos(beach.latitude)`, `north = (latitude - beach.latitude) × 110540`.
+
+### `features`
+
+What is in and on the water and sand, within 300 m. Same columns as `places`, without `subtype`.
+
+| `kind` | From OSM |
+|---|---|
+| `surf_spot` | `sport=surfing` that is not a shop or club, and a named reef (surf breaks are often mapped that way; a few are dive reefs) |
+| `boat_ramp` | `leisure=slipway` |
+| `kayak_launch` | a canoe, kayak, or whitewater put-in |
+| `snorkel`, `dive` | `sport=snorkelling`, `sport=scuba_diving`, not shops |
+| `reef` | `natural=reef` |
+| `rocky_shore` | `natural=bare_rock` or `rock` within 100 m of the beach's waterline |
+| `tide_pool` | `water=tidal_pool` |
+| `pier` | `man_made=pier` with a name, or open to the public |
+| `volleyball` | beach volleyball, or volleyball on sand |
+
+Reefs, rock, and tide pools are placed at their nearest point to the beach; everything else at its middle, which for a long pier can be more than 300 m out while `distance_m` is measured to its nearest end.
+
+**Tide pools.** Almost none are mapped. On a beach with `water_kind` `sea`, a `reef` or `rocky_shore` row supports "may have tide pools at low tide", and nothing stronger.
+
+**Snorkelling and launches.** There is no depth, bottom, or note, so the app's `SnorkelSpot` and `LaunchSpot` cannot be filled from here.
+
+### `cameras`
+
+| Column | Type | Meaning |
+|---|---|---|
+| `beach_id`, `name`, `named`, `latitude`, `longitude`, `distance_m` | | as in `places`, but an added camera can stand farther off: the Point Reyes one is about 900 m from its beach |
+| `osm_type`, `osm_id` | text, integer, or `NULL` | `NULL` for a camera added by hand, which OSM lacks. `beach_id` + `url` is the stable id |
+| `url` | text | never empty. The owner's page, to open on a tap |
+| `still_url` | text or `NULL` | the newest picture, a JPEG at a fixed address. `NULL`: there is no still, open `url` |
+| `credit` | text or `NULL` | who to name on the still. Never `NULL` when there is a `still_url` |
+| `rights` | text | `public_domain`, `permitted`, or `unknown`. Show a still only for the first two, and only from `still_url`; otherwise open `url` in the browser |
+| `rights_source` | text or `NULL` | the page that states the right. Never `NULL` unless `rights` is `unknown` |
+| `view` | text or `NULL` | `beach`, or `other` for a camera known to look at something else (a creek, a road, a dining hall). `NULL`: nobody has checked |
+
+**Skip every row whose `view` is `other`**, whatever its rights. `has_camera` already does. Rights are set by hand: per site in `overrides/cameras.json`, and per camera in `overrides/cameras_added.json`.
+
+**A still can be old.** These are research and air-quality cameras: they stop at night, in storms, and for repairs, and the address then keeps serving the last picture. Read the `Last-Modified` header, show the picture's age, and drop to the generic tile when it is more than a day old. The USGS pictures are 2448 × 2048 and about 0.5 MB, so scale them down and do not reload them more than every 15 minutes. One camera can show two beaches and then has a row for each.
+
+### `grids`, `nearby`
+
+`grids` is unchanged. `nearby` is the raw list the three tables above are made from, with every OSM tag, and it now holds food, shop, and feature items too. Read `places`, `features`, and `cameras` instead.
+
+## Photos
+
+| Column | Meaning |
+|---|---|
+| `photo_url` | the thumbnail, 960 px wide, landscape JPEG on `upload.wikimedia.org` or `thumb.wikimedia.org` |
+| `photo_page_url` | the file's page on Wikimedia Commons. The credit links here |
+| `photo_author` | never empty when there is a photo |
+| `photo_license` | such as `CC BY-SA 4.0`, `CC0`, `Public domain` |
+| `photo_license_url` | the licence text; may be empty for public domain |
+| `photo_source` | state pack only: `wikidata` or `category` (chosen by people for this beach), `nearby_name` (taken nearby and carrying its name), `nearby_view` (taken nearby with a beach word in the title, the least certain) |
+
+All are empty together or, except for `photo_license_url`, filled together.
+
+## Credits the app must show
+
+| What is on screen | Credit |
+|---|---|
+| Anything from a pack: the map, names, places, shoreline | "© OpenStreetMap contributors", linked to `https://www.openstreetmap.org/copyright` |
+| A photo | "`photo_author` · `photo_license`" on or next to the photo, linked to `photo_page_url`; link the licence to `photo_license_url` when there is one. Never show a photo without it, public domain ones included |
+| A `description` | "Wikipedia, CC BY-SA 4.0", linked to `description_source_url` |
+| A camera still | `credit`, linked to `url`. In a paid app the National Park Service also asks for "No claim to original U.S. Government works" |
+
+Census, NOAA, NWS, and USGS data are US public domain and need no credit; the manifest's `sources` lists them all with their licences.

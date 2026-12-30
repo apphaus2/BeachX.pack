@@ -1,5 +1,4 @@
 import json
-import os
 import subprocess
 import tempfile
 import unittest
@@ -10,9 +9,6 @@ from beachx_pack import publish
 from beachx_pack.pipeline import build_pack
 from tests.test_pack import beach_tiles, write_raw
 from tests import full
-
-IDENTITY = {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t",
-            "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
 
 
 def sh(cwd: Path, *args: str) -> str:
@@ -46,33 +42,48 @@ class PublishTests(unittest.TestCase):
             publish.https_url("/some/path")
 
     @full
-    def test_orphan_commit_holds_dist_only_and_leaves_branch(self):
+    def test_stage_holds_the_release_and_nothing_else(self):
         with tempfile.TemporaryDirectory() as tmp:
             repo = make_repo(tmp)
-            head = sh(repo, "git", "rev-parse", "HEAD")
             (repo / "dist" / "stale").mkdir(parents=True)
-            (repo / "dist" / "stale" / "old.sqlite.gz").write_bytes(b"x")
-            index = publish.stage(repo / "pack", repo / "dist")
+            index = publish.stage(repo / "pack", repo / "dist", "o/r", "packs-2026-12-30")
             self.assertEqual([e["state"] for e in index["states"]], ["hi"])
-            self.assertFalse((repo / "dist" / "stale").exists())  # emptied first
-            self.assertEqual((repo / "dist" / "CNAME").read_text(), publish.DOMAIN + "\n")
-            with mock.patch.dict(os.environ, IDENTITY):
-                commit = publish.orphan_commit(repo, repo / "dist", "m")
-            self.assertEqual(sorted(publish.tree_files(repo, commit)),
-                             [".nojekyll", "CNAME", "index.json", "us/hi.sqlite.gz"])
-            self.assertEqual(sh(repo, "git", "log", "--format=%P", "-1", commit), "")
-            self.assertEqual(sh(repo, "git", "rev-parse", "HEAD"), head)
-            self.assertEqual(sh(repo, "git", "status", "--porcelain"), "")
+            self.assertEqual(json.loads((repo / "dist" / "index.json").read_text()), index)
+            self.assertEqual((index["release"], index["base_url"]), (
+                "packs-2026-12-30", "https://github.com/o/r/releases/download/packs-2026-12-30/"))
+            files = publish.release_files(repo / "dist", index)
+            self.assertEqual(sorted(f.name for f in files), ["index.json", "us-hi.sqlite.xz"])
+            self.assertEqual(sorted((repo / "dist").iterdir()), sorted(files))  # emptied first
 
-            bare = Path(tmp, "remote.git")
-            sh(Path(tmp), "git", "init", "-q", "--bare", str(bare))
-            publish.push(repo, str(bare), commit)
-            self.assertEqual(sh(bare, "git", "rev-parse", "refs/heads/gh-pages"), commit)
+    @full
+    def test_free_tag(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo, bare = make_repo(tmp), Path(tmp, "remote.git")
+            sh(Path(tmp), "git", "clone", "-q", "--bare", str(repo), str(bare))
             self.assertEqual(publish.free_tag(repo, str(bare), "packs-2026-12-05"),
                              "packs-2026-12-05")
-            sh(bare, "git", "tag", "packs-2026-12-05", commit)
+            sh(bare, "git", "tag", "packs-2026-12-05", "master")
             self.assertEqual(publish.free_tag(repo, str(bare), "packs-2026-12-05"),
                              "packs-2026-12-05.2")
+
+    @full
+    def test_publish_needs_the_commit_on_github_and_dry_run_releases_nothing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = make_repo(tmp)
+            sh(repo, "git", "remote", "add", "origin", "https://github.com/o/r.git")
+            with mock.patch.object(publish, "on_github", return_value=False), \
+                    self.assertRaisesRegex(ValueError, "push .* first"):
+                publish.publish(repo, log=lambda *_: None)
+            with mock.patch.object(publish, "on_github", return_value=True), \
+                    mock.patch.object(publish, "free_tag", return_value="t"), \
+                    mock.patch.object(publish, "release", return_value="page") as made:
+                publish.publish(repo, dry_run=True, log=lambda *_: None)
+                made.assert_not_called()
+                publish.publish(repo, log=lambda *_: None)
+            slug, tag, commit, files, body = made.call_args.args
+            self.assertEqual((slug, tag, commit), ("o/r", "t", sh(repo, "git", "rev-parse", "HEAD")))
+            self.assertEqual([f.name for f in files], ["index.json", "us-hi.sqlite.xz"])
+            self.assertIn("| us/hi |", body)
 
     @full
     def test_refuses_uncommitted_pack(self):
@@ -85,8 +96,8 @@ class PublishTests(unittest.TestCase):
 
     def test_notes_table(self):
         index = {"attribution": "© OpenStreetMap contributors (ODbL-1.0)", "states": [
-            {"country": "us", "state": "hi", "beaches": 463, "cells": 524288, "size": 2200000,
-             "run_date": "2026-10-21", "sha256": "ab" * 32}]}
+            {"country": "us", "state": "hi", "beaches": 463, "cells": 524288, "pack_hash": "ab" * 32,
+             "run_date": "2026-10-21", "files": [{"size": 2000000}, {"size": 200000}]}]}
         text = publish.notes(index, "abc123")
         self.assertIn("| us/hi | 463 | 524,288 | 2.20 MB | 2026-10-21 | `abababababababab` |", text)
 

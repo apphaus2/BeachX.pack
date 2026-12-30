@@ -3,13 +3,14 @@ pulled, the previous pack otherwise, null when a block was never pulled."""
 
 from __future__ import annotations
 
+import re
 from collections import Counter
 from pathlib import Path
 
-from . import cells
+from . import appkinds, cells
 from . import overrides as overrideslib
 from . import nearby as nearbylib
-from . import normalize, overpass
+from . import normalize, tilefiles
 from .blocks import BLOCKS, BY_NAME, read_statuses
 from .hashing import sha256
 from .score import score, tier
@@ -29,21 +30,22 @@ def _attach_shape(rec: dict, shp: dict) -> dict:
     if shp.get("boundary"):
         b = shp["boundary"]
         return {"kind": "polygon", "bbox": bbox, "rings": [[tuple(p) for p in r] for r in b["rings"]],
-                "holes": [[tuple(p) for p in r] for r in b.get("holes", [])]}
+                "holes": [[tuple(p) for p in r] for r in b.get("holes", [])],
+                "edge": [[tuple(p) for p in line] for line in b.get("water_edge") or []]}
     return {"kind": "point", "bbox": bbox, "point": point}
 
 
 def _geometry(raw_dir: Path, run_date: str, ran: set, cached: dict, light: bool,
               stats: Counter, overrides: dict | None = None) -> tuple[dict, Counter]:
-    # Tiles on disk count even while the Overpass queue is still running: each
+    # Tiles on disk count even while the osm queue is still running: each
     # tile file is complete (written atomically), and only beaches whose own
     # tiles were pulled can be removed.
-    tiles = overpass.load_tiles(raw_dir, "osm")
+    tiles = tilefiles.load_tiles(raw_dir, "osm")
     if tiles:
         ran.add("geometry")
     pulled = {t["tile"]["id"] for t in tiles}
     old = {rid: e["geometry"] for rid, e in cached.items() if e.get("geometry")}
-    water = overpass.load_tiles(raw_dir, "osm_water")
+    water = tilefiles.load_tiles(raw_dir, "osm_water")
     fresh, report = normalize.geometry_blocks(tiles, old, light, water, overrides)
     geo = {rid: {**blk, "pulled_at": run_date} for rid, blk in fresh.items()}
     for rid, blk in fresh.items():
@@ -61,7 +63,8 @@ def _geometry(raw_dir: Path, run_date: str, ran: set, cached: dict, light: bool,
 
 
 def assemble(raw_dir: Path, run_date: str, cached: dict[str, dict], *, light: bool = False,
-             keep=None, overrides: dict | None = None):
+             keep=None, overrides: dict | None = None, dates: dict | None = None,
+             camera_rules: dict | None = None, added_cameras: list[dict] | None = None):
     """Returns (records, extras, block_stats, report).
 
     `cached` is previous.load(pack_dir)[0]: the previous pack's blocks per beach.
@@ -73,8 +76,9 @@ def assemble(raw_dir: Path, run_date: str, cached: dict[str, dict], *, light: bo
     """
     statuses = read_statuses(raw_dir) if raw_dir.is_dir() else {}
     ran = _ran(statuses)
+    day = lambda block: (dates or {}).get(block, run_date)  # noqa: E731
     stats: Counter = Counter()
-    geo, report = _geometry(raw_dir, run_date, ran, cached, light, stats, overrides)
+    geo, report = _geometry(raw_dir, day("geometry"), ran, cached, light, stats, overrides)
 
     records = []
     for rid in sorted(geo):
@@ -112,7 +116,7 @@ def assemble(raw_dir: Path, run_date: str, cached: dict[str, dict], *, light: bo
     covered: set[str] = set()
     if (raw_dir / "osm_nearby").is_dir() and listed(raw_dir / "osm_nearby", "*.json"):
         ran.add("nearby")
-        payloads = overpass.load_tiles(raw_dir, "osm_nearby")
+        payloads = tilefiles.load_tiles(raw_dir, "osm_nearby")
         pulled = {p["tile"]["id"] for p in payloads}
         items: dict[tuple, dict] = {}
         for p in payloads:
@@ -131,7 +135,7 @@ def assemble(raw_dir: Path, run_date: str, cached: dict[str, dict], *, light: bo
             found = fresh_lists.get(rid, [])
             h = nearbylib.nearby_hash(found)
             stats["nearby_unchanged" if old and old["hash"] == h else "nearby_changed"] += 1
-            blk = {"hash": h, "pulled_at": run_date, "data": {"items": found}}
+            blk = {"hash": h, "pulled_at": day("nearby"), "data": {"items": found}}
         elif old:
             blk = old
             stats["nearby_kept"] += 1
@@ -170,7 +174,7 @@ def assemble(raw_dir: Path, run_date: str, cached: dict[str, dict], *, light: bo
                 h = sha256(fields)
                 stats[f"{block.name}_unchanged" if old and old["hash"] == h
                       else f"{block.name}_changed"] += 1
-                rec["_blocks"][block.name] = {"hash": h, "pulled_at": run_date,
+                rec["_blocks"][block.name] = {"hash": h, "pulled_at": day(block.name),
                                               "data": {"fields": fields}}
             elif old:
                 stats[f"{block.name}_kept"] += 1
@@ -179,15 +183,28 @@ def assemble(raw_dir: Path, run_date: str, cached: dict[str, dict], *, light: bo
                 rec["_blocks"][block.name] = None
 
     if not light:
-        _terrain(raw_dir, run_date, records, statuses, cached, stats)
+        _terrain(raw_dir, day("terrain"), records, statuses, cached, stats)
         _sea_levels(records)
 
     boundaries, grids = {}, {}
+    tables: dict[str, dict] = {"places": {}, "features": {}, "cameras": {}}
     stats_cells: Counter = Counter()
     for i, rec in enumerate(records):
         ov = (overrides or {}).get(rec["id"])
         overrideslib.apply_name(rec, ov)  # a corrected name counts in the score
         records[i] = rec = with_display_name(rec)
+        items = nearby_lists.get(rec["id"], [])
+        rows = {"places": appkinds.places(items), "features": appkinds.features(items),
+                "cameras": appkinds.cameras(items, camera_rules or {})}
+        mine = appkinds.added_cameras(rec["id"], added_cameras or [], lambda lat, lng, r=rec:
+                                      nearbylib.distance_m(lat, lng, _attach_shape(r, r["_shape"])))
+        rows["cameras"] = mine + [c for c in rows["cameras"]
+                                  if c["url"] not in {m["url"] for m in mine}]
+        for name, found in rows.items():
+            if found:
+                tables[name][rec["id"]] = found
+        rec["has_camera"] = any(c["view"] != "other" for c in rows["cameras"])
+        rec.update(city(rec))
         rec["score"] = score(rec)
         rec["tier"] = tier(rec, rec["score"])
         rec["seed_space"] = rec["tier"] == "primary"
@@ -208,15 +225,18 @@ def assemble(raw_dir: Path, run_date: str, cached: dict[str, dict], *, light: bo
                 stats_cells[r[2]] += 1
         else:
             rec.update(datum_offset_m=None, wet_limit_m=None, tide_reference=None)
+        rec["sea_bearing_degrees"] = sea_bearing(rec, shp.get("grid"))
         rec["tags"] = rec.pop("tags")  # keep tags last
     records.sort(key=normalize.sort_key)
     names = {cells.WASH: "wash", cells.WET: "wet", cells.DRY: "dry", cells.BACK: "back",
              cells.UNKNOWN: "unknown"}
     report.update({f"cells_{names[k]}": v for k, v in stats_cells.items()})
-    extras = {"boundaries": boundaries, "grids": grids, "nearby": nearby_lists,
+    extras = {"boundaries": boundaries, "grids": grids, "nearby": nearby_lists, **tables,
               "statuses": statuses, "ran": ran,
               "overrides": {"applied": sum(1 for r in records if r.get("override")),
-                            "unmatched": sorted(set(overrides or {}) - {r["id"] for r in records})}}
+                            "unmatched": sorted((set(overrides or {}) | {b for c in added_cameras or []
+                                                                         for b in c["beaches"]})
+                                                - {r["id"] for r in records})}}
     return records, extras, dict(stats), dict(report)
 
 
@@ -281,6 +301,38 @@ def _sea_levels(records: list[dict]) -> None:
     for r in records:
         r["terrain_sea_level_m"] = levels.get(r.get("terrain_project")) \
             if r.get("terrain_datum") == "LMSL" and r.get("water_kind") == "sea" else None
+
+
+FACES_WATER = ("water", "nearby_water", "override")  # orientations that found the water side
+
+
+def sea_bearing(rec: dict, grid: dict | None) -> float | None:
+    """The direction you face looking out over the water. The grid's heading
+    points the other way, up the beach. None where the water side is a guess."""
+    if not grid or rec.get("orientation") not in FACES_WATER:
+        return None
+    return round((grid["anchor"]["heading_degrees"] + 180.0) % 360.0, 1)
+
+
+CENSUS_WORDS = re.compile(r" (CDP|city|town|village|borough|municipality)( \([^)]*\))?$")
+
+CENSUS_ALIASES = {"Urban Honolulu": "Honolulu", "San Buenaventura (Ventura)": "Ventura"}
+
+
+def city_name(name: str) -> str:
+    """The Census name as people say it: "Santa Monica city" is Santa Monica,
+    "Urban Honolulu CDP" is Honolulu. "Culver City city" keeps its City."""
+    name = CENSUS_WORDS.sub("", name)
+    return CENSUS_ALIASES.get(name, name)
+
+
+def city(rec: dict) -> dict:
+    """The Census place the beach is in, else the nearest one in its own state."""
+    if rec.get("place"):
+        return {"city": city_name(rec["place"]), "city_is_nearest": False}
+    if rec.get("nearest_place") and rec.get("nearest_place_state") == rec.get("state"):
+        return {"city": city_name(rec["nearest_place"]), "city_is_nearest": True}
+    return {"city": None, "city_is_nearest": None}
 
 
 UNNAMED = "Unnamed stretch"

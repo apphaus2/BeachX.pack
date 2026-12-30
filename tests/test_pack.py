@@ -263,8 +263,8 @@ class HashAndCacheTests(unittest.TestCase):
             self.assertEqual(changes.get("geometry_kept"), 2)
             self.assertEqual(man["blocks"]["geometry"]["last_run"], "2026-10-20")
             self.assertEqual(man["blocks"]["nearby"]["last_run"], "2027-01-18")
-            carried = ("nearby_counts", "has_webcam", "has_surf_spot", "blocks", "score", "tier",
-                       "seed_space")
+            carried = ("nearby_counts", "has_webcam", "has_surf_spot", "has_camera", "blocks",
+                       "score", "tier", "seed_space")
             for rid, rec in recs.items():  # geometry fields come back unchanged
                 self.assertEqual({k: v for k, v in rec.items() if k not in carried},
                                  {k: v for k, v in before[rid].items() if k not in carried})
@@ -291,7 +291,7 @@ class BlockTests(unittest.TestCase):
         self.assertTrue(blocks.is_due("geometry", None, date(2026, 10, 21)))
         self.assertEqual(blocks.choose(None, "wiki", False, None, date(2026, 10, 21)),
                          ["geometry", "nearby", "stations", "places", "land", "weather",
-                          "terrain"])
+                          "photo", "terrain"])
         with self.assertRaises(ValueError):
             blocks.choose("weather,surf", None, False, None, date(2026, 10, 21))
 
@@ -379,39 +379,13 @@ class SourceTests(unittest.TestCase):
 
 
 @full
-class ServerAnswerTests(unittest.TestCase):
-    def test_nearby_canary_rejects_silent_empty_around(self):
-        from beachx_pack.http import FetchError
-        from beachx_pack.nearby import check_canary
-        count = lambda n: {"type": "count", "tags": {"total": str(n)}}
-        check_canary({"elements": [count(13), count(13)]})
-        check_canary({"elements": [count(0), count(0)]})  # a tile with no beaches
-        with self.assertRaises(FetchError):
-            check_canary({"elements": [count(13), count(0)]})
-        with self.assertRaises(FetchError):
-            check_canary({"elements": [count(97), count(2)]})  # seen live: ways dropped
-        with self.assertRaises(FetchError):
-            check_canary({"elements": []})
-
+class SuspectTileTests(unittest.TestCase):
     def test_suspect_tile_drops_nothing(self):
         t = tile("HI_A", [way(1, rect(100, 50, 0), {"natural": "beach"}), marker("US", [])])
         t["suspect"] = "country area matched 0 of 1 beaches"
         geo, report = normalize.geometry_blocks([t], {})
         self.assertEqual(list(geo), ["beach_osm_w1"])
         self.assertEqual(report["country_area_unresolved"], 1)
-
-    def test_country_area_with_no_members_is_rejected(self):
-        from beachx_pack.http import FetchError
-        from beachx_pack.overpass import check_areas
-        el = {"type": "way", "id": 1}
-        check_areas({"elements": [el, marker("US", ["way/1"])]})
-        check_areas({"elements": [el, marker("US", [], found=False)]})  # area unresolved: kept
-        with self.assertRaises(FetchError):
-            check_areas({"elements": [el, marker("US", [])]})
-        zero = {"type": "count", "tags": {"total": "0"}}
-        with self.assertRaises(FetchError):
-            check_areas({"elements": [el, marker("US", ["way/1"]), zero]})
-
 
 @full
 class DiffTests(unittest.TestCase):
@@ -444,124 +418,6 @@ class DiffTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-
-
-@full
-class EmptyTileTests(unittest.TestCase):
-    def test_nearby_and_water_are_not_asked_for_a_tile_without_beaches(self):
-        from unittest import mock
-        from beachx_pack import overpass
-        t = tiles.Tile("KS_40N_96W", 40.0, -96.0, 40.03, -94.56, "KS", "US", "inland")
-        with tempfile.TemporaryDirectory() as tmp:
-            raw = Path(tmp)
-            overpass.write_payload(overpass.tile_path(raw, t, "osm"),
-                                   {"tile": {"id": t.id}, "response": {"elements": [
-                                       {"type": "beachx_area", "tags": {"code": "US"}}]}})
-            with mock.patch.object(overpass, "fetch_tile") as fetch:
-                status = overpass.pull_tiles([t], raw, log=lambda *_: None)
-            fetch.assert_not_called()
-            for kind in ("osm_nearby", "osm_water"):
-                self.assertEqual(status[kind]["empty_tiles"], 1)
-                self.assertNotIn("skipped", status[kind])  # a skipped status hides the block
-                payload = json.loads(overpass.tile_path(raw, t, kind).read_text())
-                self.assertEqual(payload["response"]["elements"], [])
-                overpass.summarize(payload, kind)
-
-
-@full
-class StaleServerTests(unittest.TestCase):
-    def test_an_old_overpass_database_is_refused_and_the_next_endpoint_asked(self):
-        from datetime import datetime, timezone
-        from unittest import mock
-        from beachx_pack import http
-        now = datetime(2026, 10, 21, 4, 0, tzinfo=timezone.utc)
-        http.check_osm_age({"osm3s": {"timestamp_osm_base": "2026-10-21T02:53:13Z"}}, now)
-        http.check_osm_age({"elements": []}, now)  # not Overpass: no timestamp
-        with self.assertRaises(http.StaleServer):
-            http.check_osm_age({"osm3s": {"timestamp_osm_base": "2026-06-01T08:52:28Z"}}, now)
-
-        answers = {"https://stale": {"osm3s": {"timestamp_osm_base": "2026-05-31T22:37:44Z"},
-                                     "elements": []},
-                   "https://fresh": {"osm3s": {"timestamp_osm_base":
-                                               datetime.now(timezone.utc).strftime(
-                                                   "%Y-%m-%dT%H:%M:%SZ")}, "elements": []}}
-        asked = []
-
-        class Resp:
-            def __init__(self, body):
-                self.body = body
-
-            def __enter__(self):
-                return self
-
-            def __exit__(self, *a):
-                return False
-
-            def read(self):
-                return json.dumps(self.body).encode()
-
-        def urlopen(req, timeout=None):
-            asked.append(req.full_url)
-            return Resp(answers[req.full_url])
-
-        with mock.patch("urllib.request.urlopen", urlopen), mock.patch("time.sleep"):
-            url, _ = http.request_json(["https://stale", "https://fresh"], data={"data": "x"},
-                                       log=lambda *_: None)
-        self.assertEqual(url, "https://fresh")
-        self.assertEqual(asked, ["https://stale", "https://fresh"])  # the stale one only once
-
-
-@full
-class NoAreaServerTests(unittest.TestCase):
-    def test_a_server_without_areas_is_asked_again_without_them(self):
-        from unittest import mock
-        from beachx_pack import http, overpass
-        t = tiles.Tile("KS_38N_102W", 38.0, -102.0, 40.0, -100.0, "KS", "US", "inland")
-        self.assertIn("area", overpass.build_query(t))
-        plain = overpass.build_query(t, areas=False)
-        self.assertNotIn("area", plain)
-        self.assertIn(".b out count;", plain)
-        beach = {"type": "way", "id": 1, "tags": {"natural": "beach"}, "geometry": []}
-        count = lambda n: {"type": "count", "tags": {"total": str(n)}}  # noqa: E731
-        overpass.check_count({"elements": [beach, count(1)]})
-        with self.assertRaises(http.FetchError):
-            overpass.check_count({"elements": [beach, count(2)]})
-        calls = []
-
-        def fake(endpoints, data=None, validate=None, log=None, **kw):
-            calls.append(data["data"])
-            if "area" in data["data"]:
-                raise http.NoAreas("server has no area database")
-            resp = {"elements": [beach, count(1)]}
-            validate(resp)
-            return "https://fr", resp
-
-        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(overpass, "request_json", fake):
-            payload = overpass.fetch_tile(t, Path(tmp), ["https://fr"], "osm", log=lambda *_: None)
-        self.assertEqual(len(calls), 2)
-        self.assertEqual(payload["query"], plain)
-        self.assertIsNone(payload["suspect"])
-        self.assertIn("no areas", overpass.summarize(payload))
-
-    def test_request_json_reports_a_missing_area_database(self):
-        from unittest import mock
-        from beachx_pack import http
-        body = {"remark": "runtime error: open64: 2 No such file or directory "
-                          "/data/work/overpass/database/area_tags_local.bin", "elements": []}
-
-        class Resp:
-            def __enter__(self):
-                return self
-
-            def __exit__(self, *a):
-                return False
-
-            def read(self):
-                return json.dumps(body).encode()
-
-        with mock.patch("urllib.request.urlopen", lambda req, timeout=None: Resp()), \
-                mock.patch("time.sleep"), self.assertRaises(http.NoAreas):
-            http.request_json(["https://fr"], data={"data": "x"}, log=lambda *_: None)
 
 
 @full

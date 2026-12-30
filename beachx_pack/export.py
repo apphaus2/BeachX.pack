@@ -7,7 +7,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from . import PIPELINE_VERSION
+from . import PIPELINE_VERSION, SCHEMA_VERSION
 from .blocks import BLOCKS
 from .hashing import sha256
 from .normalize import DERIVE_KEY
@@ -23,13 +23,14 @@ APP_FIELDS = ("id", "name", "latitude", "longitude", "state", "tier", "surface",
               "wave_buoy_id", "county", "place", "public_access", "land_manager_type",
               "designation", "nws_forecast_zone", "nws_grid", "description", "display_name",
               "water_kind", "datum_offset_m", "wet_limit_m", "wave_margin_m")
-SHAPE_DIRS = ("boundaries", "grids", "nearby")
+SHAPE_DIRS = ("boundaries", "grids", "nearby", "places", "features", "cameras")
+
+APP_TABLES = ("places", "features", "cameras")
 
 OSM_SOURCES = [
-    {"name": "OpenStreetMap via the Overpass API", "block": "geometry, nearby",
+    {"name": "OpenStreetMap via Geofabrik state extracts", "block": "geometry, nearby",
      "url": "https://www.openstreetmap.org/copyright",
-     "endpoints": ["https://overpass-api.de/api/interpreter",
-                   "https://overpass.kumi.systems/api/interpreter"],
+     "endpoints": ["https://download.geofabrik.de/north-america/us/"],
      "license": "ODbL-1.0", "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
      "attribution": "© OpenStreetMap contributors"},
 ]
@@ -65,7 +66,8 @@ def write_csv(path: Path, records: list[dict]) -> None:
 
 
 def write_shapes(pack_dir: Path, records: list[dict], extras: dict) -> None:
-    """boundaries.json, grids.json, nearby.json beside beaches.json, keyed by
+    """boundaries.json, grids.json, nearby.json and the tables derived from it
+    (places.json, features.json, cameras.json) beside beaches.json, keyed by
     beach id, one beach per line."""
     for sub in SHAPE_DIRS:
         mapping = {rec["id"]: extras[sub][rec["id"]] for rec in records
@@ -74,7 +76,7 @@ def write_shapes(pack_dir: Path, records: list[dict], extras: dict) -> None:
 
 
 def block_summary(records: list[dict], ran: set, statuses: dict, prev: dict | None,
-                  run_date: str) -> dict:
+                  run_date: str, dates: dict | None = None) -> dict:
     prev_blocks = (prev or {}).get("blocks") or {}
     out = {}
     for block in BLOCKS:
@@ -89,7 +91,7 @@ def block_summary(records: list[dict], ran: set, statuses: dict, prev: dict | No
                 srcs[src]["run_date"] = statuses[src].get("date") or run_date  # its own day
             elif (old.get("sources") or {}).get(src):
                 srcs[src] = old["sources"][src]
-        last = run_date if block.name in ran else old.get("last_run")
+        last = (dates or {}).get(block.name, run_date) if block.name in ran else old.get("last_run")
         out[block.name] = {
             "cadence_days": block.cadence_days,
             "last_run": last,
@@ -105,16 +107,18 @@ def block_summary(records: list[dict], ran: set, statuses: dict, prev: dict | No
 
 def manifest(records: list[dict], extras: dict, run_date: str, report: dict,
              block_stats: dict, prev: dict | None, tile_ids: list[str],
-             state: str | None = None, country: str = "US") -> dict:
+             state: str | None = None, country: str = "US", dates: dict | None = None) -> dict:
     from .cells import VERSION
     from .sources.terrain import MEASURE_VERSION
     from .states import SOURCE as STATE_SOURCE
-    blocks = block_summary(records, extras["ran"], extras["statuses"], prev, run_date)
+    blocks = block_summary(records, extras["ran"], extras["statuses"], prev, run_date,
+                           dates)
     sources = OSM_SOURCES + [{**MODULES[n].SOURCE, "block": MODULES[n].BLOCK} for n in MODULES] \
         + [{**STATE_SOURCE, "block": "state assignment"}]
     return {
         "name": "BeachX.pack",
         "pipeline_version": PIPELINE_VERSION,
+        "schema_version": SCHEMA_VERSION,
         "country": country,
         "state": state,
         "cell_record_version": VERSION,
@@ -124,9 +128,12 @@ def manifest(records: list[dict], extras: dict, run_date: str, report: dict,
         # changes the pack even when no source did
         "pack_hash": sha256([[b, v["pack_hash"]] for b, v in blocks.items()]
                             + [["derive", DERIVE_KEY], ["cell_record_version", VERSION],
-                               ["terrain_measure", MEASURE_VERSION]]),
+                               ["terrain_measure", MEASURE_VERSION],
+                               ["schema", SCHEMA_VERSION],
+                               ["app_tables", sha256([extras[t] for t in APP_TABLES])]]),
         "attribution": "© OpenStreetMap contributors (ODbL-1.0). Wikidata facts CC0. "
                        "Wikipedia descriptions CC BY-SA 4.0 (source URL per beach). "
+                       "Photos: author and licence per photo, Wikimedia Commons. "
                        "NOAA, NWS, US Census, USGS PAD-US, and USGS 3DEP data are US public "
                        "domain.",
         "sources": sources,
@@ -142,11 +149,22 @@ def manifest(records: list[dict], extras: dict, run_date: str, report: dict,
             "with_grid": sum(r["has_grid"] for r in records),
             "grid_cells": sum(r["cell_count"] or 0 for r in records),
             "with_webcam": sum(bool(r.get("has_webcam")) for r in records),
+            "with_photo": sum(bool(r.get("photo_url")) for r in records),
+            "with_postal_code": sum(bool(r.get("postal_code")) for r in records),
+            "with_sea_bearing": sum(r.get("sea_bearing_degrees") is not None for r in records),
+            "places": _kinds(extras["places"]), "features": _kinds(extras["features"]),
+            "cameras": dict(sorted(Counter(c["rights"] for v in extras["cameras"].values()
+                                           for c in v).items())),
             "geometry_pipeline": dict(sorted(report.items())),
             "overrides": extras.get("overrides") or {"applied": 0, "unmatched": []},
             "block_changes": dict(sorted(block_stats.items())),
         },
     }
+
+
+def _kinds(table: dict) -> dict:
+    """Kind -> beaches with at least one."""
+    return dict(sorted(Counter(k for v in table.values() for k in {r["kind"] for r in v}).items()))
 
 
 def write_pack(pack_dir: Path, records: list[dict], extras: dict, man: dict) -> None:
@@ -172,8 +190,9 @@ def update_index(pack_root: Path, man: dict) -> dict:
         "country": country, "state": state, "path": f"{country}/{state}/",
         "beaches": man["counts"]["beaches"], "primary": man["counts"]["by_tier"]["primary"],
         "grid_cells": man["counts"]["grid_cells"], "pack_hash": man["pack_hash"],
-        "run_date": man["run_date"], "cell_record_version": man["cell_record_version"]}
-    out = {"name": "BeachX.pack",
+        "run_date": man["run_date"], "cell_record_version": man["cell_record_version"],
+        "schema_version": SCHEMA_VERSION}
+    out = {**index, "name": "BeachX.pack",
            "attribution": "© OpenStreetMap contributors (ODbL-1.0)",
            "states": [entries[k] for k in sorted(entries)]}
     tmp = path.with_suffix(f".json.{os.getpid()}.tmp")

@@ -1,5 +1,5 @@
-import gzip
 import json
+import lzma
 import sqlite3
 import tempfile
 import unittest
@@ -19,17 +19,25 @@ class SqliteTests(unittest.TestCase):
             write_raw(raw, beach_tiles())
             man, _ = build_pack(raw, pack, "2026-10-20", state="HI")
             entry = dist.build(pack, out)
-            self.assertEqual(entry["path"], "us/hi.sqlite.gz")
+            file = entry["files"][0]
+            self.assertEqual((file["kind"], file["path"], file["compression"]),
+                             ("database", "us-hi.sqlite.xz", "xz"))
             index = json.loads((out / "index.json").read_text())
-            self.assertEqual(index["states"][0]["sha256"], entry["sha256"])
+            self.assertEqual(index["states"][0]["files"], entry["files"])
             self.assertEqual(index["states"][0]["pack_hash"], man["pack_hash"])
-            first = (out / "us" / "hi.sqlite.gz").read_bytes()
-            self.assertEqual(dist.build(pack, out)["sha256"], entry["sha256"])  # same bytes
+            first = (out / "us-hi.sqlite.xz").read_bytes()
+            self.assertEqual(dist.build(pack, out)["files"], entry["files"])  # same bytes
             db_path = Path(tmp, "hi.sqlite")
-            db_path.write_bytes(gzip.decompress(first))
+            unpack = lzma.LZMADecompressor(format=lzma.FORMAT_XZ)
+            plain = unpack.decompress(first)
+            self.assertEqual((unpack.eof, unpack.unused_data, unpack.check),
+                             (True, b"", lzma.CHECK_CRC64))  # one stream, as the phone's decoder needs
+            self.assertEqual(len(plain), file["unpacked_size"])
+            db_path.write_bytes(plain)
             db = sqlite3.connect(db_path)
             tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-            self.assertEqual(tables, {"manifest", "beaches", "boundaries", "grids", "nearby"})
+            self.assertEqual(tables, {"manifest", "beaches", "boundaries", "grids", "nearby", "places",
+                                      "features", "cameras"})
             idx = db.execute("SELECT sql FROM sqlite_master WHERE name='beaches_latitude_longitude'")
             self.assertIn("latitude, longitude", idx.fetchone()[0])
             self.assertEqual(db.execute("SELECT state, cell_record_version FROM manifest").fetchone(),

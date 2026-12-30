@@ -126,7 +126,7 @@ def load_points(raw_dir: Path, name: str) -> dict[str, dict]:
 
 def missing(path: Path, records: list[dict]) -> list[str]:
     """Beach ids the answer file on disk does not hold: a sources pass that ran
-    while the Overpass queue was still writing tiles saw fewer beaches."""
+    while the osm queue was still writing tiles saw fewer beaches."""
     held = json.loads(path.read_text(encoding="utf-8"))["beaches"]
     return [r["id"] for r in records if r["id"] not in held]
 

@@ -1,8 +1,10 @@
-"""Pull one beach through every part of the pipeline, live, and time each part.
+"""Take one beach through every part of the pipeline and time each part.
 
-    python3 scripts/time_one_beach.py way/218679862
+    python3 scripts/time_one_beach.py way/218679862 [HI]
 
-Nothing is written to pack/. Raw responses are not cached.
+The beach and what is near it come from the state's newest tile files in raw/
+(pull --queue osm first); the other sources are asked live. Nothing is written
+to pack/. Raw responses are not cached.
 """
 from __future__ import annotations
 
@@ -14,9 +16,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from beachx_pack import grid as gridlib  # noqa: E402
-from beachx_pack import nearby, normalize  # noqa: E402
+from beachx_pack import nearby, normalize, tilefiles  # noqa: E402
 from beachx_pack.http import request_json  # noqa: E402
-from beachx_pack.overpass import ENDPOINTS  # noqa: E402
 from beachx_pack.sources import buoys, census, nws, padus, tides, timezone, wikipedia  # noqa: E402
 from beachx_pack.sources.common import Nearest, haversine_km  # noqa: E402
 
@@ -34,18 +35,24 @@ def timed(label: str, fn):
     return out
 
 
-def main(ref: str) -> None:
+def main(ref: str, state: str = "HI") -> None:
     osm_type, osm_id = ref.split("/")
+    root = Path(__file__).resolve().parent.parent / "raw" / state.lower()
+    months = sorted(p for p in root.glob("????-??") if (p / "osm").is_dir())
+    if not months:
+        sys.exit(f"no tile files in {root}; run pull --state {state} --queue osm first")
+    raw_dir = months[-1]
     el_holder: dict = {}
 
     def pull_element():
-        query = f"[out:json][timeout:120];{osm_type}({osm_id});out meta geom;"
-        _, data = request_json(list(ENDPOINTS), data={"data": query}, timeout=180,
-                               attempts=2, backoff=5, log=lambda *_: None)
-        el_holder["el"] = data["elements"][0]
+        el_holder["el"] = next(e for t in tilefiles.load_tiles(raw_dir, "osm")
+                               for e in t["response"]["elements"]
+                               if e["type"] == osm_type and e["id"] == int(osm_id))
         return f"{len(el_holder['el'].get('geometry', []))} points, v{el_holder['el'].get('version')}"
 
-    timed("Overpass: the element with geometry and meta", pull_element)
+    timed("Tile files: the element with geometry and meta", pull_element)
+    if "el" not in el_holder:
+        sys.exit(f"{ref} is not in the {state} tile files of {raw_dir.name}")
     el = el_holder["el"]
     tags = el.get("tags", {})
     bounds = el.get("bounds") or {}
@@ -71,15 +78,16 @@ def main(ref: str) -> None:
     def nearby_pull():
         pad = 0.004
         box = (bounds["minlat"] - pad, bounds["minlon"] - pad, bounds["maxlat"] + pad, bounds["maxlon"] + pad)
-        _, data = request_json(list(ENDPOINTS), data={"data": nearby.build_query(box)},
-                               timeout=180, attempts=2, backoff=5, log=lambda *_: None)
-        items = [i for i in (nearby.item_record(e) for e in data["elements"]) if i]
+        found = (nearby.item_record(e) for t in tilefiles.load_tiles(raw_dir, "osm_nearby")
+                 for e in t["response"]["elements"])
+        items = [i for i in found if i and box[0] <= i["latitude"] <= box[2]
+                 and box[1] <= i["longitude"] <= box[3]]
         kinds = {}
         for i in items:
             kinds[i["kind"]] = kinds.get(i["kind"], 0) + 1
         return f"{len(items)} items in the box: {kinds}"
 
-    timed("Overpass: nearby webcams, shops, amenities", nearby_pull)
+    timed("Tile files: nearby webcams, shops, amenities", nearby_pull)
 
     def tide():
         _, data = request_json([tides.URL], timeout=120, log=lambda *_: None)
@@ -97,7 +105,7 @@ def main(ref: str) -> None:
         return f"{len(kept)} buoys downloaded, nearest {hit['id']} {km:.1f} km"
 
     timed("NOAA buoys: download table, match nearest", buoy)
-    timed("Time zone: built-in table", lambda: timezone.zone("HI", lat0, lng0) or "none")
+    timed("Time zone: built-in table", lambda: timezone.zone(state, lat0, lng0) or "none")
 
     rec = {"_point": normalize.lookup_point({"latitude": lat0, "longitude": lng0}, shape_holder["s"]["boundary"]),
            "wikipedia": tags.get("wikipedia")}
@@ -105,7 +113,7 @@ def main(ref: str) -> None:
           lambda: json.dumps(census.fields(census.fetch(rec)[1])))
     def land():
         box = (lat0 - 0.1, lng0 - 0.1, lat0 + 0.1, lng0 + 0.1)
-        units, source = padus.load_units("HI", box, log=lambda *_: None)
+        units, source = padus.load_units(state, box, log=lambda *_: None)
         hits = padus.Index(units).lookup(*rec["_point"])
         return f"{source}: " + json.dumps(padus.fields({"features": [{"attributes": a} for a in hits]}))
 
@@ -144,4 +152,5 @@ def main(ref: str) -> None:
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "way/218679862")
+    main(sys.argv[1] if len(sys.argv) > 1 else "way/218679862",
+         sys.argv[2].upper() if len(sys.argv) > 2 else "HI")

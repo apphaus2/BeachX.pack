@@ -13,7 +13,7 @@ from .geometry import (Ring, clean_ring, interior_point, join_ways, polygon_area
 from . import merge, shore, water as waterlib
 from .hashing import element_hash, sha256
 from .merge import union_area_m2
-from .overpass import MARKER_TYPE
+from .tilefiles import MARKER_TYPE
 from .tiles import COUNTRY_OF_STATE, state_code, states_for_point
 
 SIMPLIFY_TOLERANCE_M = 3.0
@@ -83,7 +83,7 @@ def alt_names(tags: dict) -> list[str] | None:
 
 
 def raw_rings(el: dict) -> tuple[list[Ring], list[Ring], str]:
-    """Outer and inner rings from Overpass `out geom`, plus a geometry note."""
+    """Outer and inner rings from an element with full geometry, plus a geometry note."""
     def pts(geom: list) -> list[tuple[float, float]]:
         return [(g["lat"], g["lon"]) for g in geom or [] if g]
 

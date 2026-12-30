@@ -1,0 +1,57 @@
+[
+ {
+  "name": "Santa Cruz: Cowell and Main Beach, looking east",
+  "state": "CA", "beaches": ["beach_osm_r7063041", "beach_osm_r7063036"],
+  "url": "https://www.usgs.gov/media/webcams/santa-cruz-main-beach-video-camera-1-snapshot",
+  "still_url": "https://cmgp-coastcam.s3-us-west-2.amazonaws.com/cameras/dreaminn/latest/c1_snap.jpg",
+  "latitude": 36.9621, "longitude": -122.0242,
+  "rights": "public_domain",
+  "rights_source": "https://www.usgs.gov/media/webcams/santa-cruz-main-beach-video-camera-1-snapshot",
+  "credit": "U.S. Geological Survey", "view": "beach", "date": "2026-12-29",
+  "note": "CoastCam on the Dream Inn. The page says 'Sources/Usage: Public Domain'. Live when checked."
+ },
+ {
+  "name": "Cowell Beach, looking south",
+  "state": "CA", "beaches": ["beach_osm_r7063041"],
+  "url": "https://www.usgs.gov/media/webcams/santa-cruz-cowells-beach",
+  "still_url": "https://cmgp-coastcam.s3-us-west-2.amazonaws.com/cameras/dreaminn/latest/c2_snap.jpg",
+  "latitude": 36.9621, "longitude": -122.0242,
+  "rights": "public_domain",
+  "rights_source": "https://www.usgs.gov/media/webcams/santa-cruz-cowells-beach",
+  "credit": "U.S. Geological Survey", "view": "beach", "date": "2026-12-29",
+  "note": "CoastCam on the Dream Inn. The page says 'Sources/Usage: Public Domain'. Live when checked; rain on the lens."
+ },
+ {
+  "name": "Sunset State Beach, looking northwest",
+  "state": "CA", "beaches": ["beach_osm_n358823356", "beach_osm_r5779560"],
+  "url": "https://www.usgs.gov/media/webcams/sunset-beach-camera-1-snapshot",
+  "still_url": "https://cmgp-coastcam.s3-us-west-2.amazonaws.com/cameras/sunset/latest/c1_snap.jpg",
+  "latitude": 36.8871, "longitude": -121.8313,
+  "rights": "public_domain",
+  "rights_source": "https://www.usgs.gov/media/webcams/sunset-beach-camera-1-snapshot",
+  "credit": "U.S. Geological Survey", "view": "beach", "date": "2026-12-29",
+  "note": "CoastCam. The page says 'Sources/Usage: Public Domain'. Live when checked. The second beach is the unnamed outline of the same sand."
+ },
+ {
+  "name": "Sunset State Beach, looking north",
+  "state": "CA", "beaches": ["beach_osm_n358823356", "beach_osm_r5779560"],
+  "url": "https://www.usgs.gov/media/webcams/sunset-beach-camera-2-snapshot",
+  "still_url": "https://cmgp-coastcam.s3-us-west-2.amazonaws.com/cameras/sunset/latest/c2_snap.jpg",
+  "latitude": 36.8871, "longitude": -121.8313,
+  "rights": "public_domain",
+  "rights_source": "https://www.usgs.gov/media/webcams/sunset-beach-camera-2-snapshot",
+  "credit": "U.S. Geological Survey", "view": "beach", "date": "2026-12-29",
+  "note": "CoastCam. The page says 'Sources/Usage: Public Domain'. Live when checked."
+ },
+ {
+  "name": "Point Reyes Beach from the lighthouse",
+  "state": "CA", "beaches": ["beach_osm_w274178176"],
+  "url": "https://www.nps.gov/pore/learn/photosmultimedia/webcams.htm",
+  "still_url": "https://www.nps.gov/featurecontent/ard/webcams/images/pore.jpg",
+  "latitude": 37.9958, "longitude": -123.0205,
+  "rights": "public_domain",
+  "rights_source": "https://www.nps.gov/aboutus/disclaimer.htm",
+  "credit": "National Park Service", "view": "beach", "date": "2026-12-29",
+  "note": "The page credits NPS; its disclaimer says NPS material is generally in the public domain unless otherwise indicated. The point is approximate. A distant view, often in fog. Refreshed every 15 minutes, 640 px wide."
+ }
+]

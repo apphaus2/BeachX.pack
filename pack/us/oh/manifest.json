@@ -1,21 +1,21 @@
 {
   "name": "BeachX.pack",
-  "pipeline_version": "1.0.0",
+  "pipeline_version": "1.1.0",
+  "schema_version": 2,
   "country": "US",
   "state": "OH",
   "cell_record_version": 1,
-  "run_date": "2026-12-07",
+  "run_date": "2026-12-29",
   "derive": "tol=3.0|cell=5|dec=7|edge=10.0|water=500|near=60.0|y=up|side=water|edge=outside|lines_yield=2|great_lakes=polygon|lines=canal10/river20/stream5",
-  "pack_hash": "c4672b47520cae7237b4396bf58258aa4a744c4d5f094dc6449c9c14fedb12c9",
-  "attribution": "© OpenStreetMap contributors (ODbL-1.0). Wikidata facts CC0. Wikipedia descriptions CC BY-SA 4.0 (source URL per beach). NOAA, NWS, US Census, USGS PAD-US, and USGS 3DEP data are US public domain.",
+  "pack_hash": "3f5849de5f3272a3f09800d88385d8e3cb64eae8bf0b175168784a77ddeef159",
+  "attribution": "© OpenStreetMap contributors (ODbL-1.0). Wikidata facts CC0. Wikipedia descriptions CC BY-SA 4.0 (source URL per beach). Photos: author and licence per photo, Wikimedia Commons. NOAA, NWS, US Census, USGS PAD-US, and USGS 3DEP data are US public domain.",
   "sources": [
     {
-      "name": "OpenStreetMap via the Overpass API",
+      "name": "OpenStreetMap via Geofabrik state extracts",
       "block": "geometry, nearby",
       "url": "https://www.openstreetmap.org/copyright",
       "endpoints": [
-        "https://overpass-api.de/api/interpreter",
-        "https://overpass.kumi.systems/api/interpreter"
+        "https://download.geofabrik.de/north-america/us/"
       ],
       "license": "ODbL-1.0",
       "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
@@ -71,6 +71,13 @@
       "block": "places"
     },
     {
+      "name": "US Census ZIP Code Tabulation Areas (2020)",
+      "url": "https://www2.census.gov/geo/tiger/GENZ2020/shp/cb_2020_us_zcta520_500k.zip",
+      "license": "Public domain (US government work)",
+      "attribution": "US Census Bureau",
+      "block": "places"
+    },
+    {
       "name": "USGS PAD-US 4.1 (Protected Areas Database of the United States), state download, Combined layer",
       "url": "https://www.sciencebase.gov/catalog/item/6759abcfd34edfeb8710a004",
       "fallback": "https://services.arcgis.com/v01gqwM5QqNysAAi/arcgis/rest/services/PADUS_Public_Access/FeatureServer/0",
@@ -100,6 +107,13 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "attribution": "Wikipedia contributors (text under CC BY-SA 4.0; each description links its article in description_source_url)",
       "block": "wiki"
+    },
+    {
+      "name": "Wikimedia Commons (photos)",
+      "url": "https://commons.wikimedia.org/w/api.php",
+      "license": "per photo: public domain, CC0, CC BY, or CC BY-SA (photo_license)",
+      "attribution": "per photo: photo_author and photo_license, linked to photo_page_url",
+      "block": "photo"
     },
     {
       "name": "USGS 3D Elevation Program (3DEP) bare-earth DEM, dynamic image service",
@@ -152,10 +166,10 @@
     },
     "nearby": {
       "cadence_days": 90,
-      "last_run": "2026-12-07",
+      "last_run": "2026-12-29",
       "status": "ok",
       "beaches": 684,
-      "pack_hash": "049a30286f1cea34c0ed5d5141ee2f5e1d72dcf704a5f4d615e61faacc6734a2",
+      "pack_hash": "f7ac4801941f74ec740cc4e1460ec49aed75b98a35be4d434194214ba8ec58d1",
       "sources": {
         "osm_nearby": {
           "calls": 9,
@@ -165,9 +179,9 @@
           "eligible": 9,
           "endpoint": "geofabrik:ohio-261206.osm.pbf",
           "note": null,
-          "seconds": 657.4,
+          "seconds": 109.3,
           "failed_tiles": [],
-          "run_date": "2026-12-07"
+          "run_date": "2026-12-29"
         }
       }
     },
@@ -224,10 +238,10 @@
     },
     "places": {
       "cadence_days": 730,
-      "last_run": "2026-12-07",
+      "last_run": "2026-12-29",
       "status": "ok with notes",
       "beaches": 684,
-      "pack_hash": "8512db4bcba252c7bae7943ac8f11e7af56bc0bd76771e41c5e612a64b7157f2",
+      "pack_hash": "8db849ac4971615fb6435bdc5d94ca0fe52a1d4cd6d81a8cb5d91ea0f3fe10bf",
       "sources": {
         "census": {
           "calls": 0,
@@ -251,14 +265,24 @@
           "run_date": "2026-12-07"
         },
         "gazetteer": {
-          "calls": 0,
-          "ok": 0,
+          "calls": 1,
+          "ok": 1,
           "errors": 0,
-          "cached": 1,
+          "cached": 0,
           "endpoint": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2025_Gazetteer/2025_Gaz_place_national.zip",
           "note": null,
-          "seconds": 0.2,
-          "run_date": "2026-12-07"
+          "seconds": 1.7,
+          "run_date": "2026-12-29"
+        },
+        "zcta": {
+          "calls": 1,
+          "ok": 1,
+          "errors": 0,
+          "cached": 0,
+          "endpoint": "https://www2.census.gov/geo/tiger/GENZ2020/shp/cb_2020_us_zcta520_500k.zip",
+          "note": null,
+          "seconds": 3.2,
+          "run_date": "2026-12-29"
         }
       }
     },
@@ -332,6 +356,26 @@
         }
       }
     },
+    "photo": {
+      "cadence_days": 365,
+      "last_run": "2026-12-29",
+      "status": "ok",
+      "beaches": 684,
+      "pack_hash": "e4455dabffc223fee19e2b3c4c8df40c18af1d9970f307db0f9c959464147a9a",
+      "sources": {
+        "commons": {
+          "calls": 52,
+          "ok": 52,
+          "errors": 0,
+          "cached": 0,
+          "eligible": 51,
+          "endpoint": "https://commons.wikimedia.org/w/api.php",
+          "note": null,
+          "seconds": 301.7,
+          "run_date": "2026-12-29"
+        }
+      }
+    },
     "terrain": {
       "cadence_days": 730,
       "last_run": "2026-12-07",
@@ -382,6 +426,29 @@
     "with_grid": 657,
     "grid_cells": 131748,
     "with_webcam": 2,
+    "with_photo": 6,
+    "with_postal_code": 679,
+    "with_sea_bearing": 600,
+    "places": {
+      "food": 96,
+      "lifeguard": 2,
+      "parking": 308,
+      "restroom": 115,
+      "shop": 54,
+      "shower": 11,
+      "water": 31
+    },
+    "features": {
+      "boat_ramp": 90,
+      "pier": 24,
+      "reef": 20,
+      "rocky_shore": 121,
+      "volleyball": 41
+    },
+    "cameras": {
+      "public_domain": 1,
+      "unknown": 2
+    },
     "geometry_pipeline": {
       "beaches": 687,
       "cells_back": 967,
@@ -390,27 +457,26 @@
       "cells_wet": 32185,
       "elements": 690,
       "excluded_foreign": 1,
-      "geometry_merged": 2,
-      "geometry_node": 9,
-      "geometry_ok": 676,
+      "geometry_ok": 3,
       "merged_beaches": 2,
       "merged_elements": 4,
-      "nearby_items": 1178,
+      "nearby_items": 1909,
       "other_state": 3,
-      "shapes_computed": 687
+      "shapes_computed": 3,
+      "shapes_reused": 684
     },
     "overrides": {
       "applied": 0,
       "unmatched": []
     },
     "block_changes": {
-      "geometry_changed": 329,
-      "geometry_unchanged": 358,
+      "geometry_changed": 3,
+      "geometry_unchanged": 684,
       "land_unchanged": 684,
       "nearby_unchanged": 684,
+      "photo_unchanged": 684,
       "places_unchanged": 684,
-      "stations_changed": 292,
-      "stations_unchanged": 392,
+      "stations_unchanged": 684,
       "terrain_unchanged": 657,
       "weather_unchanged": 51
     }
@@ -420,6 +486,9 @@
     "csv": "beaches.csv",
     "boundaries": "boundaries.json",
     "grids": "grids.json",
-    "nearby": "nearby.json"
+    "nearby": "nearby.json",
+    "places": "places.json",
+    "features": "features.json",
+    "cameras": "cameras.json"
   }
 }

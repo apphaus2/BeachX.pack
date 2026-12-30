@@ -17,7 +17,7 @@ NAME = "gazetteer"
 BLOCK = "places"
 FILE = "2025_Gaz_place_national.zip"
 URL = f"https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2025_Gazetteer/{FILE}"
-FIELDS = ("nearest_place", "nearest_place_km")
+FIELDS = ("nearest_place", "nearest_place_km", "nearest_place_state")
 SOURCE = {"name": "US Census Gazetteer, places (2025)", "url": URL,
           "license": "Public domain (US government work)", "attribution": "US Census Bureau"}
 # LSAD code -> the suffix Census appends to the place name
@@ -53,13 +53,14 @@ def load_places(log=print) -> list[dict]:
 
 
 def nearest(places: list[dict], records: list[dict]) -> dict[str, dict]:
-    index = Nearest([(p["lat"], p["lng"], {"name": p["name"], "geoid": p["geoid"]})
+    index = Nearest([(p["lat"], p["lng"], {"name": p["name"], "geoid": p["geoid"], "state": p.get("state")})
                      for p in places])
     out = {}
     for r in records:
         hit = index.find(*r["_point"])
         if hit and hit[1] <= MAX_KM:
-            out[r["id"]] = {"nearest_place": hit[0]["name"], "nearest_place_km": round(hit[1], 1)}
+            out[r["id"]] = {"nearest_place": hit[0]["name"], "nearest_place_km": round(hit[1], 1),
+                            "nearest_place_state": hit[0]["state"]}
         else:
             out[r["id"]] = dict.fromkeys(FIELDS)
     return out

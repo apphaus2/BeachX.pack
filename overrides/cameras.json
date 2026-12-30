@@ -1,0 +1,22 @@
+{
+ "https://apps.usgs.gov/hivis/": {
+  "rights": "public_domain",
+  "rights_source": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+  "view": "other",
+  "note": "USGS says its own data is in the US public domain. These cameras watch creeks, not beaches.",
+  "date": "2026-12-29"
+ },
+ "https://cwwp2.dot.ca.gov/": {
+  "rights": "public_domain",
+  "rights_source": "https://dot.ca.gov/conditions-of-use",
+  "view": "other",
+  "note": "Caltrans says information on its site is in general in the public domain, unless otherwise indicated. These are road cameras.",
+  "date": "2026-12-29"
+ },
+ "https://cameras.alertcalifornia.org/": {
+  "rights": "unknown", "view": "other", "note": "A wildfire lookout camera.", "date": "2026-12-29"
+ },
+ "https://dining.ucsb.edu/": {
+  "rights": "unknown", "view": "other", "note": "Dining hall cameras.", "date": "2026-12-29"
+ }
+}

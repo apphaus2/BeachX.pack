@@ -1,0 +1,43 @@
+{
+  "name": "BeachX.pack world",
+  "pipeline_version": "1.1.0",
+  "schema_version": 2,
+  "country": "world",
+  "state": "",
+  "cell_record_version": 1,
+  "run_date": "2026-12-29",
+  "pack_hash": "f62ea879734781ce4040a7685dd4b055c88e2fa1531e14269cd6b70166924815",
+  "attribution": "© OpenStreetMap contributors (ODbL-1.0). Photos: author and licence per photo, Wikimedia Commons.",
+  "built_from": [
+    {
+      "pack": "us/ca",
+      "pack_hash": "1fb73acf4b1ca46a24c00c7a13b63657903cde0c5e9f3a86c6c55dbaba8c4f9a",
+      "run_date": "2026-12-29"
+    },
+    {
+      "pack": "us/hi",
+      "pack_hash": "28438281c7d669d3eaf9a5fa129f82b1dbaa80a7f34b52c41a90d3366c92a743",
+      "run_date": "2026-12-29"
+    },
+    {
+      "pack": "us/ks",
+      "pack_hash": "b1edd1629087b11fe87547bb12bd4cd15f1b728a4d78a29d11da4c5f514b8918",
+      "run_date": "2026-12-29"
+    },
+    {
+      "pack": "us/oh",
+      "pack_hash": "3f5849de5f3272a3f09800d88385d8e3cb64eae8bf0b175168784a77ddeef159",
+      "run_date": "2026-12-29"
+    }
+  ],
+  "counts": {
+    "beaches": 367,
+    "with_photo": 213,
+    "by_pack": {
+      "us/ca": 262,
+      "us/hi": 85,
+      "us/ks": 10,
+      "us/oh": 10
+    }
+  }
+}
