@@ -2,7 +2,7 @@
 
 The beach catalog for Beachin. It pulls every mapped beach in a US state, computes the fixed grid the app lays on each one, and packs the result per state for phones to download. The app never computes a catalog beach's grid. It is computed here, once, and registered on the phone when someone arrives.
 
-Status, 29 December 2026: the pipeline takes one state at a time and four states are built: Hawaii, Kansas (the inland test), California (the first mainland coast), and Ohio (the Great Lakes test). See the table under **States built** below. The full national pull has not been run. Publishing is `python3 -m beachx_pack publish`, run by hand (no GitHub Actions); it makes one [GitHub release](https://github.com/apphaus2/BeachX.pack/releases). See `DECISIONS.md` for every rule and why, and `NEXT.md` for what is left.
+Status, 30 December 2026: the pipeline takes one state at a time, and all 50 states, DC, Puerto Rico, and the Virgin Islands are built. See the tables under **States built** below. Publishing is `python3 -m beachx_pack publish`, run by hand (no GitHub Actions); it makes one [GitHub release](https://github.com/apphaus2/BeachX.pack/releases). See `DECISIONS.md` for every rule and why, and `NEXT.md` for what is left.
 
 ## States built
 
@@ -15,7 +15,66 @@ One row per state. Built 21 October 2026, pack commit d180376; rebuilt 5 Decembe
 | California | 20 of 38 | 1,616, 9 out of state | 1,571 | 262 / 311 / 998 | 1,438 | 3,667,646 | 1,157 sea, 205 lake, 77 river | 31 / 16 / 49 / 4 | 13.9 MB | Geofabrik snapshot of 6 December 2026, via osmium |
 | Ohio | 9 of 9 | 690, 3 out of state | 684 | 7 / 44 / 633 | 657 | 131,748 | 592 lake (292 Great Lakes), 83 river | 13 / 24 / 62 / 1 | 1.1 MB | Geofabrik snapshot of 6 December 2026, via osmium |
 
-Each state has a coverage map in `maps/<st>.svg` ([Hawaii](maps/hi.svg), [Kansas](maps/ks.svg), [California](maps/ca.svg), [Ohio](maps/oh.svg)): beaches by tier, and in grey the tiles not yet pulled and the beaches with no grid.
+**Every state, 30 December 2026.** The other 49 (46 states, DC, Puerto Rico, the Virgin Islands) were built overnight from Geofabrik snapshots. Sea and Great Lakes count beaches whose water is one of those. Heights counts beaches with 3DEP heights.
+
+| State | Beaches | Named | Primary / secondary / minor | Grids | Cells | Heights | Sea / Great Lakes | Photos | Pack MB |
+|---|---|---|---|---|---|---|---|---|---|
+| AK | 242 | 79 | 2 / 32 / 208 | 218 | 548,515 | 218 | 177 / 0 | 3 | 1.73 |
+| AL | 106 | 25 | 5 / 15 / 86 | 91 | 278,675 | 91 | 39 / 0 | 1 | 0.66 |
+| AR | 122 | 7 | 0 / 3 / 119 | 116 | 107,840 | 116 | 0 / 0 | 0 | 0.32 |
+| AZ | 67 | 11 | 0 / 10 / 57 | 66 | 104,018 | 66 | 0 / 0 | 1 | 0.51 |
+| CA | 1,571 | 625 | 262 / 311 / 998 | 1,438 | 3,667,646 | 1,438 | 1,157 / 0 | 244 | 49.07 |
+| CO | 213 | 18 | 1 / 16 / 196 | 189 | 34,926 | 189 | 0 / 0 | 4 | 0.91 |
+| CT | 540 | 153 | 36 / 101 / 403 | 498 | 163,750 | 498 | 323 / 0 | 18 | 4.06 |
+| DC | 3 | 1 | 0 / 1 / 2 | 2 | 92 | 2 | 0 / 0 | 0 | 0.01 |
+| DE | 59 | 9 | 4 / 5 / 50 | 57 | 258,080 | 57 | 57 / 0 | 4 | 1.00 |
+| FL | 1,834 | 281 | 68 / 180 / 1,586 | 1,707 | 4,365,183 | 1,707 | 1,540 / 0 | 54 | 15.13 |
+| GA | 197 | 49 | 10 / 25 / 162 | 173 | 1,078,636 | 173 | 50 / 0 | 3 | 2.35 |
+| HI | 463 | 243 | 85 / 134 / 244 | 441 | 524,299 | 441 | 440 / 0 | 114 | 20.35 |
+| IA | 231 | 68 | 1 / 54 / 176 | 180 | 29,680 | 180 | 0 / 0 | 1 | 0.37 |
+| ID | 200 | 30 | 1 / 19 / 180 | 183 | 312,859 | 183 | 0 / 0 | 2 | 0.88 |
+| IL | 276 | 96 | 24 / 62 / 190 | 261 | 85,556 | 261 | 0 / 98 | 19 | 3.17 |
+| IN | 217 | 58 | 8 / 40 / 169 | 206 | 106,279 | 206 | 0 / 48 | 11 | 2.29 |
+| KS | 66 | 14 | 0 / 12 / 54 | 64 | 9,510 | 64 | 0 / 0 | 0 | 0.08 |
+| KY | 26 | 4 | 0 / 4 / 22 | 23 | 3,146 | 23 | 0 / 0 | 0 | 0.03 |
+| LA | 57 | 14 | 1 / 6 / 50 | 51 | 283,835 | 51 | 17 / 0 | 2 | 0.70 |
+| MA | 2,298 | 460 | 44 / 336 / 1,918 | 2,166 | 1,975,682 | 2,166 | 1,866 / 0 | 45 | 12.24 |
+| MD | 463 | 61 | 2 / 28 / 433 | 418 | 368,067 | 418 | 257 / 0 | 3 | 1.66 |
+| ME | 866 | 255 | 31 / 148 / 687 | 768 | 314,073 | 768 | 513 / 0 | 17 | 4.08 |
+| MI | 1,296 | 172 | 28 / 111 / 1,157 | 1,257 | 1,941,503 | 1,257 | 0 / 591 | 17 | 8.33 |
+| MN | 557 | 103 | 10 / 79 / 468 | 535 | 73,896 | 535 | 0 / 98 | 22 | 4.57 |
+| MO | 175 | 39 | 2 / 22 / 151 | 167 | 28,713 | 167 | 0 / 0 | 0 | 0.20 |
+| MS | 134 | 10 | 0 / 3 / 131 | 132 | 284,371 | 132 | 33 / 0 | 0 | 0.55 |
+| MT | 93 | 10 | 0 / 8 / 85 | 87 | 20,056 | 87 | 0 / 0 | 0 | 0.12 |
+| NC | 385 | 72 | 17 / 38 / 330 | 349 | 2,252,155 | 349 | 168 / 0 | 8 | 4.56 |
+| ND | 60 | 0 | 0 / 0 / 60 | 56 | 10,388 | 56 | 0 / 0 | 0 | 0.06 |
+| NE | 192 | 19 | 1 / 9 / 182 | 186 | 96,056 | 186 | 0 / 0 | 0 | 0.33 |
+| NH | 340 | 117 | 13 / 65 / 262 | 299 | 83,600 | 299 | 33 / 0 | 12 | 1.96 |
+| NJ | 431 | 142 | 28 / 90 / 313 | 382 | 1,125,574 | 382 | 228 / 0 | 20 | 4.86 |
+| NM | 13 | 3 | 0 / 3 / 10 | 13 | 81,160 | 13 | 0 / 0 | 0 | 0.20 |
+| NV | 86 | 38 | 11 / 17 / 58 | 67 | 22,265 | 67 | 0 / 0 | 12 | 2.45 |
+| NY | 1,602 | 344 | 95 / 223 / 1,284 | 1,494 | 1,807,683 | 1,494 | 910 / 97 | 46 | 10.90 |
+| OH | 684 | 66 | 7 / 44 / 633 | 657 | 131,748 | 657 | 0 / 292 | 6 | 1.57 |
+| OK | 33 | 10 | 0 / 8 / 25 | 29 | 15,689 | 29 | 0 / 0 | 0 | 0.07 |
+| OR | 399 | 96 | 35 / 52 / 312 | 376 | 2,019,840 | 376 | 220 / 0 | 24 | 6.92 |
+| PA | 420 | 59 | 7 / 44 / 369 | 373 | 48,426 | 373 | 0 / 51 | 8 | 2.08 |
+| PR | 271 | 196 | 21 / 105 / 145 | 223 | 211,021 | 223 | 222 / 0 | 27 | 5.20 |
+| RI | 375 | 105 | 27 / 66 / 282 | 345 | 198,005 | 345 | 321 / 0 | 13 | 2.95 |
+| SC | 232 | 89 | 18 / 62 / 152 | 218 | 899,091 | 218 | 131 / 0 | 4 | 2.15 |
+| SD | 91 | 13 | 0 / 12 / 79 | 82 | 15,942 | 82 | 0 / 0 | 1 | 0.25 |
+| TN | 88 | 35 | 0 / 12 / 76 | 78 | 9,895 | 78 | 0 / 0 | 0 | 0.09 |
+| TX | 303 | 58 | 7 / 40 / 256 | 281 | 1,230,311 | 281 | 150 / 0 | 6 | 2.57 |
+| UT | 114 | 22 | 1 / 15 / 98 | 103 | 344,783 | 103 | 0 / 0 | 2 | 0.79 |
+| VA | 382 | 74 | 8 / 54 / 320 | 349 | 892,788 | 349 | 212 / 0 | 10 | 3.18 |
+| VI | 208 | 103 | 24 / 74 / 110 | 146 | 38,973 | 146 | 147 / 0 | 19 | 2.88 |
+| VT | 122 | 30 | 1 / 28 / 93 | 113 | 14,113 | 113 | 0 / 0 | 3 | 0.83 |
+| WA | 1,091 | 232 | 53 / 140 / 898 | 1,017 | 2,011,214 | 1,017 | 570 / 0 | 33 | 9.84 |
+| WI | 717 | 133 | 18 / 99 / 600 | 688 | 262,533 | 688 | 0 / 275 | 28 | 5.73 |
+| WV | 33 | 5 | 0 / 3 / 30 | 31 | 3,338 | 31 | 0 / 0 | 0 | 0.04 |
+| WY | 71 | 1 | 0 / 0 / 71 | 67 | 4,656 | 67 | 0 / 0 | 0 | 0.06 |
+| **All** | **21,115** | **4,957** | | **19,516** | **30,800,133** | **19,516** | | **867** | **207.9** |
+
+Each state has a coverage map in `maps/<st>.svg`, such as [Hawaii](maps/hi.svg) and [Florida](maps/fl.svg): beaches by tier, and in grey the tiles not yet pulled and the beaches with no grid.
 
 Notes per state:
 
@@ -45,7 +104,7 @@ Then follow [Review before you commit](#review-before-you-commit). Commit `pack/
 ### 1. Pull, in two queues
 
 - **The osm queue** downloads the state's Geofabrik extract once, filters it on this machine with `osmium`, and writes three files per tile: every mapped beach with its full outline, tags, version, and timestamp; the things near beaches (webcams, surf spots, surf shops, lifeguard posts, parking, toilets, showers, drinking water) within 300 m; and the coastline, water polygons, and river, canal, and stream centre lines within 500 m. No OSM query service is asked. Each file is written atomically, so an interrupted pull resumes. A coastal state walks its hand-written coastal tiles plus inland tiles; a state without any (Kansas) walks 2° tiles generated over its Census boundary.
-- **The sources queue** fetches everything else from the tiles on disk: the NOAA tide station and buoy lists, each tide station's datums, each nearby buoy's typical wave height, Census county and place (per point), the nearest Census place, PAD-US public land as one state download looked up locally, NWS forecast zones, Wikidata and Wikipedia, and USGS 3DEP heights for every grid cell, one 20 km cluster at a time.
+- **The sources queue** fetches everything else from the tiles on disk: the NOAA tide station and buoy lists, each tide station's datums, each nearby buoy's typical wave height, Census county and place (per point), the nearest Census place, PAD-US public land downloaded for the state and looked up locally, NWS forecast zones, Wikidata and Wikipedia, and USGS 3DEP heights for every grid cell, one 20 km cluster at a time.
 
 ### 2. Build, on the phone's terms
 
@@ -56,7 +115,7 @@ For each beach the build computes what the phone needs and never has to compute:
 - **The grid.** An anchor at the centroid, a heading that points +y up the beach (away from the water edge), 5 m cells shaped to the sand, and one 8-byte record per cell: height above the beach's lowest cell, distance to the water edge, volatility band (wash, wet, dry, back), slope, and build and edge flags.
 - **A score and a tier**: primary, secondary, or minor, from name, wiki presence, size, public land, lifeguards, and what is nearby. Primary beaches are the ones the app seeds a Space for.
 - **The enrichment.** Water kind, nearest tide station with its datums, wave margin, buoy, time zone, county and place, public access and land manager, forecast zone, terrain source and flight dates, description, deep links back to OpenStreetMap and Wikidata, and every raw OSM tag untouched.
-- **Overrides.** Corrections from the admin review map in `overrides/<st>.json` (name, tier, water edge, with a reason and a date) are applied last, so they survive every re-pull.
+- **Overrides.** Corrections from the admin review map in `overrides/<st>.json` (name, tier, water edge, with a reason and a date) are applied last, so they survive every re-pull. `"drop": true` leaves out a thing that is no beach.
 
 Every block has its own hash per beach and a cadence. On a later run `pull --due` fetches only lapsed blocks, a beach whose hash has not changed is reused from the previous pack without recomputing, and `diff` lists what was added, removed, renamed, moved, or re-tiered.
 
@@ -169,7 +228,7 @@ Every pull is resumable. Tile files go to `raw/<st>/<run-month>/osm/<tile>.json`
 | `overrides/<st>.json` | Review corrections. See [Overrides](#overrides). |
 | `dist/index.json`, `dist/us-<st>.pak` | The phone downloads. See [The db](#the-db). |
 
-Size, 29 December 2026, photos inside (`.pak` / unpacked): California 49.1 / 85.9 MB; Hawaii 20.4 / 27.6; Ohio 1.57 / 6.49; Kansas 0.08 / 0.60; the world pack 4.85 / 5.20 for 367 beaches, 213 with a photo. A whole release is 75.9 MB. Photos are nearly all of it: without them California is 8.5 MB, Hawaii 1.7, and the world pack 26 KB. The kept 3DEP raster pieces in `raw/` are about 280 MB for Hawaii.
+Size, 30 December 2026, photos inside (`.pak` / unpacked): California 49.1 / 85.9 MB; Hawaii 20.4 / 27.6; Ohio 1.57 / 6.49; Kansas 0.08 / 0.60; the world pack 9.62 / 10.34 for 1,218 beaches. A whole release is 217 MB. Photos are nearly all of it: without them California is 8.5 MB and Hawaii 1.7. The kept 3DEP raster pieces in `raw/` are about 280 MB for Hawaii.
 
 ### Coverage maps
 
@@ -189,7 +248,7 @@ Size, 29 December 2026, photos inside (`.pak` / unpacked): California 49.1 / 85.
 | US Census ZIP Code Tabulation Areas (2020) | places | `https://www2.census.gov/geo/tiger/GENZ2020/shp/cb_2020_us_zcta520_500k.zip` (one download, 66.7 MB) | Public domain | US Census Bureau |
 | Wikimedia Commons | photo | `https://commons.wikimedia.org/w/api.php`, and Wikidata for the picture on a beach's item | per photo: public domain, CC0, CC BY, or CC BY-SA, in `photo_license` | per photo: `photo_author`, `photo_license`, link to `photo_page_url` |
 | Time zone table | places | built in (`sources/timezone.py`) | n/a | IANA zone names |
-| USGS PAD-US 4.1 state downloads | land | ScienceBase item `6759abcfd34edfeb8710a004`, `PADUS4_1_State_<ST>_GDB_KMZ.zip`; fallback: the PAD-US Public Access feature service, paged | US public domain | USGS Gap Analysis Project |
+| USGS PAD-US 4.1 state downloads | land | ScienceBase item `6759abcfd34edfeb8710a004`, `PADUS4_1_State_<ST>_GDB_KMZ.zip`; it now needs a sign-in, so in practice: the PAD-US Public Access feature service, for the units near the beaches | US public domain | USGS Gap Analysis Project |
 | NWS API | weather | `https://api.weather.gov/points/<lat>,<lng>` | US public domain | NOAA National Weather Service |
 | Wikidata | wiki | `https://www.wikidata.org/w/api.php` (`wbgetentities`) | CC0 1.0 | Wikidata |
 | Wikipedia | wiki | `https://<lang>.wikipedia.org/w/api.php` (`prop=extracts`, `exintro`, `explaintext`) | CC BY-SA 4.0 | Wikipedia contributors; each `description` carries `description_source_url` |

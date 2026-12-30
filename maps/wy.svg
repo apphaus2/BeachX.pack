@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="932" height="941.7" viewBox="0 0 932 941.7" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13">
+<title>Wyoming (WY) beach coverage</title>
+<defs>
+<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#e2e2e2"/><path d="M0 0V6" stroke="#a6a6a6" stroke-width="1.6"/></pattern>
+<clipPath id="mapclip"><rect x="16" y="40" width="900" height="716.7"/></clipPath>
+<path id="outline" fill-rule="evenodd" d="M617 733.6 533.7 732.9 260.3 733.1 132.6 734.4 37.9 733.9 38.3 362.7 37 63.1 69.4 63.2 79.9 64.6 111.6 64.4 116.3 63.4 143.8 63.8 153.2 62.7 276.1 62.3 278.9 63.4 475.5 63.1 640.9 64.4 665.1 64.4 667 63.3 673.9 63.2 894.3 63.7 894.9 733.3 617 733.6Z"/>
+</defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16" y="26" font-size="18" font-weight="600" fill="#1f2328">Wyoming (WY) beach coverage</text>
+<rect x="16" y="40" width="900" height="716.7" fill="#eaf2f8" stroke="#c9d6e0"/>
+<g clip-path="url(#mapclip)">
+<use id="land" xlink:href="#outline" fill="#fdfcf6" stroke="none"/>
+<g id="tiles-pulled" fill="none" stroke="#4f83b3" stroke-width="0.8" stroke-opacity="0.7">
+<rect x="33.3" y="565.9" width="132.9" height="173.4"><title>WY_40N_112W (pulled)</title></rect>
+<rect x="166.2" y="565.9" width="245.1" height="173.4"><title>WY_40N_110W (pulled)</title></rect>
+<rect x="411.3" y="565.9" width="245.1" height="173.4"><title>WY_40N_108W (pulled)</title></rect>
+<rect x="656.3" y="565.9" width="242.3" height="173.4"><title>WY_40N_106W (pulled)</title></rect>
+<rect x="33.3" y="230.9" width="132.9" height="335.1"><title>WY_42N_112W (pulled)</title></rect>
+<rect x="166.2" y="230.9" width="245.1" height="335.1"><title>WY_42N_110W (pulled)</title></rect>
+<rect x="411.3" y="230.9" width="245.1" height="335.1"><title>WY_42N_108W (pulled)</title></rect>
+<rect x="656.3" y="230.9" width="242.3" height="335.1"><title>WY_42N_106W (pulled)</title></rect>
+<rect x="33.3" y="57.3" width="132.9" height="173.5"><title>WY_44N_112W (pulled)</title></rect>
+<rect x="166.2" y="57.3" width="245.1" height="173.5"><title>WY_44N_110W (pulled)</title></rect>
+<rect x="411.3" y="57.3" width="245.1" height="173.5"><title>WY_44N_108W (pulled)</title></rect>
+<rect x="656.3" y="57.3" width="242.3" height="173.5"><title>WY_44N_106W (pulled)</title></rect>
+</g>
+<g id="tiles-missing" fill="url(#hatch)" fill-opacity="0.75" stroke="#7d7d7d" stroke-width="1" stroke-dasharray="5 3">
+</g>
+<use xlink:href="#outline" fill="none" stroke="#5a5a5a" stroke-width="0.8" stroke-linejoin="round"/>
+<g id="beaches">
+<g class="minor nogrid" fill="none" stroke="#6e6e6e" stroke-width="1.1">
+<circle cx="76.3" cy="272.9" r="1.9"/>
+<circle cx="121.3" cy="158.2" r="1.9"/>
+<circle cx="122.1" cy="161.7" r="1.9"/>
+<circle cx="40.5" cy="70.6" r="1.9"/>
+</g>
+<g class="minor" fill="#fa9fb5" stroke="#ae017e" stroke-width="0.5">
+<circle cx="894.7" cy="583.1" r="1.9"/>
+<circle cx="122.4" cy="159.1" r="1.9"/>
+<circle cx="76.5" cy="266.3" r="1.9"/>
+<circle cx="49.8" cy="403.5" r="1.9"/>
+<circle cx="91.2" cy="177.8" r="1.9"/>
+<circle cx="96.8" cy="163.3" r="1.9"/>
+<circle cx="97.1" cy="163.1" r="1.9"/>
+<circle cx="99.5" cy="165.3" r="1.9"/>
+<circle cx="115.3" cy="160.8" r="1.9"/>
+<circle cx="115.2" cy="161" r="1.9"/>
+<circle cx="96.5" cy="156.9" r="1.9"/>
+<circle cx="564.2" cy="153.7" r="1.9"/>
+<circle cx="563.5" cy="152.2" r="1.9"/>
+<circle cx="562.2" cy="150.2" r="1.9"/>
+<circle cx="562.4" cy="150.4" r="1.9"/>
+<circle cx="562.5" cy="150.3" r="1.9"/>
+<circle cx="560.5" cy="147.3" r="1.9"/>
+<circle cx="348.2" cy="98.2" r="1.9"/>
+<circle cx="122.2" cy="158.9" r="1.9"/>
+<circle cx="122.5" cy="159.3" r="1.9"/>
+<circle cx="122.6" cy="159.5" r="1.9"/>
+<circle cx="121.7" cy="158.4" r="1.9"/>
+<circle cx="121.6" cy="158.3" r="1.9"/>
+<circle cx="121.5" cy="158.2" r="1.9"/>
+<circle cx="121.2" cy="158.1" r="1.9"/>
+<circle cx="120.9" cy="158.2" r="1.9"/>
+<circle cx="120.3" cy="158.5" r="1.9"/>
+<circle cx="120" cy="159.5" r="1.9"/>
+<circle cx="120" cy="159.1" r="1.9"/>
+<circle cx="122.3" cy="160" r="1.9"/>
+<circle cx="122.4" cy="159.9" r="1.9"/>
+<circle cx="122.5" cy="160.4" r="1.9"/>
+<circle cx="122.2" cy="160.9" r="1.9"/>
+<circle cx="122.7" cy="161.5" r="1.9"/>
+<circle cx="123" cy="161.7" r="1.9"/>
+<circle cx="122.3" cy="161.7" r="1.9"/>
+<circle cx="122" cy="161.6" r="1.9"/>
+<circle cx="121.2" cy="160.8" r="1.9"/>
+<circle cx="120.3" cy="159.8" r="1.9"/>
+<circle cx="47.4" cy="76.2" r="1.9"/>
+<circle cx="47.5" cy="76.2" r="1.9"/>
+<circle cx="273.8" cy="140" r="1.9"/>
+<circle cx="92.5" cy="256.6" r="1.9"/>
+<circle cx="230.5" cy="322.5" r="1.9"/>
+<circle cx="231.3" cy="324.1" r="1.9"/>
+<circle cx="229" cy="319.9" r="1.9"/>
+<circle cx="227.3" cy="317.1" r="1.9"/>
+<circle cx="228.2" cy="319.5" r="1.9"/>
+<circle cx="229" cy="319.9" r="1.9"/>
+<circle cx="227.9" cy="317.7" r="1.9"/>
+<circle cx="226.1" cy="316.5" r="1.9"/>
+<circle cx="390" cy="330.4" r="1.9"/>
+<circle cx="78.2" cy="261.9" r="1.9"/>
+<circle cx="131.9" cy="143.5" r="1.9"/>
+<circle cx="799.9" cy="707.5" r="1.9"/>
+<circle cx="188" cy="415.5" r="1.9"/>
+<circle cx="565.3" cy="473.9" r="1.9"/>
+<circle cx="385.5" cy="295.7" r="1.9"/>
+<circle cx="384.9" cy="295.2" r="1.9"/>
+<circle cx="43.5" cy="412.6" r="1.9"/>
+<circle cx="47.1" cy="404" r="1.9"/>
+<circle cx="96.7" cy="139.8" r="1.9"/>
+<circle cx="76.5" cy="266.7" r="1.9"/>
+<circle cx="68" cy="289" r="1.9"/>
+<circle cx="40.2" cy="403.5" r="1.9"/>
+<circle cx="41.3" cy="407.4" r="1.9"/>
+<circle cx="41" cy="407.5" r="1.9"/>
+</g>
+</g>
+</g>
+<g id="summary" fill="#1f2328">
+<text x="16" y="782.7">Run date 2026-12-30   pack_hash 8860b24f1e25</text>
+<text x="16" y="801.7">Beaches 71: primary 0, secondary 0, minor 71</text>
+<text x="16" y="820.7">Water: sea 0, lake 53, river 17, none 1</text>
+<text x="16" y="839.7">With grid 67 (without 4),  terrain heights 67,  tide station 0</text>
+<text x="16" y="858.7">Tiles pulled 12 of 12 (0 coastal, 12 inland; raw 2026-12)</text>
+<text x="16" y="877.7">Sources skipped or with errors: none</text>
+<text x="16" y="896.7">outline: US Census TIGER/Line 2024</text>
+</g>
+<g id="legend" fill="#1f2328">
+<circle cx="734" cy="777.7" r="4" fill="#7a0177" stroke="#7a0177" stroke-width="0.5"/>
+<text x="750" y="782.2">primary</text>
+<circle cx="734" cy="796.7" r="2.8" fill="#dd3497" stroke="#dd3497" stroke-width="0.5"/>
+<text x="750" y="801.2">secondary</text>
+<circle cx="734" cy="815.7" r="1.9" fill="#fa9fb5" stroke="#ae017e" stroke-width="0.5"/>
+<text x="750" y="820.2">minor</text>
+<circle cx="734" cy="834.7" r="2.8" fill="none" stroke="#6e6e6e" stroke-width="1.1"/>
+<text x="750" y="839.2">no grid (any tier)</text>
+<rect x="727" y="847.7" width="14" height="12" fill="none" stroke="#4f83b3" stroke-opacity="0.7"/>
+<text x="750" y="858.2">tile pulled</text>
+<rect x="727" y="866.7" width="14" height="12" fill="url(#hatch)" stroke="#7d7d7d" stroke-dasharray="5 3"/>
+<text x="750" y="877.2">tile not yet pulled</text>
+<rect x="727" y="885.7" width="14" height="12" fill="#fdfcf6" stroke="#5a5a5a" stroke-width="0.8"/>
+<text x="750" y="896.2">state outline</text>
+</g>
+<text x="916" y="935.7" font-size="10" fill="#57606a" text-anchor="end">Beaches © OpenStreetMap contributors (ODbL); outline US Census TIGER/Line</text>
+</svg>

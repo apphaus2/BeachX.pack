@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+import math
 from pathlib import Path
 
 from ..hashing import sha256
@@ -28,14 +30,31 @@ def pull(raw_dir: Path, records: list[dict], opts: dict, log=print) -> dict:
     return {"calls": 1, "ok": 1, "errors": 0, "cached": 0, "endpoint": URL, "note": None}
 
 
-def fresh(raw_dir: Path, records: list[dict]) -> dict[str, dict] | None:
+def _index(raw_dir: Path) -> Nearest | None:
     path = raw_dir / NAME / "stations.json"
     if not path.exists():
         return None
-    import json
     stations = json.loads(path.read_text(encoding="utf-8"))["response"].get("stations", [])
-    index = Nearest([(s["lat"], s["lng"], {"id": s["id"], "name": s.get("name")})
-                     for s in stations if s.get("lat") is not None and s.get("lng") is not None])
+    return Nearest([(s["lat"], s["lng"], {"id": s["id"], "name": s.get("name")})
+                    for s in stations if s.get("lat") is not None and s.get("lng") is not None])
+
+
+def distance_km(raw_dir: Path):
+    """(lat, lng) -> km to the nearest tide station, or None when the list was not pulled."""
+    index = _index(raw_dir)
+    if index is None or index.empty:
+        return None
+
+    def km(lat: float, lng: float) -> float:
+        hit = index.find(lat, lng)
+        return hit[1] if hit else math.inf
+    return km
+
+
+def fresh(raw_dir: Path, records: list[dict]) -> dict[str, dict] | None:
+    index = _index(raw_dir)
+    if index is None:
+        return None
     out = {}
     for r in records:
         hit = index.find(r["latitude"], r["longitude"])

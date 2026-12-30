@@ -1,0 +1,12 @@
+{
+"beach_osm_w1121009495":[{"kind":"boat_ramp","name":"Boat ramp","named":false,"latitude":29.8965478,"longitude":-90.158362,"distance_m":291.1,"osm_type":"way","osm_id":1254390384},{"kind":"boat_ramp","name":"Boat ramp","named":false,"latitude":29.8964272,"longitude":-90.1583804,"distance_m":298.2,"osm_type":"way","osm_id":1254390385}],
+"beach_osm_w1274783853":[{"kind":"boat_ramp","name":"Boat ramp","named":false,"latitude":32.5846256,"longitude":-92.6119307,"distance_m":66.6,"osm_type":"way","osm_id":1429406252}],
+"beach_osm_w1278052176":[{"kind":"boat_ramp","name":"Boat ramp","named":false,"latitude":30.4078907,"longitude":-91.164565,"distance_m":96.9,"osm_type":"node","osm_id":2297703422}],
+"beach_osm_w1278285272":[{"kind":"rocky_shore","name":"Rocky shore","named":false,"latitude":30.031425,"longitude":-90.0377866,"distance_m":0.0,"osm_type":"way","osm_id":1278285273}],
+"beach_osm_w1492248651":[{"kind":"rocky_shore","name":"Rocky shore","named":false,"latitude":29.7273939,"longitude":-93.0081361,"distance_m":0.0,"osm_type":"way","osm_id":1492248652}],
+"beach_osm_w1500619914":[{"kind":"boat_ramp","name":"Boat ramp","named":false,"latitude":32.7277376,"longitude":-92.9157762,"distance_m":41.7,"osm_type":"way","osm_id":1500619918}],
+"beach_osm_w489054287":[{"kind":"boat_ramp","name":"Boat ramp","named":false,"latitude":32.5309482,"longitude":-91.4935959,"distance_m":134.7,"osm_type":"node","osm_id":4813378278},{"kind":"boat_ramp","name":"Boat ramp","named":false,"latitude":32.530753,"longitude":-91.4936592,"distance_m":142.6,"osm_type":"node","osm_id":4813378276}],
+"beach_osm_w575621003":[{"kind":"boat_ramp","name":"Boat ramp","named":false,"latitude":29.7181297,"longitude":-91.186559,"distance_m":268.9,"osm_type":"way","osm_id":1425827519},{"kind":"boat_ramp","name":"Boat ramp","named":false,"latitude":29.7180496,"longitude":-91.1865964,"distance_m":275.7,"osm_type":"way","osm_id":1425827520}],
+"beach_osm_w630034925":[{"kind":"kayak_launch","name":"Kayak launch","named":false,"latitude":29.7338236,"longitude":-91.8547683,"distance_m":162.3,"osm_type":"node","osm_id":11670004487}],
+"beach_osm_w958962640":[{"kind":"boat_ramp","name":"Boat ramp","named":false,"latitude":32.2532086,"longitude":-92.5139133,"distance_m":262.2,"osm_type":"node","osm_id":411877008}]
+}

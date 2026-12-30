@@ -1,0 +1,77 @@
+{
+ "beach_osm_r13271301": {
+  "name": "Vero Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in the town of this name",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w165357562": {
+  "name": "Fort Myers Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in the town of this name",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w229028953": {
+  "name": "St. Augustine Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in the town of this name",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w1069021520": {
+  "name": "Vilano Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in the town of this name",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w133634822": {
+  "name": "Flagler Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in the town of this name",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w380010857": {
+  "name": "Indian Harbour Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in the town of this name",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w380116619": {
+  "name": "Satellite Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in the town of this name",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w349173583": {
+  "name": "Cocoa Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in the town of this name",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w482125045": {
+  "name": "Hillsboro Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in the town of this name",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w229028372": {
+  "name": "Butler Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in the town of this name",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w382333689": {
+  "name": "Melbourne Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in the town of this name",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w1068824213": {
+  "name": "Jacksonville Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in the town of this name",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w1136084185": {
+  "name": "Mexico Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in the town of this name",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w602688107": {
+  "name": "Beverly Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in the town of this name",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w1451008556": {
+  "drop": true,
+  "reason": "a play sandbox inland, not at the water",
+  "date": "2026-12-30"
+ }
+}

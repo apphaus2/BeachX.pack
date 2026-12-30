@@ -348,7 +348,9 @@ def merged_core(cores: list[dict], bboxes: list) -> dict:
 class WaterIndex:
     """Water features from the osm_water tiles, bucketed by 0.01 degree."""
 
-    def __init__(self, payloads: list[dict]):
+    def __init__(self, payloads: list[dict], tide_km=None):
+        """`tide_km(lat, lng)` is the distance to the nearest tide station; without
+        it every water tagged as sea stays sea."""
         self.features: list[dict] = []
         self.cells: dict[tuple[int, int], list[int]] = {}
         seen: set[tuple[str, int]] = set()
@@ -388,6 +390,12 @@ class WaterIndex:
                     f["kind"] = GREAT_LAKES
                 self.features.append(f)
         self._open_to_sea()
+        if tide_km:
+            for f in self.features:  # a salt lake, a reservoir's "cove", a stray coastline way
+                if f["kind"] == "sea" and not any(
+                        tide_km(*line[k]) <= waterlib.SEA_WITHIN_KM
+                        for line in f["lines"] if line for k in (0, len(line) // 2)):
+                    f["kind"] = "lake"
         for i, f in enumerate(self.features):
             s_, w, n, e = f["bbox"]
             for a in range(math.floor(s_ * 100), math.floor(n * 100) + 1):
@@ -459,7 +467,7 @@ class WaterIndex:
 
 def geometry_blocks(tiles: list[dict], cached: dict[str, dict], light: bool = False,
                     water_tiles: list[dict] | None = None, overrides: dict | None = None,
-                    ) -> tuple[dict[str, dict], Counter]:
+                    tide_km=None) -> tuple[dict[str, dict], Counter]:
     """Beach id -> geometry block {"hash", "data"} from this run's raw tiles.
 
     Overlapping elements are merged first (merge.py). `cached[id]` is the
@@ -503,7 +511,7 @@ def geometry_blocks(tiles: list[dict], cached: dict[str, dict], light: bool = Fa
                      tiles=tiles_of, hash=el.get("source_hash") or element_hash(el))
             found[key] = m
     out: dict[str, dict] = {}
-    waters = WaterIndex(water_tiles or [])
+    waters = WaterIndex(water_tiles or [], tide_km)
     overrides = overrides or {}
     for group in merge.groups(list(found.values())):
         head = group[0]
@@ -514,6 +522,9 @@ def geometry_blocks(tiles: list[dict], cached: dict[str, dict], light: bool = Fa
             report["merged_elements"] += len(group)
             core = merged_core([m["core"] for m in group], [m["core"]["bbox"] for m in group])
             source_hash = sha256(sorted(m["hash"] for m in group))
+        if (overrides.get(core["id"]) or {}).get("drop"):
+            report["dropped"] += 1
+            continue
         core["osm_ids"] = [f"{m['type']}/{m['id']}" for m in group]
         near = waters.near(group_bbox(group)) if not light else []
         edge_override = (overrides.get(core["id"]) or {}).get("water_edge")

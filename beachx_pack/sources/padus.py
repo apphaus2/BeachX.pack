@@ -6,8 +6,9 @@ one zip per state holding a file geodatabase and KMZ layers. No GeoPackage
 is published per state, so the Combined layer's KMZ (Fee, Easement,
 Designation, Proclamation; attributes in each placemark's HTML table,
 coordinates in WGS 84) is read with zipfile and ElementTree. When the
-download fails, a paged bulk export of the "PAD-US Public Access" feature
-service over the state's box is the fallback. Either way the file is kept in
+download fails, an export of the "PAD-US Public Access" feature service
+around the state's beaches is the fallback (since December 2026 ScienceBase
+asks for a sign-in before it hands over a zip, so it is the usual route). Either way the file is kept in
 raw/downloads/padus/ and every beach, any tier, is looked up locally:
 the units within SEARCH_M of the beach's lookup point.
 """
@@ -18,6 +19,7 @@ import io
 import json
 import math
 import re
+import time
 import zipfile
 from pathlib import Path
 from xml.etree import ElementTree
@@ -42,7 +44,8 @@ SOURCE = {"name": "USGS PAD-US 4.1 (Protected Areas Database of the United State
           "license": "Public domain (US government work)",
           "attribution": "USGS Gap Analysis Project, PAD-US"}
 SEARCH_M = 30  # metres around the lookup point
-PAGE = 2000
+GROUP = 300  # beaches per export request
+SLEEP = 1.0
 ACCESS = {"OA": "Open", "RA": "Restricted", "XA": "Closed", "UK": "Unknown"}
 CATEGORY_RANK = {"Fee": 0, "Easement": 1, "Designation": 2, "Proclamation": 3, "Other": 4}
 # Code columns and the geodatabase coded-value domain that spells them out.
@@ -243,35 +246,47 @@ def fields(response: dict) -> dict:
 
 # ---------------------------------------------------------------- pull
 
-def _bulk_export(state: str, box: tuple[float, float, float, float], log) -> Path:
-    """Fallback: every unit intersecting the state's box, paged, as GeoJSON."""
-    path = downloads_dir() / NAME / f"{state}_export.geojson"
+def _near_export(state: str, points: list[tuple[float, float]], log) -> Path:
+    """Fallback: every unit near a beach, as GeoJSON, GROUP beaches to a request. The
+    service shares one per-minute quota among everybody who uses it and is often full,
+    so a request may wait many minutes for its turn; one that never gets it fails the
+    pull, and never reads as land that is not public."""
+    path = downloads_dir() / NAME / f"{state}_near.geojson"
+    want = [list(p) for p in sorted(points)]
     if path.exists():
-        return path
-    s, w, n, e = box
-    features, offset = [], 0
-    while True:
-        _, page = request_json([SERVICE + "/query"], params={
-            "where": "1=1", "geometry": f"{w},{s},{e},{n}", "geometryType": "esriGeometryEnvelope",
-            "inSR": "4326", "spatialRel": "esriSpatialRelIntersects", "outSR": "4326",
-            "outFields": "Category,Unit_Nm,Pub_Access,MngTp_Desc,MngNm_Desc,DesTp_Desc,GIS_Acres",
-            "returnGeometry": "true", "resultOffset": str(offset), "resultRecordCount": str(PAGE),
-            "orderByFields": "OBJECTID", "f": "geojson"}, timeout=300, attempts=4, backoff=10,
-            log=log)
-        got = page.get("features", [])
-        features += got
-        log(f"  {NAME}: export page at {offset}: {len(got)} units")
-        if len(got) < PAGE and not page.get("exceededTransferLimit") \
-                and not (page.get("properties") or {}).get("exceededTransferLimit"):
-            break
-        offset += len(got)
-        if not got:
-            break
-    write_json(path, {"type": "FeatureCollection", "features": features})
+        held = json.loads(path.read_text(encoding="utf-8"))
+        if held.get("points") == want:
+            return path
+    found: dict[int, dict] = {}
+    todo = [want[i:i + GROUP] for i in range(0, len(want), GROUP)]
+    while todo:
+        group = todo.pop(0)
+        _, page = request_json([SERVICE + "/query"], post=True, params={
+            "where": "1=1", "geometryType": "esriGeometryMultipoint", "inSR": "4326",
+            "geometry": json.dumps({"points": [[lng, lat] for lat, lng in group]}),
+            "distance": str(2 * SEARCH_M), "units": "esriSRUnit_Meter",
+            "spatialRel": "esriSpatialRelIntersects", "outSR": "4326",
+            "outFields": "OBJECTID,Category,Unit_Nm,Pub_Access,MngTp_Desc,MngNm_Desc,"
+                         "DesTp_Desc,GIS_Acres",
+            "returnGeometry": "true", "f": "geojson"}, timeout=300, attempts=90, log=log)
+        rows = page["features"]
+        if page.get("exceededTransferLimit") \
+                or (page.get("properties") or {}).get("exceededTransferLimit"):
+            if len(group) == 1:
+                raise FetchError(f"{state}: more units at one beach than the service returns")
+            half = len(group) // 2
+            todo[:0] = [group[:half], group[half:]]
+            continue
+        found.update({r["properties"]["OBJECTID"]: r for r in rows})
+        log(f"  {NAME}: {state} export: {len(group)} beaches, {len(rows)} units, "
+            f"{sum(map(len, todo))} beaches to go")
+        time.sleep(SLEEP)
+    write_json(path, {"type": "FeatureCollection", "points": want,
+                      "features": [found[i] for i in sorted(found)]})
     return path
 
 
-def load_units(state: str, box, log=print) -> tuple[list[dict], str]:
+def load_units(state: str, points: list[tuple[float, float]], log=print) -> tuple[list[dict], str]:
     """(units, where they came from) for one state, downloading once."""
     name = STATE_FILE.format(state=state)
     path = downloads_dir() / NAME / name
@@ -279,8 +294,8 @@ def load_units(state: str, box, log=print) -> tuple[list[dict], str]:
         download(DOWNLOAD_URL.format(name=name), path, log=log)
         return read_state_zip(path), name
     except (FetchError, zipfile.BadZipFile, OSError) as err:
-        log(f"  {NAME}: state download failed ({err}); using the paged bulk export")
-    path = _bulk_export(state, box, log)
+        log(f"  {NAME}: state download failed ({err}); asking the feature service")
+    path = _near_export(state, points, log)
     return read_geojson(json.loads(path.read_text(encoding="utf-8"))), path.name
 
 
@@ -299,11 +314,8 @@ def pull(raw_dir: Path, records: list[dict], opts: dict, log=print) -> dict:
     beaches: dict[str, dict] = {}
     files = {}
     for state, recs in sorted(by_state.items()):
-        lats = [r["_point"][0] for r in recs]
-        lngs = [r["_point"][1] for r in recs]
-        box = (min(lats) - 0.1, min(lngs) - 0.1, max(lats) + 0.1, max(lngs) + 0.1)
         status["calls"] += 1
-        units, source = load_units(state, box, log)
+        units, source = load_units(state, [tuple(r["_point"]) for r in recs], log)
         files[state] = {"file": source, "units": len(units)}
         index = Index(units)
         for r in recs:

@@ -259,6 +259,19 @@ class InlandStationTests(unittest.TestCase):
             water = geo["beach_osm_w1"]["data"]["shape"]["water"]
             self.assertEqual((water["kind"], water["great_lakes"]), ("lake", True))
 
+    def test_sea_far_from_every_tide_station_is_a_lake(self):
+        from beachx_pack import normalize
+        from tests.fixtures import marker, rect, tile, way
+        from tests.test_shore import along, coastline
+
+        beach = way(1, rect(100, 30, 0), {"natural": "beach"})
+        t = tile("HI_A", [beach, marker("US", ["way/1"]), marker("US-HI", ["way/1"])])
+        w = tile("HI_A", [coastline(5, [along(0, -150, -15), along(0, 150, -15)])])
+        for km, kind in ((None, "sea"), (67.0, "sea"), (138.0, "lake")):
+            geo, _ = normalize.geometry_blocks([t], {}, water_tiles=[w],
+                                               tide_km=km and (lambda lat, lng: km))
+            self.assertEqual(geo["beach_osm_w1"]["data"]["shape"]["water"]["kind"], kind)
+
     def test_great_lake_polygon_and_the_bay_beside_it_are_great_lakes(self):
         # OSM maps the Great Lakes as natural=water multipolygons, not coastline
         # (Ohio's file has no coastline at all); a bay polygon that opens onto one

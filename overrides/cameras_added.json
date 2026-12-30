@@ -1,57 +1,177 @@
 [
  {
   "name": "Santa Cruz: Cowell and Main Beach, looking east",
-  "state": "CA", "beaches": ["beach_osm_r7063041", "beach_osm_r7063036"],
+  "state": "CA",
+  "beaches": [
+   "beach_osm_r7063041",
+   "beach_osm_r7063036"
+  ],
   "url": "https://www.usgs.gov/media/webcams/santa-cruz-main-beach-video-camera-1-snapshot",
   "still_url": "https://cmgp-coastcam.s3-us-west-2.amazonaws.com/cameras/dreaminn/latest/c1_snap.jpg",
-  "latitude": 36.9621, "longitude": -122.0242,
+  "latitude": 36.9621,
+  "longitude": -122.0242,
   "rights": "public_domain",
   "rights_source": "https://www.usgs.gov/media/webcams/santa-cruz-main-beach-video-camera-1-snapshot",
-  "credit": "U.S. Geological Survey", "view": "beach", "date": "2026-12-29",
+  "credit": "U.S. Geological Survey",
+  "view": "beach",
+  "date": "2026-12-29",
   "note": "CoastCam on the Dream Inn. The page says 'Sources/Usage: Public Domain'. Live when checked."
  },
  {
   "name": "Cowell Beach, looking south",
-  "state": "CA", "beaches": ["beach_osm_r7063041"],
+  "state": "CA",
+  "beaches": [
+   "beach_osm_r7063041"
+  ],
   "url": "https://www.usgs.gov/media/webcams/santa-cruz-cowells-beach",
   "still_url": "https://cmgp-coastcam.s3-us-west-2.amazonaws.com/cameras/dreaminn/latest/c2_snap.jpg",
-  "latitude": 36.9621, "longitude": -122.0242,
+  "latitude": 36.9621,
+  "longitude": -122.0242,
   "rights": "public_domain",
   "rights_source": "https://www.usgs.gov/media/webcams/santa-cruz-cowells-beach",
-  "credit": "U.S. Geological Survey", "view": "beach", "date": "2026-12-29",
+  "credit": "U.S. Geological Survey",
+  "view": "beach",
+  "date": "2026-12-29",
   "note": "CoastCam on the Dream Inn. The page says 'Sources/Usage: Public Domain'. Live when checked; rain on the lens."
  },
  {
   "name": "Sunset State Beach, looking northwest",
-  "state": "CA", "beaches": ["beach_osm_n358823356", "beach_osm_r5779560"],
+  "state": "CA",
+  "beaches": [
+   "beach_osm_n358823356",
+   "beach_osm_r5779560"
+  ],
   "url": "https://www.usgs.gov/media/webcams/sunset-beach-camera-1-snapshot",
   "still_url": "https://cmgp-coastcam.s3-us-west-2.amazonaws.com/cameras/sunset/latest/c1_snap.jpg",
-  "latitude": 36.8871, "longitude": -121.8313,
+  "latitude": 36.8871,
+  "longitude": -121.8313,
   "rights": "public_domain",
   "rights_source": "https://www.usgs.gov/media/webcams/sunset-beach-camera-1-snapshot",
-  "credit": "U.S. Geological Survey", "view": "beach", "date": "2026-12-29",
+  "credit": "U.S. Geological Survey",
+  "view": "beach",
+  "date": "2026-12-29",
   "note": "CoastCam. The page says 'Sources/Usage: Public Domain'. Live when checked. The second beach is the unnamed outline of the same sand."
  },
  {
   "name": "Sunset State Beach, looking north",
-  "state": "CA", "beaches": ["beach_osm_n358823356", "beach_osm_r5779560"],
+  "state": "CA",
+  "beaches": [
+   "beach_osm_n358823356",
+   "beach_osm_r5779560"
+  ],
   "url": "https://www.usgs.gov/media/webcams/sunset-beach-camera-2-snapshot",
   "still_url": "https://cmgp-coastcam.s3-us-west-2.amazonaws.com/cameras/sunset/latest/c2_snap.jpg",
-  "latitude": 36.8871, "longitude": -121.8313,
+  "latitude": 36.8871,
+  "longitude": -121.8313,
   "rights": "public_domain",
   "rights_source": "https://www.usgs.gov/media/webcams/sunset-beach-camera-2-snapshot",
-  "credit": "U.S. Geological Survey", "view": "beach", "date": "2026-12-29",
+  "credit": "U.S. Geological Survey",
+  "view": "beach",
+  "date": "2026-12-29",
   "note": "CoastCam. The page says 'Sources/Usage: Public Domain'. Live when checked."
  },
  {
   "name": "Point Reyes Beach from the lighthouse",
-  "state": "CA", "beaches": ["beach_osm_w274178176"],
+  "state": "CA",
+  "beaches": [
+   "beach_osm_w274178176"
+  ],
   "url": "https://www.nps.gov/pore/learn/photosmultimedia/webcams.htm",
   "still_url": "https://www.nps.gov/featurecontent/ard/webcams/images/pore.jpg",
-  "latitude": 37.9958, "longitude": -123.0205,
+  "latitude": 37.9958,
+  "longitude": -123.0205,
   "rights": "public_domain",
   "rights_source": "https://www.nps.gov/aboutus/disclaimer.htm",
-  "credit": "National Park Service", "view": "beach", "date": "2026-12-29",
+  "credit": "National Park Service",
+  "view": "beach",
+  "date": "2026-12-29",
   "note": "The page credits NPS; its disclaimer says NPS material is generally in the public domain unless otherwise indicated. The point is approximate. A distant view, often in fog. Refreshed every 15 minutes, 640 px wide."
+ },
+ {
+  "name": "Madeira Beach, looking along the shore",
+  "state": "FL",
+  "beaches": [
+   "beach_osm_w195228722"
+  ],
+  "url": "https://apps.usgs.gov/hivis/camera/FL_Madeira_Beach",
+  "still_url": "https://usgs-nims-images.s3.amazonaws.com/720/FL_Madeira_Beach/FL_Madeira_Beach_newest.jpg",
+  "latitude": 27.7962,
+  "longitude": -82.7961,
+  "rights": "public_domain",
+  "rights_source": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+  "credit": "U.S. Geological Survey",
+  "view": "beach",
+  "date": "2026-12-30",
+  "note": "USGS CoastCam, from the USGS camera list. USGS says its own data is in the US public domain. Live when checked; daylight hours only."
+ },
+ {
+  "name": "Marconi Beach, camera 1",
+  "state": "MA",
+  "beaches": [
+   "beach_osm_n358276712",
+   "beach_osm_r11310776"
+  ],
+  "url": "https://apps.usgs.gov/hivis/camera/MA_Marconi_Beach_near_Wellfleet_CAMERA_1",
+  "still_url": "https://usgs-nims-images.s3.amazonaws.com/720/MA_Marconi_Beach_near_Wellfleet_CAMERA_1/MA_Marconi_Beach_near_Wellfleet_CAMERA_1_newest.jpg",
+  "latitude": 41.892648,
+  "longitude": -69.96318,
+  "rights": "public_domain",
+  "rights_source": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+  "credit": "U.S. Geological Survey",
+  "view": "beach",
+  "date": "2026-12-30",
+  "note": "USGS CoastCam, from the USGS camera list. USGS says its own data is in the US public domain. Live when checked; daylight hours only. The last picture seen was taken at dusk."
+ },
+ {
+  "name": "Marconi Beach, camera 2",
+  "state": "MA",
+  "beaches": [
+   "beach_osm_n358276712",
+   "beach_osm_r11310776"
+  ],
+  "url": "https://apps.usgs.gov/hivis/camera/MA_Marconi_Beach_near_Wellfleet_CAMERA_2",
+  "still_url": "https://usgs-nims-images.s3.amazonaws.com/720/MA_Marconi_Beach_near_Wellfleet_CAMERA_2/MA_Marconi_Beach_near_Wellfleet_CAMERA_2_newest.jpg",
+  "latitude": 41.892648,
+  "longitude": -69.96318,
+  "rights": "public_domain",
+  "rights_source": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+  "credit": "U.S. Geological Survey",
+  "view": "beach",
+  "date": "2026-12-30",
+  "note": "USGS CoastCam, from the USGS camera list. USGS says its own data is in the US public domain. Live when checked; daylight hours only. The last picture seen was taken at dusk."
+ },
+ {
+  "name": "Isla Verde, camera 1",
+  "state": "PR",
+  "beaches": [
+   "beach_osm_w432424609"
+  ],
+  "url": "https://apps.usgs.gov/hivis/camera/PR_Isla_Verde_Camera_1",
+  "still_url": "https://usgs-nims-images.s3.amazonaws.com/720/PR_Isla_Verde_Camera_1/PR_Isla_Verde_Camera_1_newest.jpg",
+  "latitude": 18.44382,
+  "longitude": -66.01224,
+  "rights": "public_domain",
+  "rights_source": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+  "credit": "U.S. Geological Survey",
+  "view": "beach",
+  "date": "2026-12-30",
+  "note": "USGS CoastCam, from the USGS camera list. USGS says its own data is in the US public domain. Live when checked; daylight hours only."
+ },
+ {
+  "name": "Isla Verde, camera 2",
+  "state": "PR",
+  "beaches": [
+   "beach_osm_w432424609"
+  ],
+  "url": "https://apps.usgs.gov/hivis/camera/PR_Isla_Verde_Camera_2",
+  "still_url": "https://usgs-nims-images.s3.amazonaws.com/720/PR_Isla_Verde_Camera_2/PR_Isla_Verde_Camera_2_newest.jpg",
+  "latitude": 18.44382,
+  "longitude": -66.01224,
+  "rights": "public_domain",
+  "rights_source": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+  "credit": "U.S. Geological Survey",
+  "view": "beach",
+  "date": "2026-12-30",
+  "note": "USGS CoastCam, from the USGS camera list. USGS says its own data is in the US public domain. Live when checked; daylight hours only."
  }
 ]

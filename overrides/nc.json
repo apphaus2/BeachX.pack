@@ -1,0 +1,22 @@
+{
+ "beach_osm_r14313285": {
+  "name": "Wrightsville Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in the town of this name",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w134226479": {
+  "name": "Carolina Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in the town of this name",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w1088053776": {
+  "name": "North Topsail Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in the town of this name",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w1058034033": {
+  "name": "Atlantic Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in the town of this name",
+  "date": "2026-12-30"
+ }
+}

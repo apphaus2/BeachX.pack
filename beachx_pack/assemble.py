@@ -46,7 +46,8 @@ def _geometry(raw_dir: Path, run_date: str, ran: set, cached: dict, light: bool,
     pulled = {t["tile"]["id"] for t in tiles}
     old = {rid: e["geometry"] for rid, e in cached.items() if e.get("geometry")}
     water = tilefiles.load_tiles(raw_dir, "osm_water")
-    fresh, report = normalize.geometry_blocks(tiles, old, light, water, overrides)
+    fresh, report = normalize.geometry_blocks(tiles, old, light, water, overrides,
+                                              MODULES["tides"].distance_km(raw_dir))
     geo = {rid: {**blk, "pulled_at": run_date} for rid, blk in fresh.items()}
     for rid, blk in fresh.items():
         stats["geometry_unchanged" if old.get(rid, {}).get("hash") == blk["hash"]
@@ -233,10 +234,12 @@ def assemble(raw_dir: Path, run_date: str, cached: dict[str, dict], *, light: bo
     report.update({f"cells_{names[k]}": v for k, v in stats_cells.items()})
     extras = {"boundaries": boundaries, "grids": grids, "nearby": nearby_lists, **tables,
               "statuses": statuses, "ran": ran,
-              "overrides": {"applied": sum(1 for r in records if r.get("override")),
+              "overrides": {"applied": sum(1 for r in records if r.get("override")) + report["dropped"],
                             "unmatched": sorted((set(overrides or {}) | {b for c in added_cameras or []
                                                                          for b in c["beaches"]})
-                                                - {r["id"] for r in records})}}
+                                                - {r["id"] for r in records}
+                                                - {i for i, o in (overrides or {}).items()
+                                                   if o.get("drop")})}}
     return records, extras, dict(stats), dict(report)
 
 

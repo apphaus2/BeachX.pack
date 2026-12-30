@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="932" height="1125" viewBox="0 0 932 1125" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13">
+<title>New Mexico (NM) beach coverage</title>
+<defs>
+<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#e2e2e2"/><path d="M0 0V6" stroke="#a6a6a6" stroke-width="1.6"/></pattern>
+<clipPath id="mapclip"><rect x="16" y="40" width="798.2" height="900"/></clipPath>
+<path id="outline" fill-rule="evenodd" d="M785.3 766.7 785.3 817.2 341.1 817.2 338.4 820.2 339.6 821.6 340.9 821.6 340.2 824.1 341.6 823.9 341.6 824.6 340.4 825.5 340.6 827.1 339.7 828.4 341.8 829.3 337.7 832.6 339.7 834.8 338.9 837.5 341.5 840.5 343.2 840.8 343 843.7 344.7 844 346.2 845.9 347.6 845.5 350 846.4 352.4 849 352.4 849.9 142.3 849.9 142.3 918 37.1 918.1 37.7 62 308.6 61.9 309.6 63 539.7 63 793.1 61.9 793.1 137.3 788.2 137.4 787.9 514.6 785.3 666.2 785.3 766.7Z"/>
+</defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16" y="26" font-size="18" font-weight="600" fill="#1f2328">New Mexico (NM) beach coverage</text>
+<rect x="16" y="40" width="798.2" height="900" fill="#eaf2f8" stroke="#c9d6e0"/>
+<g clip-path="url(#mapclip)">
+<use id="land" xlink:href="#outline" fill="#fdfcf6" stroke="none"/>
+<g id="tiles-pulled" fill="none" stroke="#4f83b3" stroke-width="0.8" stroke-opacity="0.7">
+<rect x="33.3" y="817.3" width="135.1" height="105.4"><title>NM_30N_110W (pulled)</title></rect>
+<rect x="168.4" y="817.3" width="250" height="105.4"><title>NM_30N_108W (pulled)</title></rect>
+<rect x="418.4" y="817.3" width="250" height="105.4"><title>NM_30N_106W (pulled)</title></rect>
+<rect x="668.4" y="817.3" width="128.5" height="105.4"><title>NM_30N_104W (pulled)</title></rect>
+<rect x="33.3" y="515.1" width="135.1" height="302.2"><title>NM_32N_110W (pulled)</title></rect>
+<rect x="168.4" y="515.1" width="250" height="302.2"><title>NM_32N_108W (pulled)</title></rect>
+<rect x="418.4" y="515.1" width="250" height="302.2"><title>NM_32N_106W (pulled)</title></rect>
+<rect x="668.4" y="515.1" width="128.5" height="302.2"><title>NM_32N_104W (pulled)</title></rect>
+<rect x="33.3" y="213" width="135.1" height="302.2"><title>NM_34N_110W (pulled)</title></rect>
+<rect x="168.4" y="213" width="250" height="302.2"><title>NM_34N_108W (pulled)</title></rect>
+<rect x="418.4" y="213" width="250" height="302.2"><title>NM_34N_106W (pulled)</title></rect>
+<rect x="668.4" y="213" width="128.5" height="302.2"><title>NM_34N_104W (pulled)</title></rect>
+<rect x="33.3" y="57.3" width="135.1" height="155.6"><title>NM_36N_110W (pulled)</title></rect>
+<rect x="168.4" y="57.3" width="250" height="155.6"><title>NM_36N_108W (pulled)</title></rect>
+<rect x="418.4" y="57.3" width="250" height="155.6"><title>NM_36N_106W (pulled)</title></rect>
+<rect x="668.4" y="57.3" width="128.5" height="155.6"><title>NM_36N_104W (pulled)</title></rect>
+</g>
+<g id="tiles-missing" fill="url(#hatch)" fill-opacity="0.75" stroke="#7d7d7d" stroke-width="1" stroke-dasharray="5 3">
+</g>
+<use xlink:href="#outline" fill="none" stroke="#5a5a5a" stroke-width="0.8" stroke-linejoin="round"/>
+<g id="beaches">
+<g class="minor" fill="#fa9fb5" stroke="#ae017e" stroke-width="0.5">
+<circle cx="268" cy="638.5" r="1.9"/>
+<circle cx="267.8" cy="635.2" r="1.9"/>
+<circle cx="268.1" cy="639.1" r="1.9"/>
+<circle cx="267.7" cy="632.7" r="1.9"/>
+<circle cx="271.4" cy="631.4" r="1.9"/>
+<circle cx="269.5" cy="631.1" r="1.9"/>
+<circle cx="773.6" cy="705" r="1.9"/>
+<circle cx="772.6" cy="704" r="1.9"/>
+<circle cx="627" cy="618.2" r="1.9"/>
+<circle cx="269.5" cy="637.3" r="1.9"/>
+</g>
+<g class="secondary" fill="#dd3497" stroke="#ffffff" stroke-width="0.5">
+<circle cx="268.3" cy="636.7" r="2.8"/>
+<circle cx="268.7" cy="637.6" r="2.8"/>
+<circle cx="156" cy="91.6" r="2.8"/>
+</g>
+</g>
+</g>
+<g id="summary" fill="#1f2328">
+<text x="16" y="966">Run date 2026-12-30   pack_hash 1050f4aa203a</text>
+<text x="16" y="985">Beaches 13: primary 0, secondary 3, minor 10</text>
+<text x="16" y="1004">Water: sea 0, lake 13, river 0, none 0</text>
+<text x="16" y="1023">With grid 13 (without 0),  terrain heights 13,  tide station 0</text>
+<text x="16" y="1042">Tiles pulled 16 of 16 (0 coastal, 16 inland; raw 2026-12)</text>
+<text x="16" y="1061">Sources skipped or with errors: none</text>
+<text x="16" y="1080">outline: US Census TIGER/Line 2024</text>
+</g>
+<g id="legend" fill="#1f2328">
+<circle cx="734" cy="961" r="4" fill="#7a0177" stroke="#7a0177" stroke-width="0.5"/>
+<text x="750" y="965.5">primary</text>
+<circle cx="734" cy="980" r="2.8" fill="#dd3497" stroke="#dd3497" stroke-width="0.5"/>
+<text x="750" y="984.5">secondary</text>
+<circle cx="734" cy="999" r="1.9" fill="#fa9fb5" stroke="#ae017e" stroke-width="0.5"/>
+<text x="750" y="1003.5">minor</text>
+<circle cx="734" cy="1018" r="2.8" fill="none" stroke="#6e6e6e" stroke-width="1.1"/>
+<text x="750" y="1022.5">no grid (any tier)</text>
+<rect x="727" y="1031" width="14" height="12" fill="none" stroke="#4f83b3" stroke-opacity="0.7"/>
+<text x="750" y="1041.5">tile pulled</text>
+<rect x="727" y="1050" width="14" height="12" fill="url(#hatch)" stroke="#7d7d7d" stroke-dasharray="5 3"/>
+<text x="750" y="1060.5">tile not yet pulled</text>
+<rect x="727" y="1069" width="14" height="12" fill="#fdfcf6" stroke="#5a5a5a" stroke-width="0.8"/>
+<text x="750" y="1079.5">state outline</text>
+</g>
+<text x="916" y="1119" font-size="10" fill="#57606a" text-anchor="end">Beaches © OpenStreetMap contributors (ODbL); outline US Census TIGER/Line</text>
+</svg>

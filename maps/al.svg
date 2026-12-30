@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="932" height="1125" viewBox="0 0 932 1125" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13">
+<title>Alabama (AL) beach coverage</title>
+<defs>
+<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#e2e2e2"/><path d="M0 0V6" stroke="#a6a6a6" stroke-width="1.6"/></pattern>
+<clipPath id="mapclip"><rect x="16" y="40" width="574.5" height="900"/></clipPath>
+<path id="outline" fill-rule="evenodd" d="M533.3 633 534.6 638.3 533.4 641.1 533.6 644.9 538.5 651 540.5 652 539.4 654.8 543.6 658 543.6 666.7 546.1 672 545 674.6 545.5 676 541.6 684.7 542.4 691.4 540.9 692.4 540.7 696.9 538.5 703.1 538.6 704.6 539.4 705 538.9 708 539.8 710.1 538.9 715.2 537.6 717 535.2 718.3 535.5 721.4 537.8 727.4 537.6 729.9 536.3 731.4 536.2 734.3 537.6 735.4 537.3 738 540.8 739.5 542.7 742 544.1 745.8 546.9 748 548.3 752.2 547.9 753.9 550.9 759 550.8 761.4 552.3 764.6 551.8 766.9 404.3 768.3 327 768.2 250 767.1 167.3 767.5 168.7 773.1 168.4 775.2 161.9 790.7 164.8 796.2 166.4 796.7 167.1 798.6 170.1 800.3 175.2 805.8 177.5 812.6 180.3 814 181.6 816 184.7 816.8 186.6 819.7 188.1 820.4 189.4 820 193.9 823.5 195.7 824.1 196.2 827.2 197.2 827.7 197.5 829.3 197.5 834.8 196.9 836.4 195.6 837.2 195.5 840.2 194 842.6 194.1 844 191.5 846.2 190.6 848.3 190.9 849.6 190.2 849.4 189.6 850.2 190.1 852.4 189.2 852.4 192.1 855.2 192.5 856.9 191.7 857.1 191.4 858.4 193 861 196.7 863.5 201 864.3 201.6 865.4 201.2 866.9 196.3 870.7 192.3 871.4 190.7 874 191 875.9 189.1 878.3 189.1 882.1 187.7 883.9 181.5 885.3 181 887.9 181.9 889 184.3 889.2 189.3 888.1 188.9 890 179.2 892.9 179.2 902.5 160 907.8 136.4 911.6 109.7 911.5 107.3 912.3 104.8 915.5 101 917.4 96.8 916.9 92.5 913.6 88.8 912.6 83.8 907.6 63 911.5 59.7 911.1 56.3 909.4 54.6 912.1 50.9 914.9 37.8 609.9 71.8 275.7 93.3 82.9 88.3 80.7 85.3 78.1 82.3 71.6 78.5 65.7 77.8 62.6 193.9 63.5 276.4 65.4 462.5 66.7 469 107.9 488.6 217.8 524.9 439.9 525.9 441.2 528.1 440.7 529 441.8 529.4 443.5 527.2 445.7 527.3 448.6 529.7 451.7 531.1 452.1 531.5 453.3 534.1 455.2 531.9 455.7 531 457.7 532.5 460.4 535.4 462 534 465.4 534.8 469.6 535.5 471.2 538.3 473.6 539.1 475.7 536.7 477.7 536.7 478.6 537.3 479.7 539.9 479.5 538.7 481.4 540 483 542.2 489.4 546.9 493.9 547.5 495.6 549.1 495.9 549.9 498.5 551.1 499.2 552.7 503.1 552.9 511.6 556.3 513.4 557.6 516.7 555.2 518.8 555 519.9 556.8 522.5 554.7 522.4 553.9 523.6 554.2 524.4 556.3 525 554.3 525.8 554.6 527.6 551.5 530.6 551.2 533.8 561.9 538.7 568.7 545.6 566.8 545.9 565.9 547.5 563.4 547.3 563.5 548.3 565.1 548.5 562.8 552.6 556.1 553 555.1 554.8 557.4 555.5 557.5 556.9 550.5 559.6 545.4 566 543 567.9 545.5 576.2 543.9 578.2 543.5 583 544.3 584.6 543.7 586 544.9 587.5 544.2 587.6 544 589.4 542.2 592.1 542.1 597 539.3 598.5 540.5 601.8 535.4 606.8 536.2 607.9 535.6 609.8 532.3 610.2 533.2 612.8 531.3 616.3 531.8 618.4 531.2 619.5 532.6 621.7 532.6 627.3 531.2 629.6 533.6 632 533.3 633Z"/>
+</defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16" y="26" font-size="18" font-weight="600" fill="#1f2328">Alabama (AL) beach coverage</text>
+<rect x="16" y="40" width="574.5" height="900" fill="#eaf2f8" stroke="#c9d6e0"/>
+<g clip-path="url(#mapclip)">
+<use id="land" xlink:href="#outline" fill="#fdfcf6" stroke="none"/>
+<g id="tiles-pulled" fill="none" stroke="#4f83b3" stroke-width="0.8" stroke-opacity="0.7">
+<rect x="33.3" y="591.3" width="74.5" height="331.4"><title>AL_30N_90W (pulled)</title></rect>
+<rect x="107.8" y="591.3" width="296.2" height="331.4"><title>AL_30N_88W (pulled)</title></rect>
+<rect x="404.1" y="591.3" width="169.1" height="331.4"><title>AL_30N_86W (pulled)</title></rect>
+<rect x="33.3" y="239.8" width="74.5" height="351.5"><title>AL_32N_90W (pulled)</title></rect>
+<rect x="107.8" y="239.8" width="296.2" height="351.5"><title>AL_32N_88W (pulled)</title></rect>
+<rect x="404.1" y="239.8" width="169.1" height="351.5"><title>AL_32N_86W (pulled)</title></rect>
+<rect x="33.3" y="57.3" width="74.5" height="182.4"><title>AL_34N_90W (pulled)</title></rect>
+<rect x="107.8" y="57.3" width="296.2" height="182.4"><title>AL_34N_88W (pulled)</title></rect>
+<rect x="404.1" y="57.3" width="169.1" height="182.4"><title>AL_34N_86W (pulled)</title></rect>
+</g>
+<g id="tiles-missing" fill="url(#hatch)" fill-opacity="0.75" stroke="#7d7d7d" stroke-width="1" stroke-dasharray="5 3">
+</g>
+<use xlink:href="#outline" fill="none" stroke="#5a5a5a" stroke-width="0.8" stroke-linejoin="round"/>
+<g id="beaches">
+<g class="minor nogrid" fill="none" stroke="#6e6e6e" stroke-width="1.1">
+<circle cx="91" cy="899.9" r="1.9"/>
+<circle cx="173.5" cy="895.4" r="1.9"/>
+<circle cx="173.3" cy="895.4" r="1.9"/>
+</g>
+<g class="minor" fill="#fa9fb5" stroke="#ae017e" stroke-width="0.5">
+<circle cx="174.1" cy="891.4" r="1.9"/>
+<circle cx="92.8" cy="804.5" r="1.9"/>
+<circle cx="68.5" cy="901" r="1.9"/>
+<circle cx="88.2" cy="900.1" r="1.9"/>
+<circle cx="89.9" cy="899.5" r="1.9"/>
+<circle cx="91.8" cy="900.3" r="1.9"/>
+<circle cx="142" cy="901.4" r="1.9"/>
+<circle cx="158.9" cy="898.5" r="1.9"/>
+<circle cx="105.8" cy="903" r="1.9"/>
+<circle cx="104.6" cy="902.3" r="1.9"/>
+<circle cx="127" cy="902.6" r="1.9"/>
+<circle cx="116.9" cy="902.6" r="1.9"/>
+<circle cx="132.7" cy="902.5" r="1.9"/>
+<circle cx="119.7" cy="832.9" r="1.9"/>
+<circle cx="120" cy="852.2" r="1.9"/>
+<circle cx="120.7" cy="851" r="1.9"/>
+<circle cx="121.2" cy="850" r="1.9"/>
+<circle cx="117.6" cy="858" r="1.9"/>
+<circle cx="118.6" cy="858.8" r="1.9"/>
+<circle cx="121.2" cy="856.8" r="1.9"/>
+<circle cx="177.9" cy="893.9" r="1.9"/>
+<circle cx="90.8" cy="897.1" r="1.9"/>
+<circle cx="231.7" cy="767" r="1.9"/>
+<circle cx="537.7" cy="656.7" r="1.9"/>
+<circle cx="537.5" cy="655.9" r="1.9"/>
+<circle cx="345.3" cy="309.4" r="1.9"/>
+<circle cx="323.5" cy="132.2" r="1.9"/>
+<circle cx="220.5" cy="469.8" r="1.9"/>
+<circle cx="190.1" cy="435.7" r="1.9"/>
+<circle cx="255.7" cy="382.9" r="1.9"/>
+<circle cx="354.9" cy="512.7" r="1.9"/>
+<circle cx="354.3" cy="512.4" r="1.9"/>
+<circle cx="150" cy="897.9" r="1.9"/>
+<circle cx="172.8" cy="889.3" r="1.9"/>
+<circle cx="173" cy="889.6" r="1.9"/>
+<circle cx="173.9" cy="891.5" r="1.9"/>
+<circle cx="173.7" cy="891.5" r="1.9"/>
+<circle cx="173.1" cy="891.6" r="1.9"/>
+<circle cx="173.2" cy="891.6" r="1.9"/>
+<circle cx="191.9" cy="370.6" r="1.9"/>
+<circle cx="356.4" cy="333.9" r="1.9"/>
+<circle cx="364.3" cy="319.5" r="1.9"/>
+<circle cx="360.3" cy="335.4" r="1.9"/>
+<circle cx="360.4" cy="335.6" r="1.9"/>
+<circle cx="361.4" cy="335.6" r="1.9"/>
+<circle cx="365" cy="338.1" r="1.9"/>
+<circle cx="175.2" cy="894.5" r="1.9"/>
+<circle cx="155.5" cy="362.8" r="1.9"/>
+<circle cx="155.5" cy="362.9" r="1.9"/>
+<circle cx="145.3" cy="892" r="1.9"/>
+<circle cx="430.6" cy="461.5" r="1.9"/>
+<circle cx="172.9" cy="353.8" r="1.9"/>
+<circle cx="159.4" cy="181.1" r="1.9"/>
+<circle cx="399.3" cy="530.2" r="1.9"/>
+<circle cx="119.2" cy="801.9" r="1.9"/>
+<circle cx="105" cy="805.1" r="1.9"/>
+<circle cx="265.2" cy="139.5" r="1.9"/>
+<circle cx="207.4" cy="98.9" r="1.9"/>
+<circle cx="117.4" cy="857.6" r="1.9"/>
+<circle cx="117.3" cy="857.7" r="1.9"/>
+<circle cx="117.6" cy="857.3" r="1.9"/>
+<circle cx="118.1" cy="856.6" r="1.9"/>
+<circle cx="117.5" cy="857.4" r="1.9"/>
+<circle cx="321.4" cy="138.2" r="1.9"/>
+<circle cx="430.5" cy="332.2" r="1.9"/>
+<circle cx="120.9" cy="850.5" r="1.9"/>
+<circle cx="373.4" cy="169.1" r="1.9"/>
+<circle cx="279.2" cy="363.3" r="1.9"/>
+<circle cx="291.9" cy="358" r="1.9"/>
+<circle cx="193.6" cy="367.5" r="1.9"/>
+<circle cx="356.1" cy="179.3" r="1.9"/>
+<circle cx="122.6" cy="149.6" r="1.9"/>
+<circle cx="121.6" cy="149.3" r="1.9"/>
+<circle cx="394.5" cy="277.4" r="1.9"/>
+<circle cx="394.6" cy="277.6" r="1.9"/>
+<circle cx="112.7" cy="172.1" r="1.9"/>
+<circle cx="415.1" cy="440.7" r="1.9"/>
+<circle cx="171.4" cy="888.3" r="1.9"/>
+<circle cx="261.9" cy="225.1" r="1.9"/>
+<circle cx="311.7" cy="343.7" r="1.9"/>
+<circle cx="289.3" cy="356.2" r="1.9"/>
+<circle cx="300.5" cy="349.8" r="1.9"/>
+<circle cx="195.7" cy="824.3" r="1.9"/>
+</g>
+<g class="secondary nogrid" fill="none" stroke="#6e6e6e" stroke-width="1.1">
+<circle cx="193.6" cy="367.6" r="2.8"/>
+<circle cx="89.5" cy="899.4" r="2.8"/>
+<circle cx="147.7" cy="900.3" r="2.8"/>
+<circle cx="356.8" cy="337.4" r="2.8"/>
+<circle cx="150.3" cy="900" r="2.8"/>
+<circle cx="152.2" cy="899.6" r="2.8"/>
+<circle cx="153.3" cy="899.4" r="2.8"/>
+<circle cx="153.8" cy="899.3" r="2.8"/>
+<circle cx="154.2" cy="899.3" r="2.8"/>
+<circle cx="175.1" cy="893.7" r="2.8"/>
+</g>
+<g class="secondary" fill="#dd3497" stroke="#ffffff" stroke-width="0.5">
+<circle cx="95.4" cy="899.6" r="2.8"/>
+<circle cx="218" cy="582.4" r="2.8"/>
+<circle cx="537.7" cy="654.1" r="2.8"/>
+<circle cx="296.5" cy="138.7" r="2.8"/>
+<circle cx="232.8" cy="116.9" r="2.8"/>
+</g>
+<g class="primary nogrid" fill="none" stroke="#6e6e6e" stroke-width="1.1">
+<circle cx="175.7" cy="894.2" r="4"><title>Shell Beach</title></circle>
+<circle cx="174.5" cy="894.2" r="4"><title>Alabama Point Beach</title></circle>
+</g>
+<g class="primary" fill="#7a0177" stroke="#ffffff" stroke-width="0.5">
+<circle cx="321" cy="138.5" r="4"><title>Ditto Landing</title></circle>
+<circle cx="151.5" cy="899.8" r="4"><title>Gulf Shores Public Beach</title></circle>
+<circle cx="167.5" cy="896.1" r="4"><title>Orange Beach</title></circle>
+</g>
+</g>
+</g>
+<g id="summary" fill="#1f2328">
+<text x="16" y="966">Run date 2026-12-30   pack_hash b797497e490c</text>
+<text x="16" y="985">Beaches 106: primary 5, secondary 15, minor 86</text>
+<text x="16" y="1004">Water: sea 39, lake 33, river 19, none 15</text>
+<text x="16" y="1023">With grid 91 (without 15),  terrain heights 91,  tide station 52</text>
+<text x="16" y="1042">Tiles pulled 9 of 9 (0 coastal, 9 inland; raw 2026-12)</text>
+<text x="16" y="1061">Sources skipped or with errors: none</text>
+<text x="16" y="1080">outline: US Census TIGER/Line 2024</text>
+</g>
+<g id="legend" fill="#1f2328">
+<circle cx="734" cy="961" r="4" fill="#7a0177" stroke="#7a0177" stroke-width="0.5"/>
+<text x="750" y="965.5">primary</text>
+<circle cx="734" cy="980" r="2.8" fill="#dd3497" stroke="#dd3497" stroke-width="0.5"/>
+<text x="750" y="984.5">secondary</text>
+<circle cx="734" cy="999" r="1.9" fill="#fa9fb5" stroke="#ae017e" stroke-width="0.5"/>
+<text x="750" y="1003.5">minor</text>
+<circle cx="734" cy="1018" r="2.8" fill="none" stroke="#6e6e6e" stroke-width="1.1"/>
+<text x="750" y="1022.5">no grid (any tier)</text>
+<rect x="727" y="1031" width="14" height="12" fill="none" stroke="#4f83b3" stroke-opacity="0.7"/>
+<text x="750" y="1041.5">tile pulled</text>
+<rect x="727" y="1050" width="14" height="12" fill="url(#hatch)" stroke="#7d7d7d" stroke-dasharray="5 3"/>
+<text x="750" y="1060.5">tile not yet pulled</text>
+<rect x="727" y="1069" width="14" height="12" fill="#fdfcf6" stroke="#5a5a5a" stroke-width="0.8"/>
+<text x="750" y="1079.5">state outline</text>
+</g>
+<text x="916" y="1119" font-size="10" fill="#57606a" text-anchor="end">Beaches © OpenStreetMap contributors (ODbL); outline US Census TIGER/Line</text>
+</svg>

@@ -1,7 +1,167 @@
 {
+  "beach_osm_n12850020855": {
+    "reject": [
+      "File:I-84 Sandy River Bridge, eastbound (Troutdale, OR).jpg",
+      "File:Sandy River in May - Flickr - LukeDetwiler.jpg"
+    ]
+  },
   "beach_osm_n13606879032": {
     "reject": [
       "File:Makapu'u Beach, HI, USA - panoramio (2).jpg"
+    ]
+  },
+  "beach_osm_n3290837340": {
+    "reject": [
+      "File:Bay Lake, FL, USA - panoramio (7).jpg",
+      "File:The Haunted Mansion (Magic Kingdom, Walt Disney World).jpg",
+      "File:Fantasyland Bavarian architecture.jpg",
+      "File:The Haunted Mansion.jpg",
+      "File:Disney Liberty Bell.jpg",
+      "File:Big Thunder Mountain Railroad 2.jpg",
+      "File:Main Street Electrical Parade (14263382175).jpg",
+      "File:Main Street Electrical Parade (14076743879).jpg",
+      "File:Main Street Electrical Parade (14261265622).jpg",
+      "File:Main Street Electrical Parade (14076769568).jpg",
+      "File:Hall of Presidents on Election Day (30746041292).jpg",
+      "File:Hall of Presidents on Election Day (30230222304).jpg",
+      "File:Barco a vapor - panoramio.jpg",
+      "File:Tangled area - panoramio.jpg",
+      "File:Fort Sam Clemens - panoramio.jpg",
+      "File:Tom Sawyer Island - panoramio.jpg",
+      "File:The Haunted Mansion - panoramio.jpg",
+      "File:Splash Mountain - panoramio (1).jpg",
+      "File:-IT IS A SMALL WORLD-MAGIC KINGDOM-DISNEY - panoramio.jpg",
+      "File:The Haunted Mansion - panoramio (1).jpg",
+      "File:'Peter Pan Parade at Magic Kingdom Park - panoramio.jpg",
+      "File:-Liberty Belle - panoramio.jpg",
+      "File:-Magic Kingdom Parade - panoramio.jpg",
+      "File:Pinocho - panoramio.jpg",
+      "File:Magic Kingdom Scene - panoramio.jpg",
+      "File:The Parade Disney World - panoramio.jpg",
+      "File:Dragon Fire at Magic Kingdom - panoramio.jpg",
+      "File:Just Around the Riverbend (49560697596).jpg",
+      "File:Rivers of America (49560935752).jpg",
+      "File:Haunted Mansion (49560205773).jpg",
+      "File:Hall of Presidents (49560204298).jpg",
+      "File:Liberty Belle (49560206023).jpg",
+      "File:Liberty Belle Nameplate and Bell.jpg",
+      "File:Big Thunder Mountain (49560215313).jpg",
+      "File:Mickey's Manhole Cover.jpg",
+      "File:Sweet Leota Disney World.jpg",
+      "File:Ariel, The Little Mermaid, in the Dreams Come True Parade at Magic Kingdom.jpg",
+      "File:Tiana's Bayou Adventure (Magic Kingdom) 1.jpg",
+      "File:Tiana's Bayou Adventure The Magic Kingdom - 54164491348.jpg",
+      "File:Tiana's Bayou Adventure The Magic Kingdom 54164522834.jpg",
+      "File:Big Thunder Mountain Lightning Lane.jpg"
+    ]
+  },
+  "beach_osm_n356559406": {
+    "reject": [
+      "File:Cinnamon Bay Plantation ruins.JPG",
+      "File:Danish-Warehouse-Ruins Saint-John-VI 2022-04-22 A.jpg"
+    ],
+    "use": "File:Cinnamon and Whistling Cays from Cinnamon, 2011.jpg"
+  },
+  "beach_osm_n356559496": {
+    "use": "File:Saphire Beach - panoramio.jpg"
+  },
+  "beach_osm_n356559564": {
+    "reject": [
+      "File:Trunk Bay in Virgin Islands National Park. The islands to the left are the British Virgin Islands, only a hop skip and a jump away - panoramio.jpg"
+    ]
+  },
+  "beach_osm_n356559588": {
+    "reject": [
+      "File:This photo was not staged, this is literally stuff that happens when you chill with iguanas at the beach - panoramio.jpg"
+    ]
+  },
+  "beach_osm_n357303440": {
+    "reject": [
+      "File:Kelp at Lone Ranch Beach (Oregon) 01.jpg",
+      "File:Kelp at Lone Ranch Beach (Oregon) 02.jpg"
+    ]
+  },
+  "beach_osm_n357552522": {
+    "reject": [
+      "File:Vault Toilet at Sportsman's Beach Upper Campground (54457557492).jpg"
+    ]
+  },
+  "beach_osm_n357567020": {
+    "reject": [
+      "File:Jones Beach East Bathhouse 2021a.jpg"
+    ],
+    "use": "File:Jones Beach Autumn '07.jpg"
+  },
+  "beach_osm_n357732503": {
+    "reject": [
+      "File:Kimbles Beach, New Jersey (during restoration) (13468649714).jpg"
+    ]
+  },
+  "beach_osm_n357748456": {
+    "reject": [
+      "File:The Henry Hudson Bridge marks the northern tip of Manhatten Island. Viewed from the west Hudson shoreline in The Pallisades Interstate Park. August 2008 - panoramio.jpg"
+    ]
+  },
+  "beach_osm_n358273376": {
+    "reject": [
+      "File:Famous Kelly's Roast Beef on Revere Beach - panoramio.jpg",
+      "File:Figaro's Revere Beach (19166803333).jpg",
+      "File:Kell's Kreme at Night (19787677965).jpg",
+      "File:Eastern Route from Oak Island, April 2012.jpg",
+      "File:Train at Oak Island grade crossing, April 2012.jpg",
+      "File:MBTA route 411 bus on Oak Island Street, February 2021.jpg",
+      "File:MBTA route 411 bus at Revere Beach, February 2021.jpg",
+      "File:Newburyport-bound train passing through Oak Island, June 2022.jpg"
+    ]
+  },
+  "beach_osm_n358275170": {
+    "reject": [
+      "File:Crowded Skaket Beach, Orleans, 2007.jpg"
+    ]
+  },
+  "beach_osm_n358276387": {
+    "reject": [
+      "File:Bourne Fire Department Station 2, Monument Beach MA.jpg"
+    ]
+  },
+  "beach_osm_n358276710": {
+    "reject": [
+      "File:Nauset Light from Beach (2061941550).jpg"
+    ]
+  },
+  "beach_osm_n358282007": {
+    "reject": [
+      "File:Fort Sewall 1742 Marblehead ,July 2010 - panoramio.jpg",
+      "File:Fort Sewall Tercentenary Marker.jpg",
+      "File:Elbridge Gerry House.jpg",
+      "File:Fort Sewall Stockade.jpg",
+      "File:Marblehead Light (Chandler Hovey Park).jpg",
+      "File:Land Rover Series II in Marblehead.jpg",
+      "File:Redd's Pond small boat race July 5, 2008 - panoramio.jpg",
+      "File:Two Boats Redd's Pond July 5,2008 - panoramio.jpg",
+      "File:Marblehead,MA The Harbor - panoramio.jpg",
+      "File:View at Fort Sewall low tide - panoramio.jpg",
+      "File:Fort Sewall Marblehead,MA - panoramio.jpg",
+      "File:Small boats at Fort Sewall cove - panoramio.jpg",
+      "File:Schooner at Marblehead - panoramio.jpg",
+      "File:View of Harbor from Fort Sewall at Marblehead - panoramio.jpg",
+      "File:Fishermen gear, Marblehead winter - panoramio.jpg",
+      "File:Marblehead - At Front street, winter - panoramio.jpg",
+      "File:Hood yard,Marblehead winter - panoramio.jpg",
+      "File:Redd's Pond skating .Marblehead winter - panoramio.jpg",
+      "File:Redd's Pond Marblehead winter - panoramio.jpg",
+      "File:Old Burial Hill, Marblehead, Massachusetts 5016995 5016995-R3-015-6.jpg",
+      "File:Model Yacht Racing on Redd's Pond.jpg",
+      "File:Dorys at Redds Pond Boat Works 7.5.2011 - panoramio.jpg",
+      "File:Historic Site. Home of Brigadier General John Glover-Marblehead Dec.25,1776 - panoramio.jpg",
+      "File:View of Habor from \"OLD BURIAL HILL\" July of 2010 - panoramio.jpg",
+      "File:Mass Bay Colony ,July 2010 - panoramio.jpg",
+      "File:Fort Sewall, 7.6.2010 - panoramio.jpg",
+      "File:A good selection for breakfast at the Harbor Inn, Marblehead, MA (43127873634).jpg",
+      "File:Coffee and Tea - Breakfast at the Harbor Inn, Marblehead, MA (43127874014).jpg",
+      "File:Sausage, red pepper and mozzarella frittata - Breakfast at the Harbor Inn, Marblehead, MA (42941854115).jpg",
+      "File:Extra treats as it is Sunday - Breakfast at the Harbor Light Inn, Marblehead (43860881431).jpg",
+      "File:Smoked Salmon with capers and onions - Breakfast at the Harbor Light Inn, Marblehead (29991312478).jpg"
     ]
   },
   "beach_osm_n358821883": {
@@ -15,9 +175,43 @@
       "File:Sanderling, Calidris alba, in non-breeding plumage, Monterrey Bay area, USA (30915615555).jpg"
     ]
   },
+  "beach_osm_n4332804123": {
+    "reject": [
+      "File:Strand (32935129845).jpg",
+      "File:Shell ripples (32935128515).jpg"
+    ]
+  },
   "beach_osm_n4505489419": {
     "reject": [
       "File:At the Beach - panoramio.jpg"
+    ]
+  },
+  "beach_osm_n4890069905": {
+    "reject": [
+      "File:Beach Chair Domo (3673382653).jpg",
+      "File:Beach Domo (3673382723).jpg",
+      "File:Friendly Domo (3673382229).jpg",
+      "File:TV Domo (3674191966).jpg",
+      "File:Bedtime Domo (3674192042).jpg",
+      "File:La Playa Domo (3673382971).jpg"
+    ]
+  },
+  "beach_osm_n4890069921": {
+    "reject": [
+      "File:Beach Chair Domo (3673382653).jpg",
+      "File:Beach Domo (3673382723).jpg",
+      "File:La Playa Domo (3673382971).jpg"
+    ]
+  },
+  "beach_osm_n5732982601": {
+    "reject": [
+      "File:Lake Cochichewick gate structure (1), November 2026.jpg",
+      "File:Lake Cochichewick gate structure (2), November 2026.jpg",
+      "File:Essex Railroad arch over Hatch Trail (1), November 2026.jpg",
+      "File:Essex Railroad arch over Hatch Trail (2), November 2026.jpg",
+      "File:Essex Railroad embankment in Weir Hill Reservation (1), November 2026.jpg",
+      "File:Essex Railroad embankment in Weir Hill Reservation (2), November 2026.jpg",
+      "File:Stevens Pond, North Andover, November 2026.jpg"
     ]
   },
   "beach_osm_n6301747798": {
@@ -25,9 +219,139 @@
       "File:North Shore MARKETPLACE - panoramio.jpg"
     ]
   },
+  "beach_osm_n6625010481": {
+    "reject": [
+      "File:Fitz's On The Lake - panoramio.jpg",
+      "File:Anchors Away - panoramio (1).jpg",
+      "File:The Bridge Motel - panoramio.jpg",
+      "File:Okee Community Center - panoramio.jpg",
+      "File:Lake Wisconsin ^ Baraboo Range - panoramio.jpg"
+    ]
+  },
+  "beach_osm_n8124833092": {
+    "reject": [
+      "File:Coast Guard Beach, Cape Cod (2061612736).jpg"
+    ]
+  },
+  "beach_osm_n9061212706": {
+    "reject": [
+      "File:Gulf Shores, Alabama, 2015 Luidia alternata.jpg"
+    ]
+  },
+  "beach_osm_n9061212708": {
+    "reject": [
+      "File:Surf Style Gulf Shores 2026.jpg"
+    ]
+  },
+  "beach_osm_n9061212709": {
+    "reject": [
+      "File:Surf Style Gulf Shores 2026.jpg"
+    ]
+  },
+  "beach_osm_n9061212710": {
+    "reject": [
+      "File:Surf Style Gulf Shores 2026.jpg"
+    ]
+  },
+  "beach_osm_n9802818845": {
+    "reject": [
+      "File:Nordic-skates-eagle-lake-alaska.jpg"
+    ]
+  },
+  "beach_osm_r10625053": {
+    "use": "File:Galveston Island Historic Pleasure Pier - Texas Gulf Coast (54182554969).jpg"
+  },
+  "beach_osm_r11639141": {
+    "reject": [
+      "File:Lake Sammamish State Park (198153621).jpeg",
+      "File:Lake Sammamish State Park (198153623).jpeg",
+      "File:2006-08-0449lake-sammamish-washington.jpg",
+      "File:Lake Sammamish State Park (198153651).jpeg",
+      "File:Lake Sammamish State Park (198153653).jpeg",
+      "File:Lake Sammamish State Park (198153709).jpeg",
+      "File:Lake Sammamish State Park (198153715).jpeg",
+      "File:Lake Sammamish State Park (198153695).jpeg"
+    ]
+  },
+  "beach_osm_r11889951": {
+    "use": "File:Beach at Virginia Beach Oceanfront - Ocean.jpg"
+  },
+  "beach_osm_r12022374": {
+    "reject": [
+      "File:New Shoreham sunset. (Unsplash).jpg"
+    ]
+  },
+  "beach_osm_r12022444": {
+    "reject": [
+      "File:New Shoreham sunset. (Unsplash).jpg"
+    ]
+  },
+  "beach_osm_r12126809": {
+    "reject": [
+      "File:Snow at Yaquina Head on the Oregon Coast (46350161904).jpg"
+    ]
+  },
+  "beach_osm_r12897593": {
+    "use": "File:Rehoboth Beach at Delaware Avenue.JPG"
+  },
+  "beach_osm_r13097077": {
+    "reject": [
+      "File:Bay Theater - panoramio.jpg",
+      "File:Ashland County Courthouse Wisconsin August 2012.jpg",
+      "File:West Second Street Historic District.JPG",
+      "File:Ashland Band Shell - panoramio.jpg",
+      "File:Saint Andrew's Episcopal Church Ashland, WI - panoramio.jpg",
+      "File:Ashland Post Office 54806 - panoramio.jpg",
+      "File:Ashland City Hall - panoramio.jpg",
+      "File:Johnson Flower Shop, Ashland Historical Museum, Snap Fitness - panoramio.jpg",
+      "File:Second Street Historic District - panoramio.jpg",
+      "File:Presbyterian-Congregational Church - panoramio.jpg",
+      "File:Northren State Bank - panoramio.jpg",
+      "File:Bristol Block - panoramio.jpg",
+      "File:Ashland Soo Line Railroad Depot - panoramio.jpg",
+      "File:Ashland Historic District - panoramio.jpg",
+      "File:Ashland County Courthouse - panoramio (1).jpg",
+      "File:Security Savings Bank - panoramio.jpg",
+      "File:Huhn Rx Drug - panoramio.jpg",
+      "File:Calvary Tabernacle United Pentecostal Church - panoramio.jpg",
+      "File:South Shore Brewery - panoramio.jpg",
+      "File:First United Methodist Church Ashland, WI - panoramio.jpg",
+      "File:Vaughan Public Library - panoramio.jpg",
+      "File:Solstice Outdoors ^ Ashland Jewelers - panoramio.jpg",
+      "File:Bob's Factory Outlet - panoramio.jpg",
+      "File:Grubies Bar ^ Grill - panoramio.jpg",
+      "File:Buddy's Burgers - panoramio.jpg",
+      "File:The Oredock Mural - panoramio.jpg",
+      "File:The Storefront Mural - panoramio.jpg",
+      "File:Ashland County Courthouse - Wisconsin in Winter.jpg"
+    ]
+  },
+  "beach_osm_r13271301": {
+    "use": "File:Kite flying at South beach in Vero Beach, Florida (2023).jpg"
+  },
+  "beach_osm_r13407319": {
+    "reject": [
+      "File:Cape D Coast Guard (31498505827).jpg"
+    ]
+  },
+  "beach_osm_r13990706": {
+    "use": "File:Folly-Beach-from-pier-sc.jpg"
+  },
   "beach_osm_r13990709": {
     "reject": [
       "File:Beach tent at Black's Beach, La Jolla, San Diego, California 20.jpg"
+    ]
+  },
+  "beach_osm_r14956409": {
+    "reject": [
+      "File:Greater yellowlegs (12813).jpg",
+      "File:Greater yellowlegs (12986).jpg"
+    ],
+    "use": "File:Crumbling greenway Sheepshead Bay jeh.jpg"
+  },
+  "beach_osm_r15353097": {
+    "reject": [
+      "File:Short Beach Pavilion & Concession Stand; Nissequogue, NY.jpg"
     ]
   },
   "beach_osm_r1581352": {
@@ -35,15 +359,46 @@
       "File:Surf vs Coconut (8727097111).jpg"
     ]
   },
+  "beach_osm_r17775339": {
+    "reject": [
+      "File:Foster Beach, Edgewater, Chicago.jpg"
+    ]
+  },
   "beach_osm_r1825236": {
     "reject": [
       "File:Lake Tahoe, CA - Baldwin Beach Area (Eldorado Nat. Forest) - panoramio.jpg"
+    ]
+  },
+  "beach_osm_r18419001": {
+    "use": "File:Orange Beach, Alabama.jpg"
+  },
+  "beach_osm_r2018382": {
+    "reject": [
+      "File:Agent Orange Monument, Silver Lake MA.jpg",
+      "File:Kings Royal Pet Grooming, Silver Lake MA.jpg",
+      "File:Silver Lake, Silver Lake MA.jpg",
+      "File:Main Street, Silver Lake MA.jpg"
+    ]
+  },
+  "beach_osm_r21724594": {
+    "reject": [
+      "File:Axel Carion.jpg"
+    ]
+  },
+  "beach_osm_r3363092": {
+    "reject": [
+      "File:Tenean Beach November 2025 1.jpg"
     ]
   },
   "beach_osm_r5173383": {
     "reject": [
       "File:Monterey Bay Research Institute 2012-10-13 P1030632.JPG",
       "File:Vessels of the Monterey Bay Aquarium Research Institute 2012-10-13 P1030631.JPG"
+    ]
+  },
+  "beach_osm_r6363216": {
+    "reject": [
+      "File:Tidal Wave roller coaster at Jenkinson's Boardwalk.jpg"
     ]
   },
   "beach_osm_r6580306": {
@@ -97,6 +452,195 @@
       "File:Polihale Beach (327947733).jpg"
     ]
   },
+  "beach_osm_r9198655": {
+    "use": "File:2018-03-10 Rockaway Beach 02.jpg"
+  },
+  "beach_osm_w1009769127": {
+    "reject": [
+      "File:Tunnel on the East Bay Bike Path, August 2013.jpg"
+    ]
+  },
+  "beach_osm_w101123081": {
+    "use": "File:Coney Island Boardwalk (2639251995).jpg"
+  },
+  "beach_osm_w1023996238": {
+    "reject": [
+      "File:Crystal Lake Park, Newton, Massachusetts October 2026.jpg"
+    ]
+  },
+  "beach_osm_w1051308472": {
+    "reject": [
+      "File:Gov. Malloy Commemorates Imminent Completion of Silver Sands State Park Renovations (31322575847).jpg"
+    ]
+  },
+  "beach_osm_w1057432965": {
+    "reject": [
+      "File:Hurricane Sandy (Image 2 of 2) (8169511440).jpg",
+      "File:Riis Park parking trash mountain Sandy jeh.jpg",
+      "File:Profiles of patriotism- Breezy Point unites under the flag (Image 2 of 14) (8185362351).jpg",
+      "File:Hurricane Sandy relief (Image 13 of 34) (8179954532).jpg",
+      "File:Profiles of patriotism- Breezy Point unites under the flag (Image 2 of 14) (8185399126).jpg",
+      "File:Jacob Riis Park td (2018-08-12) 001.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 002.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 003.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 004.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 006.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 007.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 008.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 009.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 011.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 010.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 012.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 014.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 015.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 013.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 017 - Western Handball Courts.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 018 - Western Handball Courts.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 016 - Golf Course, Western Handball Courts.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 019 - Western Handball Courts.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 020 - Western Handball Courts.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 021 - Western Handball Courts.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 022 - Western Handball Courts.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 023 - Western Handball Courts.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 024 - Western Handball Courts.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 025 - Western Handball Courts.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 026 - Golf Course.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 027 - Golf Course.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 028 - Golf Course.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 029 - Western Handball Courts.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 030 - Western Handball Courts.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 031 - Western Handball Courts.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 033.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 032.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 034.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 035.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 036 - Golf Course.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 037 - Golf Course.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 038 - Golf Course.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 039 - Golf Course.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 042a - Central Mall.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 040 - Central Mall Buildings.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 041 - Central Mall Buildings.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 044 - Central Mall Buildings.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 043 - Central Mall Buildings, Jacob Riis Bust.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 042 - Central Mall.jpg"
+    ]
+  },
+  "beach_osm_w1057432967": {
+    "reject": [
+      "File:Hurricane Sandy (Image 2 of 2) (8169511440).jpg",
+      "File:Profiles of patriotism- Breezy Point unites under the flag (Image 2 of 14) (8185362351).jpg",
+      "File:Hurricane Sandy relief (Image 13 of 34) (8179954532).jpg",
+      "File:Profiles of patriotism- Breezy Point unites under the flag (Image 2 of 14) (8185399126).jpg",
+      "File:Bch 169th St Ft Tilden Riis Park td 27.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 001.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 002.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 003.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 004.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 006.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 007.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 008.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 009.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 011.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 010.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 012.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 014.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 015.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 013.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 017 - Western Handball Courts.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 018 - Western Handball Courts.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 016 - Golf Course, Western Handball Courts.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 019 - Western Handball Courts.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 020 - Western Handball Courts.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 021 - Western Handball Courts.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 022 - Western Handball Courts.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 023 - Western Handball Courts.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 024 - Western Handball Courts.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 025 - Western Handball Courts.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 026 - Golf Course.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 027 - Golf Course.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 028 - Golf Course.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 029 - Western Handball Courts.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 030 - Western Handball Courts.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 031 - Western Handball Courts.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 033.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 032.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 034.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 035.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 036 - Golf Course.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 037 - Golf Course.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 038 - Golf Course.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 039 - Golf Course.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 042a - Central Mall.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 040 - Central Mall Buildings.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 041 - Central Mall Buildings.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 044 - Central Mall Buildings.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 043 - Central Mall Buildings, Jacob Riis Bust.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 042 - Central Mall.jpg"
+    ]
+  },
+  "beach_osm_w1057432968": {
+    "reject": [
+      "File:Hurricane Sandy (Image 2 of 2) (8169511440).jpg",
+      "File:Profiles of patriotism- Breezy Point unites under the flag (Image 2 of 14) (8185362351).jpg",
+      "File:Hurricane Sandy relief (Image 13 of 34) (8179954532).jpg",
+      "File:Profiles of patriotism- Breezy Point unites under the flag (Image 2 of 14) (8185399126).jpg",
+      "File:Jacob Riis Park td (2018-08-12) 001.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 002.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 003.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 004.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 006.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 007.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 008.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 009.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 011.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 010.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 012.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 014.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 015.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 013.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 017 - Western Handball Courts.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 018 - Western Handball Courts.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 016 - Golf Course, Western Handball Courts.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 019 - Western Handball Courts.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 020 - Western Handball Courts.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 021 - Western Handball Courts.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 022 - Western Handball Courts.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 023 - Western Handball Courts.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 024 - Western Handball Courts.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 025 - Western Handball Courts.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 026 - Golf Course.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 027 - Golf Course.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 028 - Golf Course.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 029 - Western Handball Courts.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 030 - Western Handball Courts.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 031 - Western Handball Courts.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 033.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 032.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 034.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 035.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 036 - Golf Course.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 037 - Golf Course.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 038 - Golf Course.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 039 - Golf Course.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 042a - Central Mall.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 040 - Central Mall Buildings.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 041 - Central Mall Buildings.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 044 - Central Mall Buildings.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 043 - Central Mall Buildings, Jacob Riis Bust.jpg",
+      "File:Jacob Riis Park td (2018-08-12) 042 - Central Mall.jpg",
+      "File:Rockaway - Queens, NY (51485812744).jpg"
+    ]
+  },
+  "beach_osm_w1058034033": {
+    "use": "File:Atlantic Beach, NC (15430414128).jpg"
+  },
+  "beach_osm_w1068824213": {
+    "use": "File:Jacksonville Beach, Florida.jpg"
+  },
+  "beach_osm_w1069021520": {
+    "use": "File:VilanoBeachFL.jpg"
+  },
   "beach_osm_w1070141070": {
     "reject": [
       "File:Seascape Beach Resort California 6133028455 o.jpg"
@@ -107,15 +651,300 @@
       "File:Seascape Beach Resort California 6133028455 o.jpg"
     ]
   },
+  "beach_osm_w1088053776": {
+    "use": "File:North Topsail Beach, NC (4600325820).jpg"
+  },
+  "beach_osm_w1098207990": {
+    "reject": [
+      "File:City of Beaver Bay, Minnesota.jpg",
+      "File:Fenstad's Beaver Bay Mini Mall - Minnesota's North Shore (46195394245).jpg",
+      "File:River Reeds (2620129209).jpg",
+      "File:River Weeds (2620921080).jpg",
+      "File:Summer River Grasses (2620910418).jpg",
+      "File:Marsh Flower (2620892216).jpg",
+      "File:Eyeballed by all the eye agates (27395607964).jpg",
+      "File:Rusavskia sorediata 334645069.jpg",
+      "File:Mini Mall, Beaver Bay, Minnesota.jpg",
+      "File:Liquor sign, Beaver Bay, Minnesota.jpg",
+      "File:United States Post Office, Beaver Bay, Minnesota-01.jpg",
+      "File:Gift shop in Beaver Bay, Minnesota.jpg",
+      "File:United States Post Office, Beaver Bay, Minnesota-02.jpg",
+      "File:Mini Mall, Beaver Bay, Minnesota-02.jpg"
+    ]
+  },
+  "beach_osm_w1098400829": {
+    "reject": [
+      "File:Great Lakes Candy Kitchen store, Knife River, Minnesota 01.jpg",
+      "File:Great Lakes Candy Kitchen store, Knife River, Minnesota 02.jpg",
+      "File:DSC07260 (35133016994).jpg",
+      "File:DSC07262 (35162927813).jpg",
+      "File:1967 Dodge Travco Motorhome (35162917503).jpg",
+      "File:1967 Dodge Travco Motorhome (35802193872).jpg",
+      "File:1967 Dodge Travco Motorhome (35162899653).jpg",
+      "File:1967 Dodge Travco Motorhome (35132978744).jpg",
+      "File:1967 Dodge Travco Motorhome (35162874893).jpg",
+      "File:1967 Dodge Travco Motorhome (35931453256).jpg",
+      "File:DM&IR 332, Knife River.jpg",
+      "File:Glischinski and LSRM deliver - September 2011.jpg",
+      "File:River Raven Vintage Market, Knife River, Minnesota.jpg",
+      "File:Road in Knife River, Minnesota.jpg",
+      "File:Leif Erikson Viking Ship shelter & Knife River Depot building, Knife River Heritage & Cultural Center.jpg",
+      "File:Knife River Depot building with interpretive panels at right, Knife River Heritage & Cultural Center-03.jpg",
+      "File:Shelter and ship Crusader II, fishing tug-01.jpg",
+      "File:Leif Erikson Viking Ship, Knife River, Minnesota-01.jpg",
+      "File:Leif Erikson Viking Ship, Knife River, Minnesota-04.jpg",
+      "File:Leif Erikson Viking Ship, Knife River, Minnesota-06.jpg",
+      "File:Leif Erikson Viking Ship, Knife River, Minnesota-07.jpg",
+      "File:Leif Erikson Viking Ship, Knife River, Minnesota-08.jpg"
+    ]
+  },
+  "beach_osm_w1112600582": {
+    "reject": [
+      "File:The King and Prince Beach & Golf Resort.jpg"
+    ]
+  },
+  "beach_osm_w1132185282": {
+    "reject": [
+      "File:F Capodanno Bl South Beach td 03.jpg",
+      "File:New York Bay Islands.jpg",
+      "File:F Capodanno Bl South Beach td 04.jpg",
+      "File:F Capodanno Bl South Beach td 09.jpg",
+      "File:F Capodanno Bl South Beach td 08 - Playland.jpg",
+      "File:F Capodanno Bl South Beach td 12 - Playland.jpg",
+      "File:F Capodanno Bl South Beach td 10.jpg",
+      "File:F Capodanno Bl South Beach td 13 - Staten Island Bluebelt.jpg",
+      "File:F Capodanno Bl South Beach td 14 - Playland.jpg",
+      "File:F Capodanno Bl South Beach td 16.jpg",
+      "File:F Capodanno Bl South Beach td 15.jpg",
+      "File:F Capodanno Bl South Beach td 20 - Ballfield 3, Park & Ride.jpg",
+      "File:F Capodanno Bl South Beach td 23.jpg",
+      "File:F Capodanno Bl South Beach td 22.jpg",
+      "File:F Capodanno Bl Winfield St td 03 - South Beach Park & Ride.jpg",
+      "File:F Capodanno Bl Winfield St td 01 - South Beach Park & Ride.jpg",
+      "File:F Capodanno Bl Winfield St td 02 - South Beach Park & Ride.jpg",
+      "File:F Capodanno Bl Winfield St td 06 - South Beach Park & Ride.jpg",
+      "File:F Capodanno Bl Winfield St td 04 - South Beach Park & Ride.jpg",
+      "File:F Capodanno Bl Winfield St td 05 - South Beach Park & Ride.jpg",
+      "File:F Capodanno Bl Winfield St td 07 - South Beach Park & Ride.jpg",
+      "File:F Capodanno Bl Winfield St td 08 - South Beach Park & Ride.jpg",
+      "File:F Capodanno Bl Winfield St td 09 - South Beach Park & Ride.jpg",
+      "File:F Capodanno Bl Winfield St td 10 - South Beach Park & Ride.jpg",
+      "File:F Capodanno Bl Winfield St td 11 - South Beach Park & Ride.jpg",
+      "File:F Capodanno Bl Winfield St td 14 - South Beach Park & Ride.jpg",
+      "File:F Capodanno Bl Winfield St td 13.jpg",
+      "File:F Capodanno Bl Winfield St td 17.jpg",
+      "File:F Capodanno Bl Winfield St td 16.jpg",
+      "File:F Capodanno Bl Winfield St td 20 - South Beach Park & Ride.jpg"
+    ]
+  },
+  "beach_osm_w1136084185": {
+    "use": "File:Mexico Beach, FL.jpg"
+  },
   "beach_osm_w114569838": {
     "reject": [
       "File:California Coast National Monument, Sea Ranch Task Force, Ukiah Field Office (50166812983).jpg"
+    ]
+  },
+  "beach_osm_w1213751749": {
+    "reject": [
+      "File:Vineyard Beach, Vineyard, United States (Unsplash).jpg"
     ]
   },
   "beach_osm_w12541527": {
     "reject": [
       "File:Pedestrian Path out of Waimea Bay Beach (12598690233).jpg"
     ]
+  },
+  "beach_osm_w1288795065": {
+    "reject": [
+      "File:Bridgeport Beach on the Alabama River - Picnic Shelter - Camden Alabama (53745480381).jpg"
+    ]
+  },
+  "beach_osm_w1311115387": {
+    "reject": [
+      "File:2018-08-09 09 42 02 View north at the south end of the old Beesley's Point Bridge (U.S. Route 9) on the south shore of Great Egg Harbor Bay in Upper Township, Cape May County, New Jersey.jpg",
+      "File:2018-08-09 09 42 50 View north at the south end of the old Beesley's Point Bridge (U.S. Route 9) on the south shore of Great Egg Harbor Bay in Upper Township, Cape May County, New Jersey.jpg"
+    ]
+  },
+  "beach_osm_w133634822": {
+    "use": "File:Flagler Beach.jpg"
+  },
+  "beach_osm_w1338029892": {
+    "reject": [
+      "File:Island Beach Park, Mountain Lakes, NJ (1), Nov. 2024.jpg",
+      "File:Island Beach Park, Mountain Lakes, NJ (2), Nov. 2024.jpg",
+      "File:Mountain Lake looking north, Mountain Lakes, NJ, Nov. 2024.jpg",
+      "File:Island Beach Park, Mountain Lakes, NJ (3), Nov. 2024.jpg",
+      "File:Mountain Lake looking south, Mountain Lakes, NJ, Nov. 2024.jpg",
+      "File:Lake Drive sb, Mountain Lakes, NJ, Nov. 2024.jpg"
+    ]
+  },
+  "beach_osm_w1422508383": {
+    "use": "File:Gold Beach (4333298496).jpg"
+  },
+  "beach_osm_w1428322431": {
+    "reject": [
+      "File:Before Hurricane Sandy MidLand Beach Staten Island - panoramio.jpg"
+    ]
+  },
+  "beach_osm_w1448107367": {
+    "reject": [
+      "File:Spuyten Duyvil derailment site from Henry Hudson Bridge hill.jpg",
+      "File:Spuyten Duyvil train station.jpg",
+      "File:Former Harlem River jeh.JPG",
+      "File:HHudson Bridge se jeh.JPG",
+      "File:Spuyten Duyvil Br Bx jeh.JPG",
+      "File:Manhattan is an Island - Henry Hudson Bridge.jpg",
+      "File:Shorakkopoch Rock.jpg",
+      "File:Spuyten Duyvil Swing Bridge from Inwood, Manhattan.jpg",
+      "File:Spuyten Duyvil Bridge north fixed span from gap jeh.jpg",
+      "File:NYC Henry Hudson Bridge.jpg",
+      "File:NYC Spuyten Duyvil Bridge.jpg",
+      "File:Spuyten Duyvil wreck fr halfway up HHB hill, Noon Monday jeh.jpg",
+      "File:Spuyten Duyvil wreck from just under HHB Noon Monday jeh.jpg",
+      "File:MN train wreck Spuyten Duyvil sta fr west of HHB, crop jeh.jpg",
+      "File:Henry Hudson Bridge (7263772500).jpg",
+      "File:Spuyten Duyvil Bridge from Inwood Hill Park.jpg",
+      "File:Shorakkopoch rock plaque jeh.jpg",
+      "File:Spuyten Duyvil Sta from HHB jeh.jpg",
+      "File:Spuyten Duyvil Bridge from HHB jeh.jpg",
+      "File:The northern tip of the island of Manhatten, viewed looking east towards Long Island from the Hudson River. October 8, 2006 - panoramio.jpg",
+      "File:The Henry Hudson Bridge crosses the Harlem River at the northern tip of Manhattan Island. Viewed from the Hudson River looking east towards Long Island Sound - panoramio.jpg",
+      "File:Crossing the Harlem River on the Henry Hudson Bridge and you leave the Island of Manhatten behind. Viewed here from the west on the Hudson River towards Long Island Sound - panoramio.jpg",
+      "File:Spuyten Duyvil - panoramio.jpg",
+      "File:Spuyten Duyvil Creek - panoramio.jpg",
+      "File:Spuyten Duyvil Creek - panoramio (1).jpg",
+      "File:Spuyten Duyvil Bridge NY1.jpg",
+      "File:Spuyten Duyvil Bridge 20120706-jag9889.jpg",
+      "File:West throat of the Spuyten Duyvil Station.jpg",
+      "File:Spuyten Duyvil Metro North station under Henry Hudson Bridge.jpg",
+      "File:Ondekoza member Marco Lienhard playing Taiko at finish line of the Boston Marathon upon completing the run.jpg",
+      "File:Spuyten Duyvil Bridge NY2.jpg",
+      "File:Harlem River (2640071390).jpg",
+      "File:Spuyten Duyvil Bridge 2023 jeh.jpg",
+      "File:Xylobolus subpileatus 366306078.jpg",
+      "File:Xylobolus subpileatus 366306082.jpg",
+      "File:Xylobolus subpileatus 366306081.jpg",
+      "File:Xylobolus subpileatus 366306130.jpg",
+      "File:Slow no wake.jpg",
+      "File:Metro North M7 on Spuyten Duyvil from Henry Hudson Bridge.jpg"
+    ]
+  },
+  "beach_osm_w1451008553": {
+    "reject": [
+      "File:Grand Cypress South Course 9th hole.jpg"
+    ]
+  },
+  "beach_osm_w1461701652": {
+    "reject": [
+      "File:Hamlin Beach Reprise - 20191026.jpg"
+    ]
+  },
+  "beach_osm_w147499385": {
+    "reject": [
+      "File:Kite in the power lines at Fort Island Gulf Beach, Crystal River, Florida 01.jpg",
+      "File:Kite in the power lines at Fort Island Gulf Beach, Crystal River, Florida 02.jpg",
+      "File:Pandion haliaetus (Osprey) photograph 75.jpg",
+      "File:Fort Island Gulf Beach Boat Ramp road.jpg",
+      "File:Dolphin at Fort Island Gulf Beach.jpg",
+      "File:Roger Batchelor Pier sign.jpg",
+      "File:Cabot's tern and black skimmer at Fort Island Gulf Beach.jpg",
+      "File:Kite in the power lines at Fort Island Gulf Beach, Crystal River, Florida 03.jpg",
+      "File:Scenes around Fort Island Gulf Beach, Crystal River, Florida 06.jpg",
+      "File:Scenes around Fort Island Gulf Beach, Crystal River, Florida 05.jpg",
+      "File:Scenes around Fort Island Gulf Beach, Crystal River, Florida 04.jpg",
+      "File:Scenes around Fort Island Gulf Beach, Crystal River, Florida 07.jpg",
+      "File:Scenes around Fort Island Gulf Beach, Crystal River, Florida 08.jpg"
+    ]
+  },
+  "beach_osm_w148546758": {
+    "reject": [
+      "File:Grassy Trails at Lake Byllesby Regional Park, Dakota County, Minnesota (27318847417).jpg"
+    ]
+  },
+  "beach_osm_w1540859229": {
+    "reject": [
+      "File:Autumn in Devil's Lake State Park - panoramio.jpg",
+      "File:Lake Wisconsin - panoramio (2).jpg",
+      "File:West Bluff - panoramio (1).jpg",
+      "File:Devil's Lake Gorge - panoramio.jpg",
+      "File:East Bluff - panoramio.jpg",
+      "File:East Bluff - panoramio (1).jpg",
+      "File:Cleopatra's Needle - panoramio.jpg",
+      "File:West Bluff Rock Outcroppings - panoramio.jpg",
+      "File:Devil's Lake State Park during Autumn - panoramio.jpg"
+    ]
+  },
+  "beach_osm_w156071524": {
+    "reject": [
+      "File:Lake Sammamish State Park (198153621).jpeg",
+      "File:Lake Sammamish State Park (198153623).jpeg",
+      "File:Lake Sammamish State Park (198153651).jpeg",
+      "File:Lake Sammamish State Park (198153653).jpeg",
+      "File:Lake Sammamish State Park (198153709).jpeg",
+      "File:Lake Sammamish State Park (198153715).jpeg",
+      "File:Lake Sammamish State Park (198153695).jpeg"
+    ]
+  },
+  "beach_osm_w156422882": {
+    "reject": [
+      "File:Kathy Osterman Beach Beacon Chicago 2021.jpg",
+      "File:Kathy Osterman Beach Pier Chicago 2021-0027.jpg",
+      "File:Edgewater Beach, Chicago.jpg",
+      "File:Public garden and park near Thorndale beach Chicago.JPG",
+      "File:Edgewater Beach Chicago.JPG",
+      "File:Chicago Pink Bldg (3296923846).jpg",
+      "File:Uptown Chicago Park (3296925488).jpg",
+      "File:Uptown Chicago Park (3296924644).jpg",
+      "File:Edgewater Prebysterian Church (10118459684).jpg",
+      "File:Manor House (10157501573).jpg",
+      "File:1040-50 Bryn Mawr Avenue (10110874415).jpg",
+      "File:North Lake Shore Drive Beaches (14772993052).jpg",
+      "File:Edgewater Prebysterian Church 8476.jpg",
+      "File:Edgewater Prebysterian Church 8474.jpg",
+      "File:Edgewater Beach Apartments 8491.jpg",
+      "File:I Voted (404727884).jpg",
+      "File:Edgewater Beach Hotel Chicago Front Desk Scene 1948.jpg",
+      "File:Edgewater Beach Hotel Chicago Colonnade Room 1948.jpg",
+      "File:Edgewater Beach Hotel Chicago Water Front 1948.jpg",
+      "File:Edgewater Beach Hotel Chicago Marine Dining Room 1948.jpg",
+      "File:Northern terminus of the Lakefront Trail.jpg",
+      "File:Lakefront Trail roundabout at Osterman Beach.jpg",
+      "File:Edgewater Presbyterian Church Chicago Emil Zettler Sculpture 2.jpg",
+      "File:Edgewater Presbyterian Church Chicago hand sculpted chancel cross.jpg",
+      "File:Edgewater Presbyterian Church Chicago worship service.jpg",
+      "File:Edgewater Presbyterian Church Chicago Cameroonian Christian Women Fellowship.jpg",
+      "File:Edgewater Presbyterian Church Northside Friends Meeting Quaker Sign.jpg",
+      "File:Edgewater Presbyterian Church Chicago from Manor House Kenmore Avenue.jpg",
+      "File:Edgewater Presbyterian Church Chicago communal prayer.jpg",
+      "File:Edgewater Presbyterian Church Chicago ECRA ecumenical Juneteenth service.jpg",
+      "File:RPM construction at Ardmore Ave - Chicago, IL - February 2023.jpg"
+    ]
+  },
+  "beach_osm_w157419760": {
+    "reject": [
+      "File:Lake Cochichewick gate structure (1), November 2026.jpg",
+      "File:Lake Cochichewick gate structure (2), November 2026.jpg",
+      "File:Essex Railroad arch over Hatch Trail (1), November 2026.jpg",
+      "File:Essex Railroad arch over Hatch Trail (2), November 2026.jpg",
+      "File:Essex Railroad embankment in Weir Hill Reservation (1), November 2026.jpg",
+      "File:Essex Railroad embankment in Weir Hill Reservation (2), November 2026.jpg",
+      "File:Stevens Pond, North Andover, November 2026.jpg"
+    ]
+  },
+  "beach_osm_w1581329009": {
+    "reject": [
+      "File:StamfordCT CoveIslandHouses 1.jpg",
+      "File:StamfordCT CoveIslandHouses 2.jpg"
+    ]
+  },
+  "beach_osm_w164928409": {
+    "reject": [
+      "File:Waving across Lake Michigan to Ben Rimes (8956630322).jpg"
+    ]
+  },
+  "beach_osm_w165357562": {
+    "use": "File:Florida - Fort Myers Beach.jpg"
   },
   "beach_osm_w173210651": {
     "reject": [
@@ -128,10 +957,47 @@
       "File:Good luck kiss (51496787016).jpg"
     ]
   },
+  "beach_osm_w179687130": {
+    "reject": [
+      "File:20160220 85 South Shore Dr. near 73rd St. (29401712702).jpg",
+      "File:Windsor Park Metra Station.jpg",
+      "File:Coast Guard, Chicago Fire Department conduct ice rescue on Lake Michigan 140102-G-ZZ999-729.jpg",
+      "File:20160220 86 CTA Bus, South Shore Dr. @ 73rd St (28888004293).jpg",
+      "File:20160220 87 72nd Pl. near South Shore Dr. (29510237195).jpg"
+    ]
+  },
+  "beach_osm_w179692000": {
+    "reject": [
+      "File:20160220 87 72nd Pl. near South Shore Dr. (29510237195).jpg",
+      "File:20160220 88 South Shore Cultural Center (29510236375).jpg",
+      "File:Southern terminus of the Lakefront Trail (2) - Chicago, IL - June 2023.jpg"
+    ]
+  },
   "beach_osm_w179741972": {
     "reject": [
       "File:Footprints in the sand. (5275647238).jpg"
     ]
+  },
+  "beach_osm_w184346392": {
+    "reject": [
+      "File:Barges docked on Narragansett Bay.JPG"
+    ]
+  },
+  "beach_osm_w196602525": {
+    "reject": [
+      "File:Iguana on beach reef, Puerto Rico.jpg"
+    ]
+  },
+  "beach_osm_w196951787": {
+    "reject": [
+      "File:Celebrating the Lighting of the Lake (15226421730).jpg"
+    ]
+  },
+  "beach_osm_w229028372": {
+    "use": "File:Frank Butler County Park East boardwalk to beach.jpg"
+  },
+  "beach_osm_w229028953": {
+    "use": "File:St. Augustine Beach looking south.jpg"
   },
   "beach_osm_w239375653": {
     "reject": [
@@ -139,9 +1005,272 @@
       "File:Napili Bay (53402209945).jpg"
     ]
   },
+  "beach_osm_w23986683": {
+    "reject": [
+      "File:Flamingo - Lummus, Miami Beach, FL 33139, USA - panoramio (10).jpg",
+      "File:Flamingo - Lummus, Miami Beach, FL 33139, USA - panoramio (17).jpg",
+      "File:Flamingo - Lummus, Miami Beach, FL 33139, USA - panoramio (18).jpg",
+      "File:LummusParkMiamiBeach-Grass.JPG",
+      "File:LummusParkMiamiBeach-Volleyball.JPG",
+      "File:Chrysler Crossfire roadster yellow FL rear.jpg",
+      "File:South Beach, south view - panoramio.jpg",
+      "File:Mia beach 3.jpg",
+      "File:Mia bike 2.jpg",
+      "File:Mia bike.jpg",
+      "File:Mia deco.jpeg",
+      "File:Mia lummus.jpg",
+      "File:Mia model.jpg",
+      "File:Mia lummus 2.jpg",
+      "File:Mia park.jpg",
+      "File:Mia pol 2.jpeg",
+      "File:Mia pol.jpeg",
+      "File:Mia volley.jpg",
+      "File:Flamingo - Lummus, Miami Beach, FL 33139, USA - panoramio (6).jpg",
+      "File:Flamingo - Lummus, Miami Beach, FL 33139, USA - panoramio (8).jpg",
+      "File:Майамский пляж - panoramio.jpg",
+      "File:Art Deco 2 - panoramio.jpg",
+      "File:Art Deco 4 - panoramio.jpg",
+      "File:Ocean Drive - panoramio (1).jpg",
+      "File:Florida 2015 - panoramio (10).jpg",
+      "File:South Beach-Miami Beach - panoramio.jpg",
+      "File:Ocean Drive (36261464).jpeg",
+      "File:Boulevard Hotel South Beach 1950.jpg",
+      "File:Boulevard Hotel (Miami Beach) 2016-05-17.jpg",
+      "File:Boulevard South Beach.jpg",
+      "File:South Beach CVS In Hotel Where Scarface Was Filmed (44827667834).jpg",
+      "File:Miami beach (1323231989).jpg",
+      "File:Miami beach (908064649).jpg",
+      "File:Miami beach (465755407).jpg",
+      "File:Guards are there (465755397).jpg",
+      "File:Nina Agdal Leads Cyclists at Model Beach Volleyball South Beach 2015.jpg",
+      "File:Boulevard Hotel (Neon sign), Miami Beach.jpg",
+      "File:Antique Corvair at Avalon Hotel South Beach.jpg",
+      "File:Antique Cadillac Convertible Colony Hotel South Beach.jpg",
+      "File:Antique Cadillac Convertible Colony Hotel South Beach - July 2025.jpg",
+      "File:Antique Oldsmobile 88 Convertible at Avalon Hotel South Beach.jpg",
+      "File:Antique Cadillac on South Beach - Flickr - Phillip Pessar.jpg",
+      "File:Megan Thee Stallion Popeyes South Beach (55029143104).jpg",
+      "File:USAF Search ^ Rescue ^Explored - Flickr - Infinity ^ Beyond Photography, Kev Cook.jpg",
+      "File:Anthropologie South Beach.jpg"
+    ],
+    "use": "File:20130820 Miami Beach 3373 lifeguard stand (8th Street).jpg"
+  },
+  "beach_osm_w23986732": {
+    "reject": [
+      "File:Collins Park (Miami Beach, Florida) 1.jpg",
+      "File:Miami Beach (4177116874).jpg",
+      "File:Miami Beach Regional Library.jpg",
+      "File:Porsche Carrera GT & Ferrari 599 GTO - Tom Wolf Automotive Photography.jpg",
+      "File:Green monster - Flickr - Tom Wolf - Automotive Photography.jpg",
+      "File:Ferrari Enzo ♥ - Flickr - Tom Wolf - Automotive Photography.jpg",
+      "File:SkrillexMAC.jpg",
+      "File:Miami Collins Park - panoramio.jpg",
+      "File:Mid-Beach, Miami Beach, FL, USA - panoramio.jpg",
+      "File:Dr. Luis Henry Debayle (Collins Park).jpg",
+      "File:Bass Museum.jpg",
+      "File:South Beach (Collins Park).jpg",
+      "File:Ophelia & Juan Js. Roca Center.jpg",
+      "File:Melvin J. Richard Rotunda.jpg",
+      "File:Roney Palace.jpg",
+      "File:Traymore Hotel.jpg",
+      "File:Helen Mar.jpg",
+      "File:Southbeach Royal Hotel.jpg",
+      "File:2615 Collins Avenue.jpg",
+      "File:Lake Pancoast (2).jpg",
+      "File:Motel Ankara.jpg",
+      "File:Lorraine Hotel (Miami Beach).jpg",
+      "File:Lake Pancoast (1).jpg",
+      "File:Collins Avenue (4).jpg",
+      "File:Collins Avenue (3).jpg",
+      "File:Sidewalk (20th & Collins Ave).jpg",
+      "File:Embassy Hotel (Miami Beach).jpg",
+      "File:La Corona Apartments (Miami Beach).jpg",
+      "File:Sunshine Day (207198569).jpeg",
+      "File:Ry Rocklen A Touch Of Grace II 2012 (8254520941).jpg",
+      "File:Green monster - Flickr - Tom Wolf , Photography.jpg",
+      "File:Stop evil (11921053054).jpg",
+      "File:Miami Beach Regional Library (1).jpg"
+    ],
+    "use": "File:Mid-Beach, Miami Beach, FL, USA - panoramio.jpg"
+  },
+  "beach_osm_w24078453": {
+    "reject": [
+      "File:North Beach, Hollywood, FL 33019, USA - panoramio (1).jpg",
+      "File:North Beach, Hollywood, FL 33019, USA - panoramio (2).jpg",
+      "File:North Beach, Hollywood, FL 33019, USA - panoramio.jpg",
+      "File:J'ai une belle tête, n'est ce pas^ - Who is saying a young pelican cant be nice... - panoramio.jpg",
+      "File:To stroll in between the boats - Voguer entre les yachts, quel défi... - panoramio.jpg",
+      "File:Roller skating bye the sea.- Patinant tout en regardant la mer... - panoramio.jpg"
+    ]
+  },
+  "beach_osm_w24925308": {
+    "reject": [
+      "File:Gestión de playas - panoramio.jpg"
+    ]
+  },
+  "beach_osm_w254452877": {
+    "reject": [
+      "File:Elliott Bay (8375010061).jpg"
+    ]
+  },
+  "beach_osm_w254452878": {
+    "reject": [
+      "File:Elliott Bay (8375010061).jpg",
+      "File:Elliott Bay Park Seattle waterfront Seattle Washington.JPG",
+      "File:Grand Opening of the Church of Scientology Washington State in Seattle.jpg",
+      "File:Pho dish.jpg",
+      "File:Shanty Cafe Lunch Counter.jpg",
+      "File:Elliott Ave, at 3rd Ave and Thomas Street, Seattle.JPG",
+      "File:BNSF 7038 GE ES44C4.JPG",
+      "File:REFLECTIONS - panoramio.jpg",
+      "File:View from F5 office window -) - panoramio.jpg",
+      "File:How's the PI Globe doing? (9416980051).jpg",
+      "File:How's the PI Globe doing? (9416980107).jpg",
+      "File:How's the PI Globe doing? (9416980373).jpg",
+      "File:How's the PI Globe doing? (9416980009).jpg",
+      "File:How's the PI Globe doing? (9419746816).jpg",
+      "File:Seattle Grain Terminal (1456789418).jpg",
+      "File:W Thomas Street Overpass (31568778338).jpg",
+      "File:W Thomas Street Overpass (31568779948).jpg",
+      "File:Bulk carrier Audacity (31568781578).jpg",
+      "File:Elliott Bay Sunset (31568781918).jpg",
+      "File:King County Metro XDE60 (30495447242).jpg",
+      "File:M V Tacoma (8375011619).jpg",
+      "File:Ron Sims and Jay Inslee behind (2207553021).jpg",
+      "File:DSC04885 (1) (2207548843).jpg",
+      "File:DSC04882 (1) (2207546119).jpg",
+      "File:Ron Sims (2208346892).jpg",
+      "File:Ron Sims and Greg Nickels (2208348740).jpg",
+      "File:More Nickels (2207551229).jpg",
+      "File:The March reaches Myrtle Edwards Park (2208335038).jpg",
+      "File:LaRouche GW Denialists.jpg",
+      "File:Myrtle Edwards Park, circa 2018 (52353191016).jpg",
+      "File:Myrtle Edwards Park, 2013 (53137228538).jpg",
+      "File:Seattle, September 7, 2024 - 369.jpg"
+    ]
+  },
+  "beach_osm_w256859474": {
+    "reject": [
+      "File:Beachthen2.jpg"
+    ],
+    "use": "File:Hidden-Beach-Summer-05.JPG"
+  },
+  "beach_osm_w257174436": {
+    "reject": [
+      "File:South Bay Lounge (Closed) - panoramio.jpg",
+      "File:ATC Power Line - panoramio (112).jpg"
+    ]
+  },
+  "beach_osm_w263169433": {
+    "reject": [
+      "File:Green Lake, WI 5-20-2014 (51).jpg"
+    ]
+  },
   "beach_osm_w264378737": {
     "reject": [
       "File:Checking out the surf - panoramio.jpg"
+    ]
+  },
+  "beach_osm_w267605755": {
+    "reject": [
+      "File:A Bad Day at the Lake beats the Best Day at the Office - panoramio.jpg"
+    ]
+  },
+  "beach_osm_w269747704": {
+    "reject": [
+      "File:Hampton Beach, Hampton, United States (Unsplash).jpg",
+      "File:MVRTA route 83 bus at Hampton Beach, July 2018.jpg",
+      "File:2007 windowbox NewHampshire 1223992723.jpg",
+      "File:Greetings from Hampton Beach, New Hampshire - Large Letter Postcard (5356965928).jpg",
+      "File:Greetings from Hampton Beach, New Hampshire - Large Letter Postcard (8562359521).jpg"
+    ]
+  },
+  "beach_osm_w273890586": {
+    "reject": [
+      "File:Seabrook Beach, Seabrook, United States (Unsplash).jpg"
+    ]
+  },
+  "beach_osm_w281751164": {
+    "reject": [
+      "File:Echo Lake Beach.jpg"
+    ]
+  },
+  "beach_osm_w288247325": {
+    "reject": [
+      "File:Driving through Cape Cod National Seashore (14115426358).jpg"
+    ]
+  },
+  "beach_osm_w29028000": {
+    "reject": [
+      "File:2025-04-28 11 17 13 View northeast from the sand dunes in front of Park Place along the Atlantic City Boardwalk in Atlantic City, Atlantic County, New Jersey.jpg",
+      "File:2025-04-28 11 17 15 View northeast from the sand dunes in front of Park Place along the Atlantic City Boardwalk in Atlantic City, Atlantic County, New Jersey.jpg"
+    ],
+    "use": "File:2025-04-28 11 20 13 View northeast along the beach between the Playground Pier and the Central Pier in Atlantic City, Atlantic County, New Jersey.jpg"
+  },
+  "beach_osm_w291518925": {
+    "reject": [
+      "File:Nicolet Bay Store (53920470531).jpg"
+    ]
+  },
+  "beach_osm_w293813851": {
+    "reject": [
+      "File:Houses on north side of inlet at Shilshole Bay, Seattle, WA 2007 - panoramio.jpg"
+    ]
+  },
+  "beach_osm_w293814078": {
+    "reject": [
+      "File:2024-12-03, Salmon Bay Bridge (Seattle), 075535.jpg",
+      "File:2024-12-03, Salmon Bay Bridge (Seattle), 075637.jpg",
+      "File:Washington Ship Canal - Rail Bridge (2873457757).jpg",
+      "File:Seattle — Salmon Bay Bridge.jpg",
+      "File:Seattle — Salmon Bay Bridge graffiti (2015-04-18), 01.jpg",
+      "File:Seattle — Salmon Bay Bridge graffiti (2015-04-19), 02.jpg",
+      "File:Houses on north side of inlet at Shilshole Bay, Seattle, WA 2007 - panoramio.jpg",
+      "File:Tolmiea menziesii - Flickr - brewbooks.jpg",
+      "File:Tolmiea menziesii - Flickr - brewbooks (1).jpg",
+      "File:Oxalis oregana - Flickr - brewbooks.jpg",
+      "File:Polystichum munitum (Western Sword Fern) - Flickr - brewbooks.jpg",
+      "File:Licorice Fern - Flickr - brewbooks (2).jpg",
+      "File:Athyrium filix-femina (lady fern ) - Flickr - brewbooks.jpg",
+      "File:20 1015 148 From Water.jpg",
+      "File:Ballard Locks.jpg",
+      "File:Salmon Bay train bridge, circa 1970s (53134532866).jpg",
+      "File:2024-12-03, Salmon Bay Bridge (Seattle), 080007.jpg",
+      "File:2024-12-03, Salmon Bay Bridge (Seattle), 075949.jpg",
+      "File:2024-12-03, Salmon Bay Bridge (Seattle), 080121.jpg",
+      "File:2024-12-03, Salmon Bay Bridge (Seattle), 080234.jpg",
+      "File:2024-12-03, Commodore Park (Seattle), 085000.jpg"
+    ]
+  },
+  "beach_osm_w294616195": {
+    "reject": [
+      "File:The Riviera.jpg"
+    ]
+  },
+  "beach_osm_w296773223": {
+    "reject": [
+      "File:Coast Guard commissions second Pacific Northwest-based Fast Response Cutter 241024-G-SG988-1160.jpg"
+    ]
+  },
+  "beach_osm_w29703274": {
+    "reject": [
+      "File:BTC-4C coach on CapeFLYER at Buzzards Bay.JPG",
+      "File:CapeFLYER first run at Buzzards Bay.JPG",
+      "File:Buzzards Bay station HDR.jpg",
+      "File:BTC-4A coaches on the CapeFLYER.JPG",
+      "File:MBTA locomotive 010 at Buzzards Bay on CapeFLYER trial run.JPG"
+    ]
+  },
+  "beach_osm_w29703356": {
+    "reject": [
+      "File:Spring Storms in Buzzards Bay - panoramio.jpg",
+      "File:Kennedy's departure-trial run - panoramio.jpg",
+      "File:Maritime in the snow - panoramio.jpg"
+    ]
+  },
+  "beach_osm_w29800528": {
+    "reject": [
+      "File:Lez Zeppelin at The Beachcomber, 20007-05-27.jpg"
     ]
   },
   "beach_osm_w303682837": {
@@ -149,6 +1278,16 @@
       "File:2018-03-10 Pacifica, Kalifornien 004 Rockaway Beach.jpg",
       "File:2018-03-10 Pacifica, Kalifornien 001 Rockaway Beach.jpg",
       "File:Fishing, Rockaway Beach, Pacifica.jpg"
+    ]
+  },
+  "beach_osm_w314055734": {
+    "reject": [
+      "File:Charlotte Bacon's Playground.JPG"
+    ]
+  },
+  "beach_osm_w31449535": {
+    "reject": [
+      "File:Beachwood, NJ shoreline, Dec. 2024.jpg"
     ]
   },
   "beach_osm_w31927905": {
@@ -162,9 +1301,101 @@
       "File:San Simeon Coast, California (300355) (9480042370).jpg"
     ]
   },
+  "beach_osm_w333885392": {
+    "reject": [
+      "File:Confused Mallard on Green Lake 2008.jpg",
+      "File:Looking into the park across Greenlake Drive.jpg",
+      "File:Icy Green Lake Seattle 2008.jpg",
+      "File:Herd of cold waterfowl on frozen Green Lake 2008.jpg",
+      "File:Partly frozen Green Lake Seattle 2008.jpg",
+      "File:Green Lake swimming beach Winter 2008.jpg",
+      "File:Ring-billed Gull at Green Lake.jpg",
+      "File:I'll go in if you go in Winter in Seattle 2008.jpg",
+      "File:Green Lake cedar cones covered in snow 2008.jpg",
+      "File:East Greenlake play area, 1969 (15051724081).jpg",
+      "File:Seattle - E. Green Lake Way and Ravenna Boulevard, 1963.jpg",
+      "File:Green Lake Community Center, 1995 (19447633596).jpg",
+      "File:Seattle - runner at Green Lake, circa 1980.jpg",
+      "File:Seattle - Lifeguard and swimmers at Green Lake, 1930 (42875136714).jpg",
+      "File:Seattle - children at Green Lake Playground, circa 1985 (48678073551).jpg",
+      "File:Seattle - Green Lake bathhouse, 1936 (50087550247).jpg",
+      "File:Seattle - Ravenna Blvd and Green Lake Way, 1949 (52164044770).jpg",
+      "File:Green Lake, Seattle (52324563317).jpg",
+      "File:Green Lake, Seattle (52324563282).jpg",
+      "File:Green Lake, Seattle (14874364594).jpg",
+      "File:Beatrice (52226283431).jpg",
+      "File:Beatrice (52222732165).jpg",
+      "File:Beandip (52168573516).jpg",
+      "File:GBG, Seattle (2024) - 1.jpg",
+      "File:GBG, Seattle (2024) - 4.jpg",
+      "File:Seattle in April 2024 - 16.jpg",
+      "File:Seattle in April 2024 - 17.jpg",
+      "File:Seattle in April 2024 - 18.jpg",
+      "File:Seattle in April 2024 - 19.jpg",
+      "File:Seattle in April 2024 - 20.jpg",
+      "File:Seattle in April 2024 - 23.jpg",
+      "File:Seattle in April 2024 - 22.jpg",
+      "File:Bite of Seattle, 1982 (53851057333).jpg",
+      "File:Seattle - Gregg's Green Lake Cycle, 1989.jpg"
+    ]
+  },
+  "beach_osm_w333885580": {
+    "reject": [
+      "File:Aerial of Green Lake, Seattle, 1987.jpg",
+      "File:Duck Island shallows.jpg",
+      "File:Duck Island shoreline 2.jpg",
+      "File:Duck Island camp.jpg",
+      "File:Duck Island heron.jpg",
+      "File:Duck Island closeup.jpg",
+      "File:Duck Island shoreline 1.jpg",
+      "File:Duck Island leanto.jpg",
+      "File:Duck Island shoreline 3.jpg",
+      "File:Triumph Bobber 2017 black rear shock.jpg",
+      "File:Triumph Bobber 2017 black engine case left.jpg",
+      "File:Triumph Bobber 2017 gray side left.jpg",
+      "File:Triumph Bobber 2017 black side.jpg",
+      "File:Triumph Bobber 2017 gray instruments.jpg",
+      "File:Triumph Bobber 2017 gray engine case right.jpg",
+      "File:Triumph Bobber 2017 gray rear shock right.jpg",
+      "File:Triumph Bobber 2017 gray side right.jpg",
+      "File:Triumph Bobber 2017 gray side rear left.jpg",
+      "File:Rowers on Green Lake, 1959 (40815223120).jpg",
+      "File:Seattle - Twin Teepees Restaurant, circa 1980 (54471328451).jpg",
+      "File:Rowers on Green Lake, 1959 (40815223120) (cropped out borders).jpg"
+    ]
+  },
+  "beach_osm_w337499871": {
+    "reject": [
+      "File:Hempstead Harbor fr West Shore Rd hill jeh.jpg",
+      "File:ToNH Aerodrome sign W Shore Rd jeh.jpg",
+      "File:Narofsky Hirsch Exterior 635.jpg"
+    ]
+  },
+  "beach_osm_w339025544": {
+    "reject": [
+      "File:Beach wheelchairs.jpg"
+    ]
+  },
+  "beach_osm_w340119882": {
+    "reject": [
+      "File:79 Bayview Ave from Burnett, Bay Shore, NY 1979.jpg",
+      "File:79 House at Burnett and Bayview, Bay Shore, NY.jpg"
+    ]
+  },
+  "beach_osm_w340372211": {
+    "reject": [
+      "File:Kenmore Air Lake Union.jpg"
+    ]
+  },
   "beach_osm_w345066046": {
     "reject": [
       "File:State Park Stairway to beach.jpg"
+    ]
+  },
+  "beach_osm_w346304878": {
+    "reject": [
+      "File:Sayville Beach Marina - panoramio.jpg",
+      "File:Sledding at Sayville Beach - panoramio.jpg"
     ]
   },
   "beach_osm_w346400874": {
@@ -178,6 +1409,113 @@
       "File:Mazzaella splendens, Iridescent (or rainbow) seaweed.jpg"
     ]
   },
+  "beach_osm_w349173583": {
+    "use": "File:Surfing at the Cocoa Beach Pier (Cocoa Beach, Florida) 003.jpg"
+  },
+  "beach_osm_w352074703": {
+    "reject": [
+      "File:Settling on the Coast (5204566057).jpg"
+    ]
+  },
+  "beach_osm_w353326194": {
+    "reject": [
+      "File:Keith, Lake Washington (52235249979).jpg",
+      "File:AKC 2014 pics3 001.jpg",
+      "File:Seattle - Colman Park, 1936 (29877459635).jpg",
+      "File:Mount Baker Park HD NRHP 100002975 King County, WA.jpg",
+      "File:Mount Baker Park HD2 NRHP 100002975 King County, WA.jpg",
+      "File:Mount Baker Park HD3 NRHP 100002975 King County, WA.jpg",
+      "File:Mount Baker Park HD4 NRHP 100002975 King County, WA.jpg",
+      "File:Photograph of a bench (OpenBenches 2092).jpg",
+      "File:Colman Park and Dose Terrace2 NRHP 100004959 King Couny, WA.jpg",
+      "File:Colman Park and Dose Terrace NRHP 100004959 King Couny, WA.jpg",
+      "File:Frink Park2 NRHP 100004646 King County, WA.jpg",
+      "File:Frink Park3 NRHP 100004646 King County, WA.jpg",
+      "File:Mount Baker Park and Boulevard NRHP 100004961 King County, WA.jpg",
+      "File:Mount Baker Park and boathouse, Seattle 1920s (6940266579).jpg",
+      "File:Jesse C. Bowles House front view.jpg",
+      "File:Jesse C. Bowles House street view.jpg"
+    ]
+  },
+  "beach_osm_w354710380": {
+    "reject": [
+      "File:USACE Laurel River Dam and Lake.jpg"
+    ]
+  },
+  "beach_osm_w355814424": {
+    "reject": [
+      "File:Cranes in Upper New York Bay 2.jpg",
+      "File:Toroidheadendjeh.JPG",
+      "File:South Brooklyn Community HS 173 Conover St jeh.jpg",
+      "File:185 Van Dyke Street Red Hook 1.jpg",
+      "File:185 Van Dyke Street Red Hook 2.jpg",
+      "File:Red Hook blocks.jpg",
+      "File:Statue of Liberty and Upper New York Bay from Valentino Pier 1.jpg",
+      "File:Sailboat in New York Upper Bay.jpg",
+      "File:Statue of Liberty and Upper New York Bay from Valentino Pier 2.jpg",
+      "File:Statue of Liberty and Upper New York Bay from Valentino Pier 5.jpg",
+      "File:Statue of Liberty and Upper New York Bay from Valentino Pier 6.jpg",
+      "File:Statue of Liberty and Upper New York Bay from Valentino Pier 7.jpg",
+      "File:Statue of Liberty and Upper New York Bay from Valentino Pier 8.jpg",
+      "File:Statue of Liberty and Upper New York Bay from Valentino Pier 9.jpg",
+      "File:Statue of Liberty and Upper New York Bay from Valentino Pier 10.jpg",
+      "File:Valentino Pier 2.jpg",
+      "File:Valentino Pier 1.jpg",
+      "File:Valentino Pier 4.jpg",
+      "File:Valentino Pier 3.jpg",
+      "File:Valentino Pier and Upper New York Bay 1.jpg",
+      "File:Water Taxi between Red Hook and Liberty Island.jpg",
+      "File:185 Van Dyke Street Red Hook 2d.jpg",
+      "File:Over East river - panoramio.jpg",
+      "File:Water fountain by Valentino Pier (50003).jpg",
+      "File:Red Hook, Brooklyn, NY, USA - panoramio.jpg",
+      "File:Red Hook, Brooklyn, NY, USA - panoramio (1).jpg",
+      "File:Red Hook, Brooklyn, NY, USA - panoramio (2).jpg",
+      "File:Red Hook, Brooklyn, NY, USA - panoramio (4).jpg",
+      "File:Red Hook, Brooklyn, NY, USA - panoramio (5).jpg",
+      "File:Red Hook, Brooklyn, NY, USA - panoramio (6).jpg",
+      "File:Red Hook, Brooklyn, NY, USA - panoramio (7).jpg",
+      "File:Revolutionary War Heritage Trail 20210114 134128.jpg",
+      "File:MG 9449 Katya Soldak Lerman 2016 sm.jpg",
+      "File:United Sandwiches of America (53022819735).jpg",
+      "File:QM2 NY 01 07 2025.jpg",
+      "File:Valentino Pier, Brooklyn, New York, US.jpg",
+      "File:Waterfront Museum, Brooklyn, New York, US.jpg",
+      "File:Sunny's Bar Interior Seating Area.jpg",
+      "File:Sunny's Bar Interior.jpg",
+      "File:Sunny's Bar.jpg"
+    ]
+  },
+  "beach_osm_w35681957": {
+    "reject": [
+      "File:North Shore Chateau - panoramio (1).jpg"
+    ],
+    "use": "File:Devils Lake - panoramio.jpg"
+  },
+  "beach_osm_w35757132": {
+    "reject": [
+      "File:Fall Foliage on the South Shore of Devil's Lake - panoramio.jpg"
+    ],
+    "use": "File:Devil's Lake and the West Bluff - panoramio.jpg"
+  },
+  "beach_osm_w366221997": {
+    "reject": [
+      "File:Sister Bay Harbor - panoramio.jpg"
+    ]
+  },
+  "beach_osm_w371534632": {
+    "reject": [
+      "File:Le soleil se lève sur l'Atlantique à Pompano Beach, Florida. The sunrise on the ocean - panoramio.jpg",
+      "File:Pompano Beach, FL, USA - panoramio (14).jpg",
+      "File:Pompano Beach, FL, USA - panoramio (4).jpg",
+      "File:- panoramio (2294).jpg",
+      "File:Pompano Beach, FL, USA - panoramio (6).jpg",
+      "File:Pompano Beach, FL, USA - panoramio (7).jpg",
+      "File:Pompano Beach, FL, USA - panoramio (8).jpg",
+      "File:Pompano Beach, FL, USA - panoramio (15).jpg",
+      "File:A1A at FL 844 (39022776920).jpg"
+    ]
+  },
   "beach_osm_w37808275": {
     "reject": [
       "File:Embassy Suites at Sunset, Oxnard, CA, USA, May 2009 - panoramio.jpg",
@@ -185,9 +1523,25 @@
       "File:Ocean-view suites at Embassy Suites Oxnard, CA, May 2009 - panoramio.jpg"
     ]
   },
+  "beach_osm_w380010857": {
+    "use": "File:Sunday beach (36007903620).jpg"
+  },
+  "beach_osm_w380116619": {
+    "use": "File:Sunrise surfing, pre-Erika (20353310004).jpg"
+  },
+  "beach_osm_w380319056": {
+    "reject": [
+      "File:Raised Ranch - Fairfield Beach, Connecticut.jpg"
+    ]
+  },
   "beach_osm_w38336800": {
     "reject": [
       "File:Checking out the surf - panoramio.jpg"
+    ]
+  },
+  "beach_osm_w38485627": {
+    "reject": [
+      "File:Bubbleswatersurface.jpg"
     ]
   },
   "beach_osm_w389455903": {
@@ -205,11 +1559,49 @@
       "File:California Coast National Monument, Sea Ranch Task Force, Ukiah Field Office (50166812983).jpg"
     ]
   },
+  "beach_osm_w397895973": {
+    "reject": [
+      "File:Beverly-Triton Beach Park.jpg"
+    ]
+  },
   "beach_osm_w39970023": {
     "reject": [
       "File:\"Generations,\" Pacifica.jpg",
       "File:Pacifica beach planning a resistance event.jpg",
       "File:Pacifica, resist event.jpg"
+    ]
+  },
+  "beach_osm_w400475701": {
+    "reject": [
+      "File:Lake Placid Brewery (44626166530).jpg",
+      "File:Lake Placid 101505 077.jpg",
+      "File:Swim Ironman Lake Placid 2012.jpg",
+      "File:Jack Shea Arena (2913393146).jpg",
+      "File:Jack Shea Arena (2912546145).jpg",
+      "File:Mirror Lake 101505 078 (2912546827).jpg",
+      "File:Jack Shea Arena (2913393522).jpg",
+      "File:Mirror Lake 101505 079 (2912546861).jpg",
+      "File:Olympic Speed Skating Oval (44626118610).jpg",
+      "File:Olympic Speed Skating Oval FRONT (44626121140).jpg",
+      "File:Olympic Speed Skating Oval (44626123340).jpg",
+      "File:Olympic Speed Skating Oval (31503290207).jpg",
+      "File:Olympic Speed Skating Oval (45530161745).jpg",
+      "File:Olympic Speed Skating Oval (45530159765).jpg",
+      "File:Chevy Bobsled on Display (45530167195).jpg",
+      "File:Whiteface Lake Placid Olympic Center (45530168925).jpg",
+      "File:Skating (45530172785).jpg",
+      "File:1932 Ice Rink Lake Placid (45530171475).jpg",
+      "File:Jack Shea Arena (45530170245).jpg",
+      "File:Whiteface Lake Placid Olympic Center (45530174775).jpg",
+      "File:EmpireStateWinterGames2020OpeningCeremony.jpg",
+      "File:Olympic Speed Skating Oval (Lake Placid).jpg",
+      "File:US Post Office USPS building Lake Placid NY 2024-07-10 09-56-51.jpg",
+      "File:Lake Placid Middle and High School sign Lake Placid NY 2024-07-09 19-37-19.jpg",
+      "File:Adirondack Community Church side Lake Placid NY 2024-07-10 09-56-46.jpg",
+      "File:Greetings from Lake Placid, New York - Large Letter Postcard (8570659141).jpg",
+      "File:Lea Serna 2025 Skate America Practice 02.jpg",
+      "File:2025 Skate America coaches at practice 03.jpg",
+      "File:Hana Yoshida 2025 Skate America Short Program 02.jpg"
     ]
   },
   "beach_osm_w415221480": {
@@ -225,9 +1617,92 @@
       "File:Labor Day Weekend 2009, South Lake Tahoe, CA - panoramio.jpg"
     ]
   },
+  "beach_osm_w425388046": {
+    "reject": [
+      "File:Lakeview Park in Racine, Wisconsin, US.jpg"
+    ]
+  },
+  "beach_osm_w43439683": {
+    "reject": [
+      "File:Smith Cove trestle remains (1), January 2013.JPG",
+      "File:Smith Cove trestle remains from Niantic River Road, January 2013.JPG",
+      "File:Smith Cove trestle remains (2), January 2013.JPG",
+      "File:Smith Cove trestle remains (3), May 2014.JPG",
+      "File:West abutment of Smith Cove trestle, December 2023.jpg",
+      "File:Smith Cove trestle remains (4), December 2023.jpg",
+      "File:Smith Cove trestle remains (5), December 2023.jpg",
+      "File:Smith Cove trestle remains (6), December 2023.jpg",
+      "File:Houses viewed across Kearny Cove, December 2023.jpg"
+    ]
+  },
+  "beach_osm_w438218314": {
+    "reject": [
+      "File:Leaf on beach ogunquit.JPG"
+    ]
+  },
+  "beach_osm_w45403811": {
+    "reject": [
+      "File:Airplane over Lake Harriet 2017-10-04.jpg"
+    ],
+    "use": "File:Lake Harriet Park 02.jpg"
+  },
+  "beach_osm_w45427902": {
+    "reject": [
+      "File:Grand Rounds Bike Path, Lake Calhoun Park, Minneapolis (17404147482).jpg"
+    ],
+    "use": "File:Minneapolis Skyline from Thomas Beach, Lake Calhoun (17208998350).jpg"
+  },
+  "beach_osm_w469663514": {
+    "reject": [
+      "File:Bubbleswatersurface.jpg"
+    ]
+  },
+  "beach_osm_w471777784": {
+    "reject": [
+      "File:Aluminum can shredded by Lake MIchigan.jpg",
+      "File:Physical weathering styrofoam cup Lake MIchigan.jpg",
+      "File:Miller Dunes - panoramio.jpg",
+      "File:Niveo aeolian clump Gary.jpg",
+      "File:Spongy ice ball Lake Street.jpg",
+      "File:Many spongy ice balls.jpg",
+      "File:Plastic drum buried in beach sand Lake Street.jpg",
+      "File:Sand coated shelf ice Lake Street 2.jpg",
+      "File:Sand and snow interlayered.jpg",
+      "File:Balloon ribbons in sand Lake Street.jpg"
+    ]
+  },
+  "beach_osm_w471777785": {
+    "reject": [
+      "File:Marquette Park (Gary, IN) - Lakefront Park Bathhouse-Aquatorium.jpg"
+    ]
+  },
+  "beach_osm_w474827585": {
+    "reject": [
+      "File:Palm Bay-Melbourne-Titusville, FL, FL, USA - panoramio (1).jpg"
+    ]
+  },
+  "beach_osm_w475420688": {
+    "reject": [
+      "File:4th Riders Schroon Lake (29344615438).jpg",
+      "File:Capital District Youth Pipe Band (43268958151).jpg",
+      "File:4th Riders (29353406168).jpg",
+      "File:Flying Farmer (29349809998).jpg",
+      "File:DeLuxe 4th Schroon Lake (29343603398).jpg",
+      "File:Small Town 4th of July Parade (42487828924).jpg",
+      "File:Schroon Lake Parade - Flickr - Mobilus In Mobili.jpg"
+    ]
+  },
   "beach_osm_w481466133": {
     "reject": [
       "File:Looking for Treasure on the Beach (8508501259).jpg"
+    ]
+  },
+  "beach_osm_w482125045": {
+    "use": "File:Beach scene in Hillsboro Beach, FL.JPG"
+  },
+  "beach_osm_w484051446": {
+    "reject": [
+      "File:Withrows on the Beach.jpg"
     ]
   },
   "beach_osm_w488626545": {
@@ -242,9 +1717,65 @@
       "File:Lake Arrowhead from Flight Between Las Vegas, Nevada and Orange County, California (6575778879).jpg"
     ]
   },
+  "beach_osm_w492151565": {
+    "reject": [
+      "File:2008-05-30, Joe Hamel Beach, Bay View State Park, Washington, 01.jpg",
+      "File:2008-05-30, Joe Hamel Beach, Bay View State Park, Washington, 02.jpg",
+      "File:2008-05-30, Joe Hamel Beach, Bay View State Park, Washington, 04.jpg",
+      "File:2008-05-30, Joe Hamel Beach, Bay View State Park, Washington, 07.jpg"
+    ]
+  },
   "beach_osm_w497953611": {
     "reject": [
       "File:Mattole Beach, King Range National Conservation Area (32959984952).jpg"
+    ]
+  },
+  "beach_osm_w521923040": {
+    "reject": [
+      "File:Serpentine Rocks, West Beach - Flickr - brewbooks (1).jpg"
+    ]
+  },
+  "beach_osm_w53721111": {
+    "reject": [
+      "File:Buono Beach fountain SI jeh.jpg"
+    ]
+  },
+  "beach_osm_w547248990": {
+    "reject": [
+      "File:LakeComoMT ElCapitanLodge.jpg",
+      "File:LakeComoMT HaywardLodge1.jpg",
+      "File:LakeComoMT HaywardLodge2.jpg"
+    ]
+  },
+  "beach_osm_w549959316": {
+    "reject": [
+      "File:CT 156 Niantic Bay bridge.JPG",
+      "File:Sunbeam VI (3593752000).jpg",
+      "File:Captain Johns Sunbeam Fleet (3593749708).jpg",
+      "File:Old and new Niantic River bridges, August 2012.JPG",
+      "File:Niantic - panoramio.jpg",
+      "File:Niantic River Bridge, June 2013.JPG",
+      "File:Niantic River Bridge partially open, June 2013.JPG",
+      "File:North side of Niantic River Bridge, June 2013.JPG",
+      "File:Shore Line East train on Niantic River Bridge, June 2013.JPG",
+      "File:Vertical clearance scale at Niantic River Bridge, June 2013.JPG",
+      "File:Niantic Boardwalk, June 2013.JPG",
+      "File:Deck of Niantic River drawbridge, December 2024.JPG",
+      "File:Embankment from former Niantic River swing bridge, December 2024.jpg",
+      "File:Niantic River road bridge, December 2024.jpg",
+      "File:Shore Line East train crossing Niantic River drawbridge, December 2024.JPG",
+      "File:Shore Line East train in Niantic (1), December 2024.JPG",
+      "File:Shore Line East train in Niantic (2), December 2024.JPG"
+    ]
+  },
+  "beach_osm_w572618114": {
+    "reject": [
+      "File:Fort Lauderdale Beach Blvd.jpg"
+    ]
+  },
+  "beach_osm_w57883632": {
+    "reject": [
+      "File:Seattle - Aerial of Matthews Beach, 1964 (51821130715).jpg"
     ]
   },
   "beach_osm_w583044500": {
@@ -252,9 +1783,170 @@
       "File:Kalaoa permanent settlement.jpg"
     ]
   },
+  "beach_osm_w588615330": {
+    "use": "File:Grand Canyon National Park Phantom Ranch Boat Beach 0042 (6705382071).jpg"
+  },
+  "beach_osm_w60786354": {
+    "reject": [
+      "File:Lake Hiawatha Park emptied swimming pool.jpg"
+    ]
+  },
+  "beach_osm_w612794859": {
+    "reject": [
+      "File:Beachhouse.jpg"
+    ]
+  },
+  "beach_osm_w712024974": {
+    "reject": [
+      "File:Minnesota State Senator Sandy Pappas.jpg",
+      "File:Minnesota State Senators in Deephaven, Minnesota.jpg"
+    ]
+  },
+  "beach_osm_w718444765": {
+    "reject": [
+      "File:South Padre Sand (4170309531).jpg"
+    ]
+  },
+  "beach_osm_w765253500": {
+    "reject": [
+      "File:Bridge over Mousam River, Parson's Beach, Kennebunk, Maine, US (PPL1-Corrected) julesvernex2.jpg"
+    ]
+  },
+  "beach_osm_w806498655": {
+    "reject": [
+      "File:North Beach, Westwood, United States (Unsplash).jpg"
+    ]
+  },
+  "beach_osm_w81679335": {
+    "reject": [
+      "File:Life on a Grain of Sand 2 (4477990850).jpg",
+      "File:Life on a Grain of Sand 3 (4478011500).jpg"
+    ]
+  },
+  "beach_osm_w82009619": {
+    "reject": [
+      "File:Life on a Grain of Sand 2 (4477990850).jpg",
+      "File:Life on a Grain of Sand 3 (4478011500).jpg"
+    ]
+  },
+  "beach_osm_w82587154": {
+    "reject": [
+      "File:Offshore Surface Moorings (OOI 311).jpg",
+      "File:Arbacia punctulata 1.jpg",
+      "File:Littorina littorea 001.jpg",
+      "File:Syntactic foam sphere.jpg",
+      "File:Aft Deck of RV Sikuliaq.jpg",
+      "File:Agelenidae sp. web (5033351839).jpg",
+      "File:Agelenidae sp. web (5033347907).jpg",
+      "File:Agelenidae sp. web (5033344279).jpg",
+      "File:Baskets of buoys (16295834086).jpg",
+      "File:Dock Lighting - Flickr - treegrow.jpg",
+      "File:Dock Lighting - Flickr - treegrow (1).jpg",
+      "File:Mushroom Loot - Flickr - treegrow.jpg",
+      "File:Mushroom ID Station at the Bioblitz Base Camp Lab - Flickr - treegrow.jpg",
+      "File:Bioblitz Base Camp Sign - Flickr - treegrow.jpg",
+      "File:The BioBlitz Conductor - Flickr - treegrow.jpg",
+      "File:Rachel Carson Monument.jpg",
+      "File:Littorina littorea 002.jpg",
+      "File:MBL Main Brick Building, aka the Lillie Laboratory.jpg",
+      "File:Details of the MBL Lillie Laboratory.jpg",
+      "File:Marine Biological Laboratory Loeb Laboratory.jpg",
+      "File:C.V. Starr Laboratory, MBL.jpg",
+      "File:Rowe Laboratory, MBL.jpg",
+      "File:Historic Candle House, Woods Hole.jpg",
+      "File:Docks - Woods Hole, Massachusetts, USA - September 30, 2023.jpg",
+      "File:2011-08-05 Woods Hole 01.JPG",
+      "File:2011-08-05 Woods Hole 02.JPG",
+      "File:2011-08-05 Woods Hole 03.JPG",
+      "File:Pioneer 15 Team awaiting departure (OOI 310).jpg",
+      "File:Black Girls Dive Foundation Students Explore an AUV (OOI 798).jpg"
+    ]
+  },
+  "beach_osm_w830548786": {
+    "reject": [
+      "File:Downtown St. Petersburg Florida from Spa Beach Park.JPG",
+      "File:Spa Beach Bistro - St Petersburg Florida, Feb 2024.jpg",
+      "File:St. Petersburg, FL, USA - panoramio.jpg",
+      "File:St. Petersburg, FL, USA - panoramio (2).jpg",
+      "File:St. Petersburg, FL, USA - panoramio (3).jpg",
+      "File:St. Petersburg, FL, USA - panoramio (5).jpg",
+      "File:The Pier, St. Pitersburg, FL - panoramio.jpg",
+      "File:The Pier, St Petersburg, FL, USA - panoramio.jpg",
+      "File:View of Albert Whitted Airport from The Pier - panoramio.jpg",
+      "File:Vinoy Basin - St. Petersburg, Florida - panoramio.jpg",
+      "File:St. Petersburg Pier - panoramio.jpg",
+      "File:St.Petersburg,Florida,USA - panoramio.jpg",
+      "File:St.Petersburg,Florida,USA. - panoramio (1).jpg",
+      "File:St.Petersburg,Florida,USA. - panoramio (18).jpg",
+      "File:Saint Petersburg,Florida,USA. - panoramio (1).jpg",
+      "File:Sunshine City Sunset (39140527015).jpg",
+      "File:Sitting by the dock on the bay. (28240365509).jpg",
+      "File:Doc Ford's Rum Bar and Grille on the new St Petersburg Pier (50220515643).jpg",
+      "File:Downtown St. Petersburg from St. Pete Pier.jpg",
+      "File:2021 St. Pete Pier 3.jpg",
+      "File:2021 Vinoy Renaissance Resort, St. Petersburg.jpg",
+      "File:Outdoor dining at night - Restaurant, St. Petersburg, Florida 2020.jpg",
+      "File:Event-Lecture hall, St. Petersburg Museum of History, St. Petersburg, FL.jpg",
+      "File:Collections Archive, St. Petersburg Museum of History, St. Petersburg, FL.jpg",
+      "File:Exhibit-Piers Through the Years, St. Petersburg Museum of History, St. Petersburg, FL.jpg",
+      "File:2024-Front entrance, St. Petersburg Museum of History, St. Petersburg, FL-01.jpg",
+      "File:2024-Front entrance, St. Petersburg Museum of History, St. Petersburg, FL-02.jpg",
+      "File:Local history exhibit, St. Petersburg Museum of History, St. Petersburg, FL-01.jpg",
+      "File:Gallery display-Florida Highwaymen Painting Paradise, St. Petersburg Museum of History, St. Petersburg, FL 07.jpg",
+      "File:Local history exhibit, St. Petersburg Museum of History, St. Petersburg, FL 09.jpg",
+      "File:Research library, St. Petersburg Museum of History, St. Petersburg, FL 12.jpg",
+      "File:Research Center, St. Petersburg Museum of History, St. Petersburg, FL 11.jpg",
+      "File:Little Cooperstown, St. Petersburg Museum of History, St. Petersburg, FL.jpg",
+      "File:Pier Point, St. Pete Pier, St. Petersburg, FL.jpg",
+      "File:Pier Point structure, St. Pete Pier, St. Petersburg, FL-02.jpg",
+      "File:Tampa Bay Watch Discovery Center & Pier Point, St. Pete Pier, St. Petersburg, FL.jpg",
+      "File:St. Pete Pier (54358549908).jpg",
+      "File:Tampa Bay Watch Discovery Center (54358729070).jpg",
+      "File:St. Petersburg Museum of History (SPMOH) (54358732850).jpg",
+      "File:St. Petersburg FL 2024.jpg",
+      "File:Witchgrass Wednesday Feb 18.jpg"
+    ]
+  },
+  "beach_osm_w83146804": {
+    "reject": [
+      "File:Ted and Allie on beach, Hyannis (2061665124).jpg",
+      "File:Ted on beach (2060878309).jpg"
+    ]
+  },
+  "beach_osm_w844907873": {
+    "reject": [
+      "File:Trunk Bay - panoramio.jpg",
+      "File:Trunk Bay in Virgin Islands National Park. The islands to the left are the British Virgin Islands, only a hop skip and a jump away - panoramio.jpg"
+    ]
+  },
   "beach_osm_w856103051": {
     "reject": [
       "File:Keiki playing in the sand (45251304075).jpg"
+    ]
+  },
+  "beach_osm_w86771896": {
+    "reject": [
+      "File:Nicolet Bay Store (53920471186).jpg",
+      "File:Nicolet Bay Store (53920727803).jpg"
+    ]
+  },
+  "beach_osm_w887544662": {
+    "reject": [
+      "File:This photo was not staged, this is literally stuff that happens when you chill with iguanas at the beach - panoramio.jpg"
+    ]
+  },
+  "beach_osm_w89274059": {
+    "reject": [
+      "File:BTC-4C coach on CapeFLYER at Buzzards Bay.JPG",
+      "File:CapeFLYER first run at Buzzards Bay.JPG",
+      "File:Buzzards Bay station HDR.jpg",
+      "File:BTC-4A coaches on the CapeFLYER.JPG",
+      "File:MBTA locomotive 010 at Buzzards Bay on CapeFLYER trial run.JPG"
+    ]
+  },
+  "beach_osm_w912826399": {
+    "reject": [
+      "File:SNE embankment on East Brimfield Lake, June 2021.JPG"
     ]
   },
   "beach_osm_w965356956": {

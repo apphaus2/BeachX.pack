@@ -181,6 +181,17 @@ class PhotoTests(unittest.TestCase):
             self.assertIsNone(got["b"]["photo_url"])
             (raw / "commons" / "items.json").write_text(json.dumps({"found": {}, "search": ["b"]}))
             self.assertNotIn("b", commons.fresh(raw, [rec], {}))  # meant to be searched, not reached
+            (raw / "commons_near").mkdir()
+            page = "https://commons.wikimedia.org/wiki/File:"
+            (raw / "commons_near" / "b.json").write_text(json.dumps({"response": {"files": [
+                photo("Test Beach.jpg", page=page + "Ranked.jpg"),
+                photo("Stand, 8th Street.jpg", page=page + "Picked.jpg")]}}))
+            pick = lambda use: commons.fresh(raw, [rec], {}, use)["b"]["photo_page_url"]  # noqa: E731
+            self.assertEqual(pick({}), page + "Ranked.jpg")
+            self.assertEqual(pick({"b": "File:Stand, 8th Street.jpg"}), page + "Picked.jpg")
+            (raw / "commons" / "files.json").write_text(json.dumps({"found": {
+                "File:Far end.jpg": photo("Far end.jpg", page=page + "Far.jpg")}}))
+            self.assertEqual(pick({"b": "File:Far end.jpg"}), page + "Far.jpg")  # asked for by title
 
 
 @full

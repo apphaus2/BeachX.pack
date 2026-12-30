@@ -17,6 +17,7 @@ import re
 SEARCH_M = 500
 RIVER = {"river", "canal", "stream", "riverbank", "ditch", "drain", "oxbow", "rapids"}
 SEA_WATER = {"lagoon", "harbour", "bay", "cove", "tidal_pool", "sea", "strait", "fjord"}
+SEA_WITHIN_KM = 100.0  # water farther than this from every tide station is no sea
 OPENS_TO_SEA_M = 10.0  # a water polygon this close to the coastline opens to the sea
 
 # A river, canal, or stream mapped only as a centre line becomes a strip of

@@ -4,8 +4,9 @@
                         "water_edge": [[[21.27, -157.82], [21.27, -157.81]]],
                         "reason": "two beaches mapped as one", "date": "2026-10-20"}}
 
-`reason` and `date` are required; `name`, `tier`, and `water_edge` are each
-optional. A name override replaces the OSM name (the OSM name is kept in
+`reason` and `date` are required; `name`, `tier`, `water_edge`, and `drop` are
+each optional. `"drop": true` leaves the thing out of the pack: it is no beach
+(a golf bunker, a salon tagged as a resort). A name override replaces the OSM name (the OSM name is kept in
 `override.osm_name`), and is applied before scoring. A tier override is
 applied after scoring and wins. A water edge override replaces the detected
 water edge (polylines of [lat, lng]) and so the grid's heading and water
@@ -20,7 +21,7 @@ from pathlib import Path
 
 from .score import TIERS
 
-FIELDS = ("name", "tier", "water_edge")
+FIELDS = ("name", "tier", "water_edge", "drop")
 REQUIRED = ("reason", "date")
 
 
@@ -41,6 +42,8 @@ def validate(data: dict) -> dict:
             raise ValueError(f"{where}: tier must be one of {TIERS}")
         if "name" in ov and not (isinstance(ov["name"], str) and ov["name"].strip()):
             raise ValueError(f"{where}: name must be a non-empty string")
+        if ov.get("drop", True) is not True:
+            raise ValueError(f"{where}: drop is true or left out")
         edge = ov.get("water_edge")
         if edge is not None and not (isinstance(edge, list) and all(
                 isinstance(line, list) and len(line) >= 2 and all(

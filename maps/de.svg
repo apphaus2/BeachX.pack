@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="821.4" height="964" viewBox="0 0 821.4 964" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13">
+<title>Delaware (DE) beach coverage</title>
+<defs>
+<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#e2e2e2"/><path d="M0 0V6" stroke="#a6a6a6" stroke-width="1.6"/></pattern>
+<clipPath id="mapclip"><rect x="16" y="40" width="435.4" height="900"/></clipPath>
+<path id="outline" fill-rule="evenodd" d="M176.7 166.6 176 173.3 173.8 178.9 168.7 184.4 168.6 186.2 165.6 189.9 161.7 191.2 158.6 195.8 156 197 153.9 200.4 153.6 205 154.9 211.4 154.6 212.9 156.3 217.3 161.6 221.6 163.8 222.1 168.3 227.8 172 228.3 174.3 229.8 175.2 231.3 175.6 237.9 172.3 245 165.4 253.8 166.5 256.1 168.3 257 168.7 259.3 168.4 268.5 167.4 270.9 167.2 274.9 167.5 277.4 168.6 278.6 163.6 279.9 153.8 280.6 151.7 288.2 153.1 304.6 189.8 345.3 195.3 353.9 206.7 364.7 264.1 426.6 297.4 481.9 324 529.6 334.8 543.3 405.4 702 405.8 703.1 404.8 704.3 406.7 715.7 406.2 729.2 411.5 766.1 411.9 796.9 414.1 800.8 415.8 808.4 419.7 858.7 420.1 877.3 419.2 904.5 222.4 904.1 151.8 902.1 91.4 899.4 47.4 188.7 47.4 145.3 54.3 145.3 61.7 128 72.4 112.3 85.7 98.9 101.4 88.3 117.6 81.1 135.3 76.7 153.4 75.2 171.7 76.7 186.2 80.1 200 85.3 212.9 92.3 225 101 209.7 108.2 204 113.7 204.6 114.1 203.2 117.4 198.7 120.8 196 131.2 192.4 138.5 192.7 141 191.7 143.7 192.1 148.9 190.7 150.4 189.4 150.4 187.9 149.1 186.5 149.8 184.9 152.1 182.8 158 178.1 160.2 176.6 162.2 176.7 166.6Z"/>
+</defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16" y="26" font-size="18" font-weight="600" fill="#1f2328">Delaware (DE) beach coverage</text>
+<rect x="16" y="40" width="435.4" height="900" fill="#eaf2f8" stroke="#c9d6e0"/>
+<g clip-path="url(#mapclip)">
+<use id="land" xlink:href="#outline" fill="#fdfcf6" stroke="none"/>
+<g id="tiles-pulled" fill="none" stroke="#4f83b3" stroke-width="0.8" stroke-opacity="0.7">
+<rect x="33.3" y="57.3" width="400.8" height="865.4"><title>DE_38N_76W (pulled)</title></rect>
+</g>
+<g id="tiles-missing" fill="url(#hatch)" fill-opacity="0.75" stroke="#7d7d7d" stroke-width="1" stroke-dasharray="5 3">
+</g>
+<use xlink:href="#outline" fill="none" stroke="#5a5a5a" stroke-width="0.8" stroke-linejoin="round"/>
+<g id="beaches">
+<g class="minor nogrid" fill="none" stroke="#6e6e6e" stroke-width="1.1">
+<circle cx="382.8" cy="848.9" r="1.9"/>
+</g>
+<g class="minor" fill="#fa9fb5" stroke="#ae017e" stroke-width="0.5">
+<circle cx="372.1" cy="805.9" r="1.9"/>
+<circle cx="377.6" cy="762.6" r="1.9"/>
+<circle cx="378.6" cy="752.6" r="1.9"/>
+<circle cx="389" cy="880.6" r="1.9"/>
+<circle cx="369.6" cy="802.2" r="1.9"/>
+<circle cx="386.6" cy="835.4" r="1.9"/>
+<circle cx="385.2" cy="817" r="1.9"/>
+<circle cx="365" cy="828.1" r="1.9"/>
+<circle cx="374" cy="828.4" r="1.9"/>
+<circle cx="369.1" cy="695.8" r="1.9"/>
+<circle cx="344.9" cy="704.6" r="1.9"/>
+<circle cx="356.8" cy="707.1" r="1.9"/>
+<circle cx="356.9" cy="821.3" r="1.9"/>
+<circle cx="131.7" cy="202" r="1.9"/>
+<circle cx="282.1" cy="641" r="1.9"/>
+<circle cx="379.5" cy="895.7" r="1.9"/>
+<circle cx="382.7" cy="860" r="1.9"/>
+<circle cx="170" cy="343.1" r="1.9"/>
+<circle cx="143.6" cy="275.6" r="1.9"/>
+<circle cx="169.4" cy="344" r="1.9"/>
+<circle cx="176.9" cy="360" r="1.9"/>
+<circle cx="177.2" cy="360.3" r="1.9"/>
+<circle cx="177.7" cy="361" r="1.9"/>
+<circle cx="178" cy="361.5" r="1.9"/>
+<circle cx="177" cy="360.1" r="1.9"/>
+<circle cx="177.2" cy="360.5" r="1.9"/>
+<circle cx="176.5" cy="359.4" r="1.9"/>
+<circle cx="169.5" cy="345" r="1.9"/>
+<circle cx="206.1" cy="387.5" r="1.9"/>
+<circle cx="227.8" cy="539.6" r="1.9"/>
+<circle cx="365" cy="702.8" r="1.9"/>
+<circle cx="340.8" cy="811.9" r="1.9"/>
+<circle cx="364.7" cy="761.5" r="1.9"/>
+<circle cx="369.2" cy="762.8" r="1.9"/>
+<circle cx="366.6" cy="761.8" r="1.9"/>
+<circle cx="331.6" cy="696.9" r="1.9"/>
+<circle cx="317.8" cy="683.4" r="1.9"/>
+<circle cx="306.3" cy="670" r="1.9"/>
+<circle cx="298.8" cy="660.9" r="1.9"/>
+<circle cx="291.2" cy="651.6" r="1.9"/>
+<circle cx="373.4" cy="716.2" r="1.9"/>
+<circle cx="150.4" cy="184.1" r="1.9"/>
+<circle cx="231.3" cy="544.7" r="1.9"/>
+<circle cx="381.3" cy="804.5" r="1.9"/>
+<circle cx="380.4" cy="803" r="1.9"/>
+<circle cx="379.1" cy="780.6" r="1.9"/>
+<circle cx="376.3" cy="735.1" r="1.9"/>
+<circle cx="382.2" cy="788.9" r="1.9"/>
+<circle cx="380.4" cy="765.2" r="1.9"/>
+</g>
+<g class="secondary nogrid" fill="none" stroke="#6e6e6e" stroke-width="1.1">
+<circle cx="389.4" cy="892.2" r="2.8"/>
+</g>
+<g class="secondary" fill="#dd3497" stroke="#ffffff" stroke-width="0.5">
+<circle cx="379.3" cy="758.2" r="2.8"/>
+<circle cx="341.8" cy="809.4" r="2.8"/>
+<circle cx="378.3" cy="904.3" r="2.8"/>
+<circle cx="142.2" cy="187.2" r="2.8"/>
+</g>
+<g class="primary" fill="#7a0177" stroke="#ffffff" stroke-width="0.5">
+<circle cx="377.5" cy="744.2" r="4"><title>Rehoboth Beach</title></circle>
+<circle cx="387.7" cy="852.4" r="4"><title>Bethany Beach</title></circle>
+<circle cx="271.8" cy="622.9" r="4"><title>Slaughter Beach</title></circle>
+<circle cx="353.8" cy="707.1" r="4"><title>Lewes Public Beach</title></circle>
+</g>
+</g>
+</g>
+<g id="summary" fill="#1f2328">
+<text x="475.4" y="54">Run date 2026-12-30   pack_hash f85004cecc2f</text>
+<text x="475.4" y="73">Beaches 59: primary 4, secondary 5, minor 50</text>
+<text x="475.4" y="92">Water: sea 57, lake 1, river 0, none 1</text>
+<text x="475.4" y="111">With grid 57 (without 2),  terrain heights 57,  tide station 58</text>
+<text x="475.4" y="130">Tiles pulled 1 of 1 (0 coastal, 1 inland; raw</text>
+<text x="475.4" y="149">  2026-12)</text>
+<text x="475.4" y="168">Sources skipped or with errors: none</text>
+<text x="475.4" y="187">outline: US Census TIGER/Line 2024</text>
+</g>
+<g id="legend" fill="#1f2328">
+<circle cx="483.4" cy="219" r="4" fill="#7a0177" stroke="#7a0177" stroke-width="0.5"/>
+<text x="499.4" y="223.5">primary</text>
+<circle cx="483.4" cy="238" r="2.8" fill="#dd3497" stroke="#dd3497" stroke-width="0.5"/>
+<text x="499.4" y="242.5">secondary</text>
+<circle cx="483.4" cy="257" r="1.9" fill="#fa9fb5" stroke="#ae017e" stroke-width="0.5"/>
+<text x="499.4" y="261.5">minor</text>
+<circle cx="483.4" cy="276" r="2.8" fill="none" stroke="#6e6e6e" stroke-width="1.1"/>
+<text x="499.4" y="280.5">no grid (any tier)</text>
+<rect x="476.4" y="289" width="14" height="12" fill="none" stroke="#4f83b3" stroke-opacity="0.7"/>
+<text x="499.4" y="299.5">tile pulled</text>
+<rect x="476.4" y="308" width="14" height="12" fill="url(#hatch)" stroke="#7d7d7d" stroke-dasharray="5 3"/>
+<text x="499.4" y="318.5">tile not yet pulled</text>
+<rect x="476.4" y="327" width="14" height="12" fill="#fdfcf6" stroke="#5a5a5a" stroke-width="0.8"/>
+<text x="499.4" y="337.5">state outline</text>
+</g>
+<text x="805.4" y="958" font-size="10" fill="#57606a" text-anchor="end">Beaches © OpenStreetMap contributors (ODbL); outline US Census TIGER/Line</text>
+</svg>

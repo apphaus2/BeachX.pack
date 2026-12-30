@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="932" height="1125" viewBox="0 0 932 1125" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13">
+<title>Arizona (AZ) beach coverage</title>
+<defs>
+<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#e2e2e2"/><path d="M0 0V6" stroke="#a6a6a6" stroke-width="1.6"/></pattern>
+<clipPath id="mapclip"><rect x="16" y="40" width="763.1" height="900"/></clipPath>
+<path id="outline" fill-rule="evenodd" d="M545 61.9 577.5 61.9 580.1 62.8 758 62.6 757.4 918.2 504.5 918.2 359.2 862.4 37.4 742.8 37.1 740.6 38.8 739.8 37.4 738.2 38.8 736.4 38.4 734.9 40.2 733.3 40 731.4 38.3 732.9 37.4 732.5 38.9 730.3 39.2 727.9 38.1 726.3 38 723.8 39.1 722.9 41.3 723.1 41.5 721.9 43.6 720.2 43.5 719.2 45.5 717.2 46 714.9 51.2 704.9 53.1 706 61.9 707.4 62.2 706.4 66.4 706.4 66.4 705.3 68.5 705.3 68.5 704.2 71.7 704.1 71.7 703.1 73.2 703 72.5 700 72.9 697.2 75.3 694.1 77.3 693 80.4 689.7 81.2 680.3 79 676 80.5 673.3 80.5 670.8 79.6 670.1 77.5 670.6 76.6 665.8 75.2 662.8 73.6 661.7 67.6 660.8 65.4 662.4 61.7 662.3 58.3 659 56.3 661.4 54.9 660 54.8 657.7 53.2 655.6 53 653.7 50.8 653.1 51.1 649.2 54.1 642.3 54.7 638.4 54.2 635.6 54.9 632.7 52.9 629.2 55.1 627.3 54 625.1 48.9 623 47.7 620.7 50.6 617.5 51.8 613.1 50.7 608.6 48.4 605.2 51.4 604.7 53.1 603.3 54.9 603.1 57 604 58.7 603.4 60.4 601.7 61.2 597.4 65 591.1 67.9 589.5 69 588.3 69.2 586.1 73.5 582.9 72 580.2 71.5 577.1 73.8 573.9 72.7 572.2 73.6 570.5 72.4 568 74.8 566.7 72.8 565.7 72.6 564.4 73.6 562.8 77 561.1 77.3 559.5 77 557.8 75 555.5 76 551.5 73.1 543.3 74.1 541.7 72.8 536.9 74.7 536.7 76.2 535.3 76 534 73.3 530.3 74.9 530.8 75.6 529.9 74.3 527.8 72.2 526.6 72.1 525.2 73.8 522.1 76.6 521.1 80.6 516.4 81.7 516.2 80.8 513.7 82.8 513.5 84.3 512 84.8 502.2 87.1 499.1 93.2 497.5 94.9 495.3 99 494.4 103.1 489.6 106.9 489.3 110.3 487.1 110.9 484.6 118.3 477.6 118.5 476.2 122.1 476.4 122.6 475.7 121.8 469.6 119.4 467.4 116.9 462.6 114.1 460.8 110.8 460.1 106 454.8 103 454 102.2 451.7 98.3 449.4 97.1 447.4 92.3 447.9 90.7 446.2 91.8 438.8 91.5 435.4 88.4 429.4 84.5 425.4 85.9 424.7 86 423.2 84.2 421.5 83.9 418.4 81.8 416.2 82.8 414.7 80.3 408 78.1 407.2 77.6 405.8 74.5 404.1 70 399.6 67.7 395.4 65.7 389.2 61.1 385.6 59.7 383.3 60.4 373.6 59.7 369.6 60.4 366.5 59.4 360.3 63.7 354 62.4 351.8 58.2 349 60.5 346.4 66.8 344.9 67.9 336.7 66.6 332.8 64.5 319.9 64.6 315.1 63.5 310.7 60.7 302.5 57.6 299.4 56.2 297 54.3 289.2 54.6 286.5 56 285.6 57 283.6 56 278.6 54.6 276.8 56.7 275.7 57.4 272.3 52.9 266 52.8 263.9 54 261.1 50.9 257.4 52.3 250.1 51.5 248.2 51.7 245 50.1 242.8 52.2 238.9 50.9 236 56.4 232.8 50.6 227 50.6 224.3 46.5 217.1 46.2 212.1 48.8 209 46.4 207.6 47.2 204.8 44.8 200.4 47.2 197.6 52.4 196.4 53.9 196.9 56 195.8 60.3 191.9 62.1 193.8 67.7 190.6 75.2 190.7 76.5 191.8 75.4 193.3 76 194.2 78.6 193.8 81.2 192.3 83.4 194.5 88.4 191.2 92.8 191.9 100.7 200.9 101 202.2 99.9 204.5 105.2 206.5 106 209.2 108.6 211.1 112.6 211.2 117.2 209.4 120.1 209.9 121.9 207.6 122.4 204.1 125 199.1 123.9 196.7 126.9 195.1 130.7 186.3 133.5 184.2 132.7 62.4 545 61.9Z"/>
+</defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16" y="26" font-size="18" font-weight="600" fill="#1f2328">Arizona (AZ) beach coverage</text>
+<rect x="16" y="40" width="763.1" height="900" fill="#eaf2f8" stroke="#c9d6e0"/>
+<g clip-path="url(#mapclip)">
+<use id="land" xlink:href="#outline" fill="#fdfcf6" stroke="none"/>
+<g id="tiles-pulled" fill="none" stroke="#4f83b3" stroke-width="0.8" stroke-opacity="0.7">
+<rect x="33.3" y="817.4" width="105.7" height="105.3"><title>AZ_30N_116W (pulled)</title></rect>
+<rect x="139" y="817.4" width="249.9" height="105.3"><title>AZ_30N_114W (pulled)</title></rect>
+<rect x="388.9" y="817.4" width="249.9" height="105.3"><title>AZ_30N_112W (pulled)</title></rect>
+<rect x="638.7" y="817.4" width="123" height="105.3"><title>AZ_30N_110W (pulled)</title></rect>
+<rect x="33.3" y="515.4" width="105.7" height="302"><title>AZ_32N_116W (pulled)</title></rect>
+<rect x="139" y="515.4" width="249.9" height="302"><title>AZ_32N_114W (pulled)</title></rect>
+<rect x="388.9" y="515.4" width="249.9" height="302"><title>AZ_32N_112W (pulled)</title></rect>
+<rect x="638.7" y="515.4" width="123" height="302"><title>AZ_32N_110W (pulled)</title></rect>
+<rect x="33.3" y="213.4" width="105.7" height="302"><title>AZ_34N_116W (pulled)</title></rect>
+<rect x="139" y="213.4" width="249.9" height="302"><title>AZ_34N_114W (pulled)</title></rect>
+<rect x="388.9" y="213.4" width="249.9" height="302"><title>AZ_34N_112W (pulled)</title></rect>
+<rect x="638.7" y="213.4" width="123" height="302"><title>AZ_34N_110W (pulled)</title></rect>
+<rect x="33.3" y="57.3" width="105.7" height="156.1"><title>AZ_36N_116W (pulled)</title></rect>
+<rect x="139" y="57.3" width="249.9" height="156.1"><title>AZ_36N_114W (pulled)</title></rect>
+<rect x="388.9" y="57.3" width="249.9" height="156.1"><title>AZ_36N_112W (pulled)</title></rect>
+<rect x="638.7" y="57.3" width="123" height="156.1"><title>AZ_36N_110W (pulled)</title></rect>
+</g>
+<g id="tiles-missing" fill="url(#hatch)" fill-opacity="0.75" stroke="#7d7d7d" stroke-width="1" stroke-dasharray="5 3">
+</g>
+<use xlink:href="#outline" fill="none" stroke="#5a5a5a" stroke-width="0.8" stroke-linejoin="round"/>
+<g id="beaches">
+<g class="minor nogrid" fill="none" stroke="#6e6e6e" stroke-width="1.1">
+<circle cx="459.4" cy="67.4" r="1.9"/>
+</g>
+<g class="minor" fill="#fa9fb5" stroke="#ae017e" stroke-width="0.5">
+<circle cx="359.2" cy="608.6" r="1.9"/>
+<circle cx="364.9" cy="606.1" r="1.9"/>
+<circle cx="357.3" cy="608" r="1.9"/>
+<circle cx="358.2" cy="607.8" r="1.9"/>
+<circle cx="357.7" cy="608.2" r="1.9"/>
+<circle cx="434.8" cy="538.4" r="1.9"/>
+<circle cx="431" cy="98.3" r="1.9"/>
+<circle cx="430.5" cy="99.4" r="1.9"/>
+<circle cx="428.6" cy="100.5" r="1.9"/>
+<circle cx="418.4" cy="118.4" r="1.9"/>
+<circle cx="418.5" cy="121.2" r="1.9"/>
+<circle cx="409.6" cy="133.3" r="1.9"/>
+<circle cx="407.9" cy="135.5" r="1.9"/>
+<circle cx="429.6" cy="99.9" r="1.9"/>
+<circle cx="435.9" cy="77.2" r="1.9"/>
+<circle cx="435.7" cy="76.9" r="1.9"/>
+<circle cx="435" cy="76.6" r="1.9"/>
+<circle cx="434.9" cy="76.4" r="1.9"/>
+<circle cx="67.5" cy="343.8" r="1.9"/>
+<circle cx="333.7" cy="613.9" r="1.9"/>
+<circle cx="68" cy="337.3" r="1.9"/>
+<circle cx="93.9" cy="441.4" r="1.9"/>
+<circle cx="93.9" cy="441.1" r="1.9"/>
+<circle cx="94.4" cy="441.9" r="1.9"/>
+<circle cx="93.2" cy="438.8" r="1.9"/>
+<circle cx="93.8" cy="440.8" r="1.9"/>
+<circle cx="94.5" cy="442.6" r="1.9"/>
+<circle cx="94.6" cy="443" r="1.9"/>
+<circle cx="94.8" cy="443.5" r="1.9"/>
+<circle cx="94.3" cy="443.9" r="1.9"/>
+<circle cx="395.8" cy="600.7" r="1.9"/>
+<circle cx="428.3" cy="615.9" r="1.9"/>
+<circle cx="425.2" cy="518" r="1.9"/>
+<circle cx="473.5" cy="576.2" r="1.9"/>
+<circle cx="95.8" cy="445.2" r="1.9"/>
+<circle cx="62.3" cy="356.5" r="1.9"/>
+<circle cx="332.8" cy="439.9" r="1.9"/>
+<circle cx="532" cy="893.3" r="1.9"/>
+<circle cx="352.2" cy="608.3" r="1.9"/>
+<circle cx="359.2" cy="608.4" r="1.9"/>
+<circle cx="360.6" cy="610.1" r="1.9"/>
+<circle cx="362.8" cy="606.4" r="1.9"/>
+<circle cx="360.1" cy="607.1" r="1.9"/>
+<circle cx="95.4" cy="446" r="1.9"/>
+<circle cx="402.9" cy="158.2" r="1.9"/>
+<circle cx="117.8" cy="462.3" r="1.9"/>
+<circle cx="488.1" cy="571.8" r="1.9"/>
+<circle cx="490.7" cy="567.6" r="1.9"/>
+<circle cx="488.1" cy="571" r="1.9"/>
+<circle cx="485.9" cy="576.5" r="1.9"/>
+<circle cx="486.1" cy="576.3" r="1.9"/>
+<circle cx="485.7" cy="575.5" r="1.9"/>
+<circle cx="484.1" cy="578.6" r="1.9"/>
+<circle cx="484.7" cy="578.1" r="1.9"/>
+<circle cx="486.1" cy="576.1" r="1.9"/>
+<circle cx="486.6" cy="575.2" r="1.9"/>
+</g>
+<g class="secondary" fill="#dd3497" stroke="#ffffff" stroke-width="0.5">
+<circle cx="407.8" cy="615.8" r="2.8"/>
+<circle cx="62.1" cy="707.4" r="2.8"/>
+<circle cx="59.7" cy="707" r="2.8"/>
+<circle cx="377.6" cy="198.2" r="2.8"/>
+<circle cx="438.3" cy="84.2" r="2.8"/>
+<circle cx="375" cy="198.4" r="2.8"/>
+<circle cx="469.1" cy="579.3" r="2.8"/>
+<circle cx="488.8" cy="569.6" r="2.8"/>
+<circle cx="469.6" cy="579.2" r="2.8"/>
+<circle cx="455.7" cy="581.1" r="2.8"/>
+</g>
+</g>
+</g>
+<g id="summary" fill="#1f2328">
+<text x="16" y="966">Run date 2026-12-30   pack_hash 56ca7590fccf</text>
+<text x="16" y="985">Beaches 67: primary 0, secondary 10, minor 57</text>
+<text x="16" y="1004">Water: sea 0, lake 43, river 23, none 1</text>
+<text x="16" y="1023">With grid 66 (without 1),  terrain heights 66,  tide station 0</text>
+<text x="16" y="1042">Tiles pulled 16 of 16 (0 coastal, 16 inland; raw 2026-12)</text>
+<text x="16" y="1061">Sources skipped or with errors: none</text>
+<text x="16" y="1080">outline: US Census TIGER/Line 2024</text>
+</g>
+<g id="legend" fill="#1f2328">
+<circle cx="734" cy="961" r="4" fill="#7a0177" stroke="#7a0177" stroke-width="0.5"/>
+<text x="750" y="965.5">primary</text>
+<circle cx="734" cy="980" r="2.8" fill="#dd3497" stroke="#dd3497" stroke-width="0.5"/>
+<text x="750" y="984.5">secondary</text>
+<circle cx="734" cy="999" r="1.9" fill="#fa9fb5" stroke="#ae017e" stroke-width="0.5"/>
+<text x="750" y="1003.5">minor</text>
+<circle cx="734" cy="1018" r="2.8" fill="none" stroke="#6e6e6e" stroke-width="1.1"/>
+<text x="750" y="1022.5">no grid (any tier)</text>
+<rect x="727" y="1031" width="14" height="12" fill="none" stroke="#4f83b3" stroke-opacity="0.7"/>
+<text x="750" y="1041.5">tile pulled</text>
+<rect x="727" y="1050" width="14" height="12" fill="url(#hatch)" stroke="#7d7d7d" stroke-dasharray="5 3"/>
+<text x="750" y="1060.5">tile not yet pulled</text>
+<rect x="727" y="1069" width="14" height="12" fill="#fdfcf6" stroke="#5a5a5a" stroke-width="0.8"/>
+<text x="750" y="1079.5">state outline</text>
+</g>
+<text x="916" y="1119" font-size="10" fill="#57606a" text-anchor="end">Beaches © OpenStreetMap contributors (ODbL); outline US Census TIGER/Line</text>
+</svg>

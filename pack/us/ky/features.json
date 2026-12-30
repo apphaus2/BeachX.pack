@@ -1,0 +1,15 @@
+{
+"beach_osm_n9275240601":[{"kind":"boat_ramp","name":"Iberia Boat Ramp","named":true,"latitude":37.3687937,"longitude":-86.1608351,"distance_m":198.6,"osm_type":"node","osm_id":9275240600}],
+"beach_osm_w1132398254":[{"kind":"boat_ramp","name":"Boat ramp","named":false,"latitude":38.0016201,"longitude":-85.9474323,"distance_m":24.4,"osm_type":"node","osm_id":10554085137}],
+"beach_osm_w1260608312":[{"kind":"boat_ramp","name":"Boat ramp","named":false,"latitude":37.2988242,"longitude":-86.2138073,"distance_m":211.6,"osm_type":"node","osm_id":8169045311}],
+"beach_osm_w1422572904":[{"kind":"boat_ramp","name":"Boat ramp","named":false,"latitude":38.4813043,"longitude":-82.6374019,"distance_m":5.8,"osm_type":"node","osm_id":8000023556}],
+"beach_osm_w1509024151":[{"kind":"volleyball","name":"Beach volleyball court","named":false,"latitude":37.6124174,"longitude":-86.4991699,"distance_m":105.7,"osm_type":"way","osm_id":1509024083}],
+"beach_osm_w1550848215":[{"kind":"boat_ramp","name":"Boat ramp","named":false,"latitude":36.9186864,"longitude":-88.2176491,"distance_m":167.7,"osm_type":"node","osm_id":12912700707},{"kind":"boat_ramp","name":"Boat ramp","named":false,"latitude":36.9187606,"longitude":-88.217807,"distance_m":167.7,"osm_type":"way","osm_id":1394991756},{"kind":"boat_ramp","name":"Boat ramp","named":false,"latitude":36.9216499,"longitude":-88.2140229,"distance_m":230.7,"osm_type":"node","osm_id":14101201812},{"kind":"boat_ramp","name":"Boat ramp","named":false,"latitude":36.9178252,"longitude":-88.2177817,"distance_m":233.8,"osm_type":"node","osm_id":12912658900},{"kind":"boat_ramp","name":"Boat ramp","named":false,"latitude":36.9178608,"longitude":-88.2178602,"distance_m":233.8,"osm_type":"way","osm_id":1394991754}],
+"beach_osm_w1553741124":[{"kind":"boat_ramp","name":"Boat ramp","named":false,"latitude":37.9082189,"longitude":-86.7897421,"distance_m":37.3,"osm_type":"way","osm_id":1553741123}],
+"beach_osm_w209223350":[{"kind":"boat_ramp","name":"Smith Ridge Boat Ramp","named":true,"latitude":37.2918629,"longitude":-85.2883816,"distance_m":17.0,"osm_type":"way","osm_id":209223352}],
+"beach_osm_w209263578":[{"kind":"boat_ramp","name":"Boat ramp","named":false,"latitude":37.2870372,"longitude":-85.3054865,"distance_m":249.5,"osm_type":"way","osm_id":209263056}],
+"beach_osm_w238175649":[{"kind":"boat_ramp","name":"Boat ramp","named":false,"latitude":37.2224098,"longitude":-85.2692851,"distance_m":16.7,"osm_type":"node","osm_id":161551283}],
+"beach_osm_w293566346":[{"kind":"rocky_shore","name":"Jump Rock","named":true,"latitude":37.8239485,"longitude":-83.6252638,"distance_m":23.4,"osm_type":"node","osm_id":3497058205}],
+"beach_osm_w807617888":[{"kind":"boat_ramp","name":"Boat ramp","named":false,"latitude":38.0739712,"longitude":-83.4824289,"distance_m":46.0,"osm_type":"node","osm_id":7552391954}],
+"beach_osm_w848582511":[{"kind":"boat_ramp","name":"Boat ramp","named":false,"latitude":37.3035356,"longitude":-83.4466333,"distance_m":117.8,"osm_type":"node","osm_id":4775686252}]
+}

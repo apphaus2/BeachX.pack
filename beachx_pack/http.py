@@ -20,7 +20,8 @@ class FetchError(RuntimeError):
 def request_json(urls: list[str], *, params: dict | None = None,
                  timeout: float = 400, attempts: int = 4, backoff: float = 20,
                  accept_status: frozenset[int] = frozenset(), raw_text: bool = False,
-                 headers: dict | None = None, validate=None, log=print) -> tuple[str, dict]:
+                 headers: dict | None = None, validate=None, post: bool = False,
+                 log=print) -> tuple[str, dict]:
     """GET each URL in turn until one returns JSON.
 
     Each URL gets `attempts` tries with doubling sleeps on 429/5xx and
@@ -28,14 +29,17 @@ def request_json(urls: list[str], *, params: dict | None = None,
     A status in `accept_status` (for example 404 for "no data here") returns
     {"_http_status": code} instead of raising. `raw_text` returns {"text": body}.
     `validate(parsed)` may raise FetchError to reject a well-formed but wrong
-    answer (it is then retried like a 5xx).
+    answer (it is then retried like a 5xx). `post` sends the params as a form,
+    for a question too long for a URL.
     """
     last = "no endpoints"
     for url in urls:
         wait = backoff
         for attempt in range(1, attempts + 1):
-            full = url + ("?" + urllib.parse.urlencode(params) if params else "")
-            req = urllib.request.Request(full, headers={
+            form = urllib.parse.urlencode(params) if params else ""
+            full = url if post or not form else f"{url}?{form}"
+            pause = None
+            req = urllib.request.Request(full, data=form.encode() if post else None, headers={
                 "User-Agent": USER_AGENT, "Accept": "application/json", **(headers or {})})
             try:
                 with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -45,6 +49,13 @@ def request_json(urls: list[str], *, params: dict | None = None,
                 parsed = json.loads(content)
                 if isinstance(parsed, dict) and parsed.get("error", {}).get("code") == "maxlag":
                     raise FetchError("wikidata maxlag")
+                # ArcGIS answers "too many requests" and its own failures with HTTP 200
+                # and an error body. Read as an answer, that is an empty last page.
+                error = parsed.get("error") if isinstance(parsed, dict) else None
+                if isinstance(error, dict) and isinstance(error.get("code"), int):
+                    if error["code"] == 429:
+                        pause = 61.0  # a per-minute quota: the next minute is a fresh try
+                    raise FetchError(f"error {error['code']}: {error.get('message')}")
                 if validate:
                     validate(parsed)
                 return full, parsed
@@ -61,8 +72,9 @@ def request_json(urls: list[str], *, params: dict | None = None,
                     json.JSONDecodeError) as err:
                 last = f"{type(err).__name__}: {err} ({url})"
             if attempt < attempts:
-                log(f"    retry {attempt}/{attempts - 1} in {wait:.0f}s after {last}")
-                time.sleep(wait)
-                wait *= 2
+                log(f"    retry {attempt}/{attempts - 1} in {pause or wait:.0f}s after {last}")
+                time.sleep(pause or wait)
+                if pause is None:
+                    wait *= 2
         log(f"    giving up on {url}: {last}")
     raise FetchError(last)

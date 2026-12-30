@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="932" height="1125" viewBox="0 0 932 1125" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13">
+<title>Nevada (NV) beach coverage</title>
+<defs>
+<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#e2e2e2"/><path d="M0 0V6" stroke="#a6a6a6" stroke-width="1.6"/></pattern>
+<clipPath id="mapclip"><rect x="16" y="40" width="612.8" height="900"/></clipPath>
+<path id="outline" fill-rule="evenodd" d="M101.6 62 311.8 61.2 509.8 61.7 533.4 61 555 61.9 608.4 62 607.3 605.3 608.2 773 606 774.7 603.1 781.9 600.8 783.1 601.6 785.1 599.6 789.1 599.2 791.9 597.8 793.8 595.6 793.4 592 794.8 589 794.8 587 793.2 586.4 791.1 582.3 789.4 582.9 786.6 576.5 779 572.8 778.7 569.7 781.3 568 779.5 564.2 781.2 563.5 780.3 564.4 779.1 563.6 778.3 557.6 778.1 553.3 780.8 551.9 779.2 548.6 782.4 547 783.3 545.8 782.9 541.9 783.8 540.1 785.9 541.8 789.7 541.3 792 543.1 793.1 541.1 795.6 541.3 799.7 544.5 805.5 544.4 807.7 548.9 812.5 544.7 815 545.7 817.4 544.1 820.5 545.3 822.3 545.8 826.5 544.7 832.4 547.1 835.4 546.2 839.4 549.7 844.5 549.1 847.2 547.6 848.1 548.6 849.6 549.4 853.7 547.5 856 547.3 858.2 548.8 864.5 552.2 869 554.4 875.7 557.8 896.8 556.9 903.5 552.1 904.7 550.3 906.8 553.5 909.1 554.5 910.8 551.5 915.1 551.6 919 491.5 857.5 411.5 777.5 276.6 647.1 160.1 539 36.7 429 36.2 395.5 37.2 260.3 36.9 61.8 101.6 62Z"/>
+</defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16" y="26" font-size="18" font-weight="600" fill="#1f2328">Nevada (NV) beach coverage</text>
+<rect x="16" y="40" width="612.8" height="900" fill="#eaf2f8" stroke="#c9d6e0"/>
+<g clip-path="url(#mapclip)">
+<use id="land" xlink:href="#outline" fill="#fdfcf6" stroke="none"/>
+<g id="tiles-pulled" fill="none" stroke="#4f83b3" stroke-width="0.8" stroke-opacity="0.7">
+<rect x="33.3" y="796.7" width="3.5" height="126"><title>NV_34N_122W (pulled)</title></rect>
+<rect x="36.8" y="796.7" width="191.9" height="126"><title>NV_34N_120W (pulled)</title></rect>
+<rect x="228.7" y="796.7" width="191.9" height="126"><title>NV_34N_118W (pulled)</title></rect>
+<rect x="420.5" y="796.7" width="190.9" height="126"><title>NV_34N_116W (pulled)</title></rect>
+<rect x="33.3" y="551.5" width="3.5" height="245.2"><title>NV_36N_122W (pulled)</title></rect>
+<rect x="36.8" y="551.5" width="191.9" height="245.2"><title>NV_36N_120W (pulled)</title></rect>
+<rect x="228.7" y="551.5" width="191.9" height="245.2"><title>NV_36N_118W (pulled)</title></rect>
+<rect x="420.5" y="551.5" width="190.9" height="245.2"><title>NV_36N_116W (pulled)</title></rect>
+<rect x="33.3" y="306.4" width="3.5" height="245.2"><title>NV_38N_122W (pulled)</title></rect>
+<rect x="36.8" y="306.4" width="191.9" height="245.2"><title>NV_38N_120W (pulled)</title></rect>
+<rect x="228.7" y="306.4" width="191.9" height="245.2"><title>NV_38N_118W (pulled)</title></rect>
+<rect x="420.5" y="306.4" width="190.9" height="245.2"><title>NV_38N_116W (pulled)</title></rect>
+<rect x="33.3" y="61.2" width="3.5" height="245.2"><title>NV_40N_122W (pulled)</title></rect>
+<rect x="36.8" y="61.2" width="191.9" height="245.2"><title>NV_40N_120W (pulled)</title></rect>
+<rect x="228.7" y="61.2" width="191.9" height="245.2"><title>NV_40N_118W (pulled)</title></rect>
+<rect x="420.5" y="61.2" width="190.9" height="245.2"><title>NV_40N_116W (pulled)</title></rect>
+<rect x="33.3" y="57.3" width="3.5" height="3.9"><title>NV_42N_122W (pulled)</title></rect>
+<rect x="36.8" y="57.3" width="191.9" height="3.9"><title>NV_42N_120W (pulled)</title></rect>
+<rect x="228.7" y="57.3" width="191.9" height="3.9"><title>NV_42N_118W (pulled)</title></rect>
+<rect x="420.5" y="57.3" width="190.9" height="3.9"><title>NV_42N_116W (pulled)</title></rect>
+</g>
+<g id="tiles-missing" fill="url(#hatch)" fill-opacity="0.75" stroke="#7d7d7d" stroke-width="1" stroke-dasharray="5 3">
+</g>
+<use xlink:href="#outline" fill="none" stroke="#5a5a5a" stroke-width="0.8" stroke-linejoin="round"/>
+<g id="beaches">
+<g class="minor nogrid" fill="none" stroke="#6e6e6e" stroke-width="1.1">
+<circle cx="526.9" cy="398.5" r="1.9"/>
+<circle cx="68.9" cy="285.5" r="1.9"/>
+<circle cx="80" cy="282.7" r="1.9"/>
+<circle cx="65.5" cy="291.8" r="1.9"/>
+<circle cx="161.7" cy="478.4" r="1.9"/>
+<circle cx="123.4" cy="379.2" r="1.9"/>
+<circle cx="116.3" cy="377.9" r="1.9"/>
+<circle cx="128" cy="374.1" r="1.9"/>
+</g>
+<g class="minor" fill="#fa9fb5" stroke="#ae017e" stroke-width="0.5">
+<circle cx="507.7" cy="794" r="1.9"/>
+<circle cx="42.7" cy="411.4" r="1.9"/>
+<circle cx="42.5" cy="411.5" r="1.9"/>
+<circle cx="43.2" cy="400.6" r="1.9"/>
+<circle cx="43.1" cy="400.6" r="1.9"/>
+<circle cx="42.9" cy="400.4" r="1.9"/>
+<circle cx="159.7" cy="369.5" r="1.9"/>
+<circle cx="153.9" cy="373.1" r="1.9"/>
+<circle cx="41.1" cy="429.5" r="1.9"/>
+<circle cx="40.8" cy="429" r="1.9"/>
+<circle cx="41.6" cy="428.3" r="1.9"/>
+<circle cx="41.7" cy="427.7" r="1.9"/>
+<circle cx="41.5" cy="427.2" r="1.9"/>
+<circle cx="41.6" cy="427.3" r="1.9"/>
+<circle cx="41.6" cy="427.3" r="1.9"/>
+<circle cx="41.3" cy="426.5" r="1.9"/>
+<circle cx="41.8" cy="423.9" r="1.9"/>
+<circle cx="42.1" cy="420.1" r="1.9"/>
+<circle cx="41.9" cy="419.6" r="1.9"/>
+<circle cx="41.8" cy="419.5" r="1.9"/>
+<circle cx="41.8" cy="419.2" r="1.9"/>
+<circle cx="36.3" cy="401.7" r="1.9"/>
+<circle cx="36.6" cy="401.6" r="1.9"/>
+<circle cx="36.6" cy="401.3" r="1.9"/>
+<circle cx="36.7" cy="400.5" r="1.9"/>
+<circle cx="36.9" cy="399.4" r="1.9"/>
+<circle cx="42.3" cy="413" r="1.9"/>
+<circle cx="42.2" cy="413.1" r="1.9"/>
+<circle cx="82.9" cy="319.3" r="1.9"/>
+<circle cx="82.3" cy="318.7" r="1.9"/>
+<circle cx="83.3" cy="319.9" r="1.9"/>
+<circle cx="551" cy="917.3" r="1.9"/>
+<circle cx="62.7" cy="363.2" r="1.9"/>
+<circle cx="62.7" cy="363.4" r="1.9"/>
+<circle cx="547.3" cy="863.7" r="1.9"/>
+<circle cx="41" cy="431" r="1.9"/>
+<circle cx="41" cy="430.9" r="1.9"/>
+<circle cx="546.6" cy="859.1" r="1.9"/>
+<circle cx="546.6" cy="858.7" r="1.9"/>
+<circle cx="557.2" cy="901.6" r="1.9"/>
+<circle cx="522.8" cy="784.1" r="1.9"/>
+<circle cx="43.4" cy="404.4" r="1.9"/>
+<circle cx="43.5" cy="404.3" r="1.9"/>
+<circle cx="43.9" cy="407.1" r="1.9"/>
+<circle cx="43.4" cy="407.5" r="1.9"/>
+<circle cx="43.6" cy="407.5" r="1.9"/>
+<circle cx="42.1" cy="417.4" r="1.9"/>
+<circle cx="58.2" cy="397.2" r="1.9"/>
+<circle cx="39.3" cy="398.6" r="1.9"/>
+<circle cx="40.9" cy="428.5" r="1.9"/>
+</g>
+<g class="secondary nogrid" fill="none" stroke="#6e6e6e" stroke-width="1.1">
+<circle cx="536.3" cy="790.8" r="2.8"/>
+<circle cx="442.1" cy="224.3" r="2.8"/>
+<circle cx="155.2" cy="466.5" r="2.8"/>
+<circle cx="114.6" cy="383.2" r="2.8"/>
+<circle cx="57.8" cy="400.5" r="2.8"/>
+</g>
+<g class="secondary" fill="#dd3497" stroke="#ffffff" stroke-width="0.5">
+<circle cx="143.8" cy="365.1" r="2.8"/>
+<circle cx="41.3" cy="430.1" r="2.8"/>
+<circle cx="41.4" cy="430.2" r="2.8"/>
+<circle cx="43.5" cy="405" r="2.8"/>
+<circle cx="43.3" cy="404.6" r="2.8"/>
+<circle cx="43.6" cy="401.8" r="2.8"/>
+<circle cx="42.1" cy="399.9" r="2.8"/>
+<circle cx="43.6" cy="407.5" r="2.8"/>
+<circle cx="43.3" cy="410.5" r="2.8"/>
+<circle cx="43.3" cy="410.7" r="2.8"/>
+<circle cx="43.1" cy="410.9" r="2.8"/>
+<circle cx="43.2" cy="409.9" r="2.8"/>
+</g>
+<g class="primary nogrid" fill="none" stroke="#6e6e6e" stroke-width="1.1">
+<circle cx="536.5" cy="791.9" r="4"><title>Boulder Beach</title></circle>
+<circle cx="576.5" cy="744.9" r="4"><title>Engine Beach</title></circle>
+<circle cx="577.5" cy="743.9" r="4"><title>Ann Marguret Beach</title></circle>
+<circle cx="578.1" cy="743" r="4"><title>Old Swim Beach</title></circle>
+<circle cx="580" cy="749.4" r="4"><title>Belsmeir Beach</title></circle>
+<circle cx="536.8" cy="792.3" r="4"><title>South Beach</title></circle>
+</g>
+<g class="primary" fill="#7a0177" stroke="#ffffff" stroke-width="0.5">
+<circle cx="43.2" cy="408.7" r="4"><title>Chimney Beach</title></circle>
+<circle cx="42" cy="399.6" r="4"><title>Ski Beach</title></circle>
+<circle cx="41.3" cy="431.5" r="4"><title>Nevada Beach</title></circle>
+<circle cx="39.9" cy="398.9" r="4"><title>Burnt Cedar Beach</title></circle>
+<circle cx="41.8" cy="399.6" r="4"><title>Inclive IVGID Beach</title></circle>
+</g>
+</g>
+</g>
+<g id="summary" fill="#1f2328">
+<text x="16" y="966">Run date 2026-12-30   pack_hash 34f44ea10d3e</text>
+<text x="16" y="985">Beaches 86: primary 11, secondary 17, minor 58</text>
+<text x="16" y="1004">Water: sea 0, lake 65, river 2, none 19</text>
+<text x="16" y="1023">With grid 67 (without 19),  terrain heights 67,  tide station 0</text>
+<text x="16" y="1042">Tiles pulled 20 of 20 (0 coastal, 20 inland; raw 2026-12)</text>
+<text x="16" y="1061">Sources skipped or with errors: none</text>
+<text x="16" y="1080">outline: US Census TIGER/Line 2024</text>
+</g>
+<g id="legend" fill="#1f2328">
+<circle cx="734" cy="961" r="4" fill="#7a0177" stroke="#7a0177" stroke-width="0.5"/>
+<text x="750" y="965.5">primary</text>
+<circle cx="734" cy="980" r="2.8" fill="#dd3497" stroke="#dd3497" stroke-width="0.5"/>
+<text x="750" y="984.5">secondary</text>
+<circle cx="734" cy="999" r="1.9" fill="#fa9fb5" stroke="#ae017e" stroke-width="0.5"/>
+<text x="750" y="1003.5">minor</text>
+<circle cx="734" cy="1018" r="2.8" fill="none" stroke="#6e6e6e" stroke-width="1.1"/>
+<text x="750" y="1022.5">no grid (any tier)</text>
+<rect x="727" y="1031" width="14" height="12" fill="none" stroke="#4f83b3" stroke-opacity="0.7"/>
+<text x="750" y="1041.5">tile pulled</text>
+<rect x="727" y="1050" width="14" height="12" fill="url(#hatch)" stroke="#7d7d7d" stroke-dasharray="5 3"/>
+<text x="750" y="1060.5">tile not yet pulled</text>
+<rect x="727" y="1069" width="14" height="12" fill="#fdfcf6" stroke="#5a5a5a" stroke-width="0.8"/>
+<text x="750" y="1079.5">state outline</text>
+</g>
+<text x="916" y="1119" font-size="10" fill="#57606a" text-anchor="end">Beaches © OpenStreetMap contributors (ODbL); outline US Census TIGER/Line</text>
+</svg>

@@ -208,6 +208,11 @@ def cmd_pull(args: argparse.Namespace) -> int:
     return 0 if ok else 1
 
 
+# Every pack sits under pack/us/, Puerto Rico and the Virgin Islands too. Their beaches keep
+# their own country code; the index and the .pak name follow the folder.
+PACK_COUNTRY = "US"
+
+
 def cmd_build(args: argparse.Namespace) -> int:
     """Builds from whatever tiles the run folder holds, so a month pulled
     before a state's tile set grew still builds."""
@@ -226,7 +231,7 @@ def cmd_build(args: argparse.Namespace) -> int:
     run_date = run_date_of(raw_dir)
     man, changes = build_pack(raw_dir, w.pack, run_date, keep=keeper(w.code),
                               overrides=overrides, state=w.code,
-                              country=COUNTRY_OF_STATE.get(w.code, "US"),
+                              country=PACK_COUNTRY,
                               dates=blocks.block_dates(raw_dir), camera_rules=camera_rules(),
                               added_cameras=added_cameras(w.code))
     export.update_index(PACK_ROOT, man)

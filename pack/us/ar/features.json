@@ -1,0 +1,22 @@
+{
+"beach_osm_n11137529175":[{"kind":"boat_ramp","name":"Carter Cove Boat Launch","named":true,"latitude":34.9600604,"longitude":-93.2382412,"distance_m":76.5,"osm_type":"node","osm_id":11137529176}],
+"beach_osm_r13140320":[{"kind":"boat_ramp","name":"Boat ramp","named":false,"latitude":35.399482,"longitude":-93.3165986,"distance_m":154.9,"osm_type":"node","osm_id":6591238878}],
+"beach_osm_w1189064899":[{"kind":"boat_ramp","name":"Boat ramp","named":false,"latitude":34.6261866,"longitude":-93.542379,"distance_m":145.1,"osm_type":"node","osm_id":1539101358}],
+"beach_osm_w1189068930":[{"kind":"boat_ramp","name":"Boat ramp","named":false,"latitude":34.5816898,"longitude":-93.2666523,"distance_m":23.3,"osm_type":"node","osm_id":117219944}],
+"beach_osm_w125090279":[{"kind":"boat_ramp","name":"Boat ramp","named":false,"latitude":35.2272467,"longitude":-93.6251993,"distance_m":208.9,"osm_type":"node","osm_id":1390163251}],
+"beach_osm_w125090288":[{"kind":"boat_ramp","name":"Boat ramp","named":false,"latitude":35.1058025,"longitude":-93.6583938,"distance_m":270.9,"osm_type":"node","osm_id":1390162361}],
+"beach_osm_w1259829750":[{"kind":"boat_ramp","name":"Boat ramp","named":false,"latitude":35.4869753,"longitude":-93.8212387,"distance_m":180.6,"osm_type":"way","osm_id":1099874210}],
+"beach_osm_w1305453792":[{"kind":"boat_ramp","name":"Boat ramp","named":false,"latitude":35.528076,"longitude":-92.0106325,"distance_m":35.0,"osm_type":"way","osm_id":1305452287},{"kind":"boat_ramp","name":"Boat ramp","named":false,"latitude":35.5280625,"longitude":-92.0099471,"distance_m":97.4,"osm_type":"node","osm_id":1582634579}],
+"beach_osm_w1418832550":[{"kind":"boat_ramp","name":"Boat ramp","named":false,"latitude":36.3515496,"longitude":-94.2204714,"distance_m":182.4,"osm_type":"way","osm_id":1153927284}],
+"beach_osm_w1418832551":[{"kind":"boat_ramp","name":"Boat ramp","named":false,"latitude":36.3515496,"longitude":-94.2204714,"distance_m":1.9,"osm_type":"way","osm_id":1153927284}],
+"beach_osm_w1425614003":[{"kind":"boat_ramp","name":"Boat ramp","named":false,"latitude":35.2869501,"longitude":-92.2856396,"distance_m":56.1,"osm_type":"way","osm_id":1425614012}],
+"beach_osm_w1445652628":[{"kind":"boat_ramp","name":"Sheppard Island Boat Ramp","named":true,"latitude":34.2444064,"longitude":-91.899416,"distance_m":46.3,"osm_type":"way","osm_id":1445400975}],
+"beach_osm_w150589460":[{"kind":"boat_ramp","name":"Boat ramp","named":false,"latitude":35.2219783,"longitude":-93.1509048,"distance_m":5.8,"osm_type":"way","osm_id":106084358}],
+"beach_osm_w150589461":[{"kind":"boat_ramp","name":"Boat ramp","named":false,"latitude":35.2219783,"longitude":-93.1509048,"distance_m":11.1,"osm_type":"way","osm_id":106084358}],
+"beach_osm_w150589464":[{"kind":"boat_ramp","name":"Boat ramp","named":false,"latitude":35.2219783,"longitude":-93.1509048,"distance_m":211.0,"osm_type":"way","osm_id":106084358}],
+"beach_osm_w150589466":[{"kind":"boat_ramp","name":"Boat ramp","named":false,"latitude":35.2219783,"longitude":-93.1509048,"distance_m":291.4,"osm_type":"way","osm_id":106084358}],
+"beach_osm_w624484611":[{"kind":"boat_ramp","name":"Boat ramp","named":false,"latitude":35.5000117,"longitude":-92.0539533,"distance_m":199.3,"osm_type":"way","osm_id":624484612},{"kind":"volleyball","name":"Beach Volleyball Court","named":true,"latitude":35.4985822,"longitude":-92.0560134,"distance_m":12.1,"osm_type":"way","osm_id":534193567}],
+"beach_osm_w691970836":[{"kind":"volleyball","name":"VolleyBall Area","named":true,"latitude":35.287307,"longitude":-93.2046984,"distance_m":3.9,"osm_type":"way","osm_id":691970837}],
+"beach_osm_w707710927":[{"kind":"boat_ramp","name":"Boat ramp","named":false,"latitude":36.4352016,"longitude":-93.7590791,"distance_m":128.2,"osm_type":"node","osm_id":116548430}],
+"beach_osm_w998247325":[{"kind":"boat_ramp","name":"Boat ramp","named":false,"latitude":36.4714841,"longitude":-94.2810704,"distance_m":100.9,"osm_type":"node","osm_id":2528018912},{"kind":"volleyball","name":"Beach volleyball court","named":false,"latitude":36.4715499,"longitude":-94.2825697,"distance_m":14.8,"osm_type":"way","osm_id":998247324}]
+}

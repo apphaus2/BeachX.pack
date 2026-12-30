@@ -13,14 +13,16 @@ from tests import full
 
 class OverrideTests(unittest.TestCase):
     def test_shipped_file_is_valid(self):
-        path = Path(__file__).resolve().parent.parent / "overrides" / "hi.json"
-        self.assertEqual(overrides.load(path), {})
+        folder = Path(__file__).resolve().parent.parent / "overrides"
+        for path in folder.glob("??.json"):
+            overrides.load(path)  # raises when one is wrong
 
     def test_validation(self):
         good = {"beach_osm_w1": {"tier": "minor", "reason": "r", "date": "2026-10-20"}}
         self.assertEqual(overrides.validate(good), good)
         for bad in ({"x": {"tier": "minor"}},
                     {"x": {"tier": "best", "reason": "r", "date": "d"}},
+                    {"x": {"drop": False, "reason": "r", "date": "d"}},
                     {"x": {"colour": "red", "reason": "r", "date": "d"}},
                     {"x": {"water_edge": [[1, 2]], "reason": "r", "date": "d"}}):
             with self.assertRaises(ValueError):
@@ -51,6 +53,12 @@ class OverrideTests(unittest.TestCase):
             self.assertAlmostEqual(heading, 0.0, delta=0.5)  # water edge to the south: +y north
             self.assertIsNone(recs["beach_osm_n5"]["override"])
             self.assertEqual(man["counts"]["overrides"], {"applied": 1, "unmatched": ["beach_osm_w999"]})
+            # a thing that is no beach is left out
+            man, _ = build_pack(raw, pack, "2026-10-20", overrides={
+                "beach_osm_w1": {"drop": True, "reason": "a bunker", "date": "2026-10-20"}})
+            left = {r["id"] for r in json.loads((pack / "beaches.json").read_text())}
+            self.assertEqual(left, set(recs) - {"beach_osm_w1"})
+            self.assertEqual(man["counts"]["overrides"], {"applied": 1, "unmatched": []})
             # a second build without the override goes back to the OSM name
             build_pack(raw, pack, "2026-10-20", overrides={})
             again = {r["id"]: r for r in json.loads((pack / "beaches.json").read_text())}

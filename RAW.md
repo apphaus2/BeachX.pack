@@ -49,7 +49,7 @@ One folder per state and run month (`YYYY-MM`, UTC), plus the whole-file downloa
 | `raw/<st>/<run-month>/terrain/<beach id>.json` | terrain fields and one height per cell, with the grid key they were measured for |
 | `raw/<st>/<run-month>/terrain/clusters/<id>.json`, `terrain/rasters/<id>_<n>.tif` | each 3DEP cluster's beaches, catalog items, and raster pieces, kept so a changed grid is re-measured without the network |
 | `raw/<st>/<run-month>/_status/<source>.json` | what the last pull of that source did: date, calls, ok, errors, cached, seconds, endpoint, note. A block counts as pulled in this run when one of its sources has a status file here. The build stamps each block with the newest `date` among its own sources, and the pack with the newest of all. |
-| `raw/downloads/padus/PADUS4_1_State_<ST>_GDB_KMZ.zip` | the PAD-US state download (or `<ST>_export.geojson`, the fallback) |
+| `raw/downloads/padus/PADUS4_1_State_<ST>_GDB_KMZ.zip` | the PAD-US state download (or `<ST>_near.geojson`, the units near the beaches, from the feature service) |
 | `raw/downloads/tiger/tl_2024_us_state.zip` | Census TIGER/Line state boundaries |
 | `raw/downloads/geofabrik/<YYMMDD>/<slug>-<YYMMDD>.osm.pbf` and `.md5` | a state's Geofabrik snapshot, with `<slug>-<YYMMDD>.beaches.opl.gz`, `.near.opl.gz`, and `.filter.json`, what osmium kept of it; osmium itself works on a local copy under the system temp folder (`BEACHX_OSMIUM_WORK`), since WSL cannot read the share |
 | `raw/downloads/photos/<hash>.jpg` | the photo files that go inside the packs, one per address; `photos` downloads them |

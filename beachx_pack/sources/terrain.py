@@ -227,7 +227,7 @@ def source_at(items: list[dict], lat: float, lng: float) -> dict:
     if not here:
         return {}
     best = min(here, key=lambda it: (it["attrs"].get("LowPS") or 1e9,
-                                     -(int(str(it["attrs"].get("EndDate") or 0)[:8] or 0)),
+                                     -int((_ymd(it["attrs"].get("EndDate")) or "0").replace("-", "")),
                                      it["attrs"].get("Name") or ""))
     a = best["attrs"]
     return {"terrain_project": a.get("Name"),

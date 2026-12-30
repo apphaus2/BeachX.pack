@@ -37,6 +37,7 @@ and then in the grid frame (grid.to_grid).
 from __future__ import annotations
 
 import math
+from bisect import bisect_left, bisect_right
 
 from .geometry import Ring, from_local, to_local
 from .water import AREA, COASTLINE, RIVER_LINE, SEARCH_M
@@ -105,7 +106,69 @@ def _seg_dist(px: float, py: float, ax: float, ay: float, bx: float, by: float) 
     return math.hypot(px - ax - t * dx, py - ay - t * dy)
 
 
+class Ring(list):
+    """A ring that answers point-in-ring from its box and its edges in horizontal bands.
+    The answer is the plain walk's, edge for edge: a band only leaves out edges that do
+    not cross the point's height. A Great Lake has thousands of rings and long ones."""
+
+    __slots__ = ("box", "closed", "bands", "step")
+
+    def __init__(self, pts):
+        super().__init__(pts)
+        xs, ys = [p[0] for p in self], [p[1] for p in self]
+        self.box = (min(xs), min(ys), max(xs), max(ys)) if self else (0.0, 0.0, -1.0, -1.0)
+        self.closed = bool(self) and self[0] == self[-1]
+        self.bands, self.step = None, 0.0
+
+    def _band(self, y: float) -> int:
+        return int((y - self.box[1]) / self.step)
+
+    def edges_at(self, y: float) -> list:
+        if self.bands is None:
+            count = len(self) // 4
+            self.step = (self.box[3] - self.box[1]) / count or 1.0
+            self.bands = {}
+            for p, q in zip(self, self[1:]):
+                if p[1] != q[1]:
+                    for b in range(self._band(min(p[1], q[1])), self._band(max(p[1], q[1])) + 1):
+                        self.bands.setdefault(b, []).append((p, q))
+        return self.bands.get(self._band(y), ())
+
+    def holds(self, x: float, y: float) -> bool:
+        x0, y0, x1, y1 = self.box
+        if y < y0 or y > y1 or x > x1 or (self.closed and x < x0):
+            return False
+        inside = False
+        for (ax, ay), (bx, by) in (zip(self, self[1:]) if len(self) < 40 else self.edges_at(y)):
+            if (ay > y) != (by > y) and x < ax + (y - ay) * (bx - ax) / (by - ay):
+                inside = not inside
+        return inside
+
+
+class Rings(list):
+    """Rings that answer "is the point in any of them", asking only those at its height."""
+
+    __slots__ = ("bands",)
+    STEP = 250.0
+
+    def __init__(self, rings):
+        super().__init__(rings)
+        self.bands = None
+        if len(self) > 8:
+            self.bands = {}
+            for ring in self:
+                _, y0, _, y1 = ring.box
+                for b in range(math.floor(y0 / self.STEP), math.floor(y1 / self.STEP) + 1):
+                    self.bands.setdefault(b, []).append(ring)
+
+    def hold(self, x: float, y: float) -> bool:
+        near = self if self.bands is None else self.bands.get(math.floor(y / self.STEP), ())
+        return any(ring.holds(x, y) for ring in near)
+
+
 def _in_ring(x: float, y: float, ring: list[tuple[float, float]]) -> bool:
+    if isinstance(ring, Ring):
+        return ring.holds(x, y)
     inside = False
     for (x1, y1), (x2, y2) in zip(ring, ring[1:]):
         if (y1 > y) != (y2 > y) and x < x1 + (y - y1) * (x2 - x1) / (y2 - y1):
@@ -129,6 +192,9 @@ class Segments:
                 for j in range(math.floor(min(ay, by) / BUCKET_M),
                                math.floor(max(ay, by) / BUCKET_M) + 1):
                     self.buckets.setdefault((i, j), []).append(k)
+        self.columns: dict[int, list[int]] = {}  # the filled buckets' j values by i, in order
+        for i, j in sorted(self.buckets):
+            self.columns.setdefault(i, []).append(j)
 
     def nearest(self, x: float, y: float, limit: float) -> tuple[float, int]:
         """(distance, segment index) of the nearest segment within limit, else (inf, -1)."""
@@ -137,8 +203,11 @@ class Segments:
         ci, cj = math.floor(x / BUCKET_M), math.floor(y / BUCKET_M)
         seen = set()
         for i in range(ci - r, ci + r + 1):
-            for j in range(cj - r, cj + r + 1):
-                for k in self.buckets.get((i, j), ()):
+            filled = self.columns.get(i)
+            if not filled:
+                continue
+            for j in filled[bisect_left(filled, cj - r):bisect_right(filled, cj + r)]:
+                for k in self.buckets[i, j]:
                     if k in seen:
                         continue
                     seen.add(k)
@@ -178,8 +247,8 @@ class Water:
                         self.coast.append((ax, ay, bx, by, f["kind"], turn_a, turn_b))
             else:
                 for o, i in f["polygons"]:
-                    lo = [[convert(a, b) for a, b in r] for r in o]
-                    li = [[convert(a, b) for a, b in r] for r in i]
+                    lo = Rings(Ring(convert(a, b) for a, b in r) for r in o)
+                    li = Rings(Ring(convert(a, b) for a, b in r) for r in i)
                     xs = [p[0] for r in lo for p in r]
                     ys = [p[1] for r in lo for p in r]
                     self.polys.append((lo, li, f["kind"], (min(xs), min(ys), max(xs), max(ys))))
@@ -221,8 +290,7 @@ class Water:
 
     def polygon_at(self, x: float, y: float) -> str | None:
         for o, i, kind, (x0, y0, x1, y1) in self.polys:
-            if x0 <= x <= x1 and y0 <= y <= y1 and any(_in_ring(x, y, r) for r in o) \
-                    and not any(_in_ring(x, y, h) for h in i):
+            if x0 <= x <= x1 and y0 <= y <= y1 and o.hold(x, y) and not i.hold(x, y):
                 return kind
         return None
 

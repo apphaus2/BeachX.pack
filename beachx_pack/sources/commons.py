@@ -43,7 +43,7 @@ INFO = {"prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth"
         "iiextmetadatafilter": "LicenseShortName|LicenseUrl|Artist|Restrictions|Categories"}
 FREE = re.compile(r"^(cc0|public domain|cc by(-sa)? \d)", re.I)
 HOSTS = ("https://upload.wikimedia.org/", "https://thumb.wikimedia.org/")
-BEACH_WORD = re.compile(r"beach|shore|surf|coast|\bsands?\b|\bsandy\b|\bcoves?\b|\bbay\b|\blake|plage|strand", re.I)
+BEACH_WORD = re.compile(r"beach|shore|surf|coast|\bsands?\b|\bsandy\b|\bcoves?\b|\bbay\b|\blake|plage|\bplayas?\b|balneario|strand", re.I)
 NOT_A_VIEW = re.compile(
     r"\b(maps?|logo|signs?|plaque|portrait|diagram|chart|roads?|highway|street|avenue|hotel|resort|"
     r"marriott|hilton|building|house|airport|station|church|birds?|pelicans?|gulls?|seals?|"
@@ -203,7 +203,9 @@ def pull(raw_dir: Path, records: list[dict], opts: dict, log=print) -> dict:
         time.sleep(SLEEP)
     write_json(folder / "items.json", {"fetched_at": now(), "found": items})  # also when there are none
     files = {} if force else _load(folder / "files.json")
-    todo = sorted({t for r in records for t in _titles(r, items)} - set(files))
+    use = chosen()
+    todo = sorted(({t for r in records for t in _titles(r, items)}
+                   | {use[r["id"]] for r in records if r["id"] in use}) - set(files))
     for i in range(0, len(todo), 50):
         chunk = todo[i:i + 50]
         _, data = _query(log, titles="|".join(chunk), **INFO)
@@ -238,13 +240,23 @@ def pull(raw_dir: Path, records: list[dict], opts: dict, log=print) -> dict:
             "seconds": round(time.time() - started, 1)}
 
 
-def rejected(path: Path | None = None) -> dict[str, set[str]]:
+def _choices(path: Path | None = None) -> dict[str, dict]:
     path = path or ROOT / "overrides" / "photos.json"
-    data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-    return {rid: set(v["reject"]) for rid, v in data.items()}
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
-def fresh(raw_dir: Path, records: list[dict], no: dict | None = None) -> dict[str, dict] | None:
+def rejected(path: Path | None = None) -> dict[str, set[str]]:
+    return {rid: set(v.get("reject", ())) for rid, v in _choices(path).items()}
+
+
+def chosen(path: Path | None = None) -> dict[str, str]:
+    """The photo a person picked for a beach: one the pull found near it, or any Commons
+    file, which the next pull asks for by its title."""
+    return {rid: v["use"] for rid, v in _choices(path).items() if v.get("use")}
+
+
+def fresh(raw_dir: Path, records: list[dict], no: dict | None = None,
+          use: dict | None = None) -> dict[str, dict] | None:
     """A photo, or nulls, for every beach this run looked at."""
     if not (raw_dir / NAME / "items.json").exists():
         return None
@@ -254,11 +266,15 @@ def fresh(raw_dir: Path, records: list[dict], no: dict | None = None) -> dict[st
     # one it never reached (--limit, an error) keeps what the last pack had.
     search = set(json.loads((raw_dir / NAME / "items.json").read_text(encoding="utf-8")).get("search", ()))
     no = rejected() if no is None else no
+    use = chosen() if use is None else use
     out = {}
     for r in records:
         rid, bad = r["id"], no.get(r["id"], set())
         keep = lambda fs: [f for f in fs if f and f["title"] not in bad]  # noqa: E731
-        hit = next((("wikidata", f) for f in keep(files.get(t) for t in _titles(r, items))
+        found = [f for c in (cats, near) for f in (c.get(rid) or {}).get("response", {}).get("files", ())]
+        found += [f for f in [files.get(use.get(rid))] if f]
+        hit = next((("nearby_name", f) for f in found if f["title"] == use.get(rid) and usable(f)), None)
+        hit = hit or next((("wikidata", f) for f in keep(files.get(t) for t in _titles(r, items))
                     if usable(f)), None)
         if not hit and rid in cats:
             c = rank_nearby(r.get("name"), keep(cats[rid]["response"]["files"]))

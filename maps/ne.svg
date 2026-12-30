@@ -1,0 +1,265 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="932" height="661.4" viewBox="0 0 932 661.4" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13">
+<title>Nebraska (NE) beach coverage</title>
+<defs>
+<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#e2e2e2"/><path d="M0 0V6" stroke="#a6a6a6" stroke-width="1.6"/></pattern>
+<clipPath id="mapclip"><rect x="16" y="40" width="900" height="436.4"/></clipPath>
+<path id="outline" fill-rule="evenodd" d="M833.9 272.6 834.7 275.8 832.3 277.5 832.2 279.1 835.1 281.7 839 282.2 840.4 284.3 839.9 286.4 837.3 287.9 836.4 287.2 837 284.4 834.9 284.8 834.8 287 836.2 288.2 835.4 289.4 836.5 293.1 834.8 297.7 836 299.6 841.1 299.2 843.3 300.6 842.8 302.1 840.4 301.9 839.3 303.5 841.3 312.2 839.3 316.1 841.6 319.2 840.8 323.8 844.5 326.9 843.5 332.7 846.5 337.9 845.9 339.7 842.7 341.7 843.8 345.5 843 348.7 844 352.8 839.4 356.6 838.7 358.5 839 360.5 842.1 362.7 843.3 366.3 849 369.2 850.2 371.2 850.5 373.6 852.4 375.5 852.3 376.9 849.9 379.9 851 382.5 850.4 384.7 851.1 385.8 853.1 386.4 855.5 385.9 856.4 386.7 857.7 385.3 857.8 382.1 859.3 381.3 861.6 383.4 861.9 384.5 861 387.3 857.2 388.8 857.8 393.3 861.5 397.6 861.1 401 864.8 410.2 864.4 411.5 861.8 412.8 861.4 414.4 862.6 415 866 413.9 868.9 415.8 870.8 416.1 871.8 417.3 871.7 420.8 874.8 422.3 879 423.2 879.9 425.2 878.6 428.8 878.9 430.8 883.2 434.3 884 437.5 886.7 438.4 887.4 439.5 884.6 447.2 885.2 449.9 887.6 451.6 891.8 451.3 895.1 453.6 895.7 455.1 233 454.7 233 323.6 36.3 323.7 36.3 61.4 582.2 61.7 585.3 68.4 587.5 70.8 589.8 70.4 597.2 74.2 599.2 76.4 606.5 78.2 612.5 82.2 616.7 82.5 618.7 85.1 624.6 89.7 625.6 91.6 629.9 92.7 636.1 91.7 637.6 90.7 642.1 85.5 643.4 80 646.4 78.8 648 78.7 653.4 81.2 662 82.2 664.8 81.9 669.4 80.1 674.7 81.5 679.9 80 681.6 81.1 685.8 81.7 689.1 78.8 692.5 79.2 694.1 80.5 699.3 78.8 701 80.4 705.1 80.4 708 81.7 708.8 86.5 714.7 88.3 716.7 91.4 722.9 91.3 727 92.6 731.5 93 733.3 95.5 733.3 98.2 735.6 98.3 738.6 96.4 748.5 100.3 748.9 104.5 749.8 105.3 752.7 105.8 756.2 105.2 759.8 106.6 760.2 107.9 758 111.1 758 113.3 760.5 117 764.5 119.5 766 124.9 767.7 126.3 769.7 126.4 773.8 124.4 775.8 125.3 778.5 129.3 780.7 129.7 784 128.3 788.3 128.9 789.8 130.4 790.3 134.1 787 139.7 787.6 143.3 786.7 146.6 787.7 148.4 790.9 150.9 791.8 155.2 795.4 159.3 795.9 162.5 794.6 164.2 792.4 165.1 793.6 167.4 793.5 170.6 797.3 175.4 799.9 176.3 801.3 177.7 801.4 180 800.3 183.4 800.8 186.2 802.4 187.7 805.1 187.5 806 188.8 804.1 191.5 804.1 192.8 805.4 193.4 806.6 191.8 808.6 191.6 809.7 192.3 808.9 194.7 809.4 195.6 812.2 195.3 815 196.3 813.6 200.4 814.3 203.1 812.1 204.5 811.9 205.6 813.8 209.9 816.9 212.5 817.3 216.4 820.2 217.8 821.3 219.3 819.8 224.5 817.8 225.8 817.3 227.1 817.7 228.4 820.2 230 820.6 231.5 819.4 232.4 816.6 232.4 815.7 234.3 818.4 238.6 816.1 243.2 817 245.6 819.8 248.1 818.4 251.1 818.5 253.1 819.6 254.9 823.8 257.4 825.5 252.6 827.8 253.1 828.4 256.7 825.8 259.4 826.4 261.1 831 263.1 834 262.9 835.6 264.5 834.4 267.4 834.7 270 833.9 272.6Z"/>
+</defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16" y="26" font-size="18" font-weight="600" fill="#1f2328">Nebraska (NE) beach coverage</text>
+<rect x="16" y="40" width="900" height="436.4" fill="#eaf2f8" stroke="#c9d6e0"/>
+<g clip-path="url(#mapclip)">
+<use id="land" xlink:href="#outline" fill="#fdfcf6" stroke="none"/>
+<g id="tiles-pulled" fill="none" stroke="#4f83b3" stroke-width="0.8" stroke-opacity="0.7">
+<rect x="33.3" y="455.1" width="8.2" height="3.9"><title>NE_38N_106W (pulled)</title></rect>
+<rect x="41.5" y="455.1" width="196.6" height="3.9"><title>NE_38N_104W (pulled)</title></rect>
+<rect x="238.1" y="455.1" width="196.6" height="3.9"><title>NE_38N_102W (pulled)</title></rect>
+<rect x="434.6" y="455.1" width="196.6" height="3.9"><title>NE_38N_100W (pulled)</title></rect>
+<rect x="631.2" y="455.1" width="196.6" height="3.9"><title>NE_38N_98W (pulled)</title></rect>
+<rect x="827.8" y="455.1" width="70.9" height="3.9"><title>NE_38N_96W (pulled)</title></rect>
+<rect x="33.3" y="192.7" width="8.2" height="262.5"><title>NE_40N_106W (pulled)</title></rect>
+<rect x="41.5" y="192.7" width="196.6" height="262.5"><title>NE_40N_104W (pulled)</title></rect>
+<rect x="238.1" y="192.7" width="196.6" height="262.5"><title>NE_40N_102W (pulled)</title></rect>
+<rect x="434.6" y="192.7" width="196.6" height="262.5"><title>NE_40N_100W (pulled)</title></rect>
+<rect x="631.2" y="192.7" width="196.6" height="262.5"><title>NE_40N_98W (pulled)</title></rect>
+<rect x="827.8" y="192.7" width="70.9" height="262.5"><title>NE_40N_96W (pulled)</title></rect>
+<rect x="33.3" y="57.3" width="8.2" height="135.4"><title>NE_42N_106W (pulled)</title></rect>
+<rect x="41.5" y="57.3" width="196.6" height="135.4"><title>NE_42N_104W (pulled)</title></rect>
+<rect x="238.1" y="57.3" width="196.6" height="135.4"><title>NE_42N_102W (pulled)</title></rect>
+<rect x="434.6" y="57.3" width="196.6" height="135.4"><title>NE_42N_100W (pulled)</title></rect>
+<rect x="631.2" y="57.3" width="196.6" height="135.4"><title>NE_42N_98W (pulled)</title></rect>
+<rect x="827.8" y="57.3" width="70.9" height="135.4"><title>NE_42N_96W (pulled)</title></rect>
+</g>
+<g id="tiles-missing" fill="url(#hatch)" fill-opacity="0.75" stroke="#7d7d7d" stroke-width="1" stroke-dasharray="5 3">
+</g>
+<use xlink:href="#outline" fill="none" stroke="#5a5a5a" stroke-width="0.8" stroke-linejoin="round"/>
+<g id="beaches">
+<g class="minor nogrid" fill="none" stroke="#6e6e6e" stroke-width="1.1">
+<circle cx="448.2" cy="365.1" r="1.9"/>
+<circle cx="450.4" cy="363.8" r="1.9"/>
+<circle cx="448.5" cy="361.6" r="1.9"/>
+<circle cx="834.4" cy="290.1" r="1.9"/>
+<circle cx="834.4" cy="290.1" r="1.9"/>
+<circle cx="781.8" cy="269.1" r="1.9"/>
+</g>
+<g class="minor" fill="#fa9fb5" stroke="#ae017e" stroke-width="0.5">
+<circle cx="767.3" cy="357.3" r="1.9"/>
+<circle cx="782.7" cy="263.2" r="1.9"/>
+<circle cx="810.8" cy="323.6" r="1.9"/>
+<circle cx="819" cy="247" r="1.9"/>
+<circle cx="781.1" cy="215.8" r="1.9"/>
+<circle cx="839.1" cy="304.1" r="1.9"/>
+<circle cx="245" cy="285.7" r="1.9"/>
+<circle cx="264.9" cy="297" r="1.9"/>
+<circle cx="96.7" cy="220.7" r="1.9"/>
+<circle cx="828.7" cy="317.4" r="1.9"/>
+<circle cx="827.7" cy="317.6" r="1.9"/>
+<circle cx="820.7" cy="315.2" r="1.9"/>
+<circle cx="820.8" cy="315.1" r="1.9"/>
+<circle cx="821.4" cy="315.1" r="1.9"/>
+<circle cx="821.6" cy="315.1" r="1.9"/>
+<circle cx="821.7" cy="314.9" r="1.9"/>
+<circle cx="815.9" cy="265.5" r="1.9"/>
+<circle cx="816.3" cy="265.9" r="1.9"/>
+<circle cx="861" cy="401" r="1.9"/>
+<circle cx="789.5" cy="130.3" r="1.9"/>
+<circle cx="269.7" cy="296.9" r="1.9"/>
+<circle cx="323.7" cy="307.9" r="1.9"/>
+<circle cx="756.4" cy="390.9" r="1.9"/>
+<circle cx="836.2" cy="282.1" r="1.9"/>
+<circle cx="697.8" cy="267.2" r="1.9"/>
+<circle cx="724.7" cy="423.2" r="1.9"/>
+<circle cx="703.5" cy="395.4" r="1.9"/>
+<circle cx="838.5" cy="308.3" r="1.9"/>
+<circle cx="820.3" cy="290.7" r="1.9"/>
+<circle cx="821.1" cy="291.5" r="1.9"/>
+<circle cx="818" cy="288.5" r="1.9"/>
+<circle cx="798.2" cy="289.8" r="1.9"/>
+<circle cx="797.7" cy="290.4" r="1.9"/>
+<circle cx="798.5" cy="289.9" r="1.9"/>
+<circle cx="795.5" cy="288.1" r="1.9"/>
+<circle cx="795.8" cy="289.3" r="1.9"/>
+<circle cx="795.5" cy="288.8" r="1.9"/>
+<circle cx="794.8" cy="287.7" r="1.9"/>
+<circle cx="794.5" cy="287.8" r="1.9"/>
+<circle cx="795.2" cy="287.8" r="1.9"/>
+<circle cx="794.6" cy="287.7" r="1.9"/>
+<circle cx="795" cy="287.7" r="1.9"/>
+<circle cx="794.5" cy="287.7" r="1.9"/>
+<circle cx="794.7" cy="287.7" r="1.9"/>
+<circle cx="794.8" cy="285.2" r="1.9"/>
+<circle cx="791.4" cy="282.3" r="1.9"/>
+<circle cx="789.9" cy="282.1" r="1.9"/>
+<circle cx="741.4" cy="344.1" r="1.9"/>
+<circle cx="742.2" cy="344" r="1.9"/>
+<circle cx="770.6" cy="372.9" r="1.9"/>
+<circle cx="749.9" cy="372.9" r="1.9"/>
+<circle cx="704.8" cy="230.7" r="1.9"/>
+<circle cx="742.1" cy="327.6" r="1.9"/>
+<circle cx="742.9" cy="326" r="1.9"/>
+<circle cx="706.2" cy="195.7" r="1.9"/>
+<circle cx="594.8" cy="346.9" r="1.9"/>
+<circle cx="549.1" cy="362.3" r="1.9"/>
+<circle cx="765.8" cy="352.6" r="1.9"/>
+<circle cx="765.5" cy="352.9" r="1.9"/>
+<circle cx="765.3" cy="352.4" r="1.9"/>
+<circle cx="803.5" cy="322.6" r="1.9"/>
+<circle cx="129.1" cy="235.1" r="1.9"/>
+<circle cx="781.9" cy="268.7" r="1.9"/>
+<circle cx="781.8" cy="268.7" r="1.9"/>
+<circle cx="781.8" cy="269.1" r="1.9"/>
+<circle cx="781.9" cy="268.8" r="1.9"/>
+<circle cx="781.9" cy="269.1" r="1.9"/>
+<circle cx="781.9" cy="268.9" r="1.9"/>
+<circle cx="783.8" cy="270.1" r="1.9"/>
+<circle cx="774.7" cy="265.4" r="1.9"/>
+<circle cx="774" cy="264.9" r="1.9"/>
+<circle cx="770.8" cy="265.4" r="1.9"/>
+<circle cx="770.7" cy="265.3" r="1.9"/>
+<circle cx="770.6" cy="265.5" r="1.9"/>
+<circle cx="770.6" cy="265.5" r="1.9"/>
+<circle cx="769.6" cy="265.2" r="1.9"/>
+<circle cx="770.1" cy="265.2" r="1.9"/>
+<circle cx="770" cy="265.4" r="1.9"/>
+<circle cx="770.5" cy="265.2" r="1.9"/>
+<circle cx="767.3" cy="265.6" r="1.9"/>
+<circle cx="768" cy="265.5" r="1.9"/>
+<circle cx="767.6" cy="265.6" r="1.9"/>
+<circle cx="767.5" cy="265.6" r="1.9"/>
+<circle cx="767.7" cy="265.6" r="1.9"/>
+<circle cx="767.8" cy="265.3" r="1.9"/>
+<circle cx="768.4" cy="265.3" r="1.9"/>
+<circle cx="768.3" cy="265.5" r="1.9"/>
+<circle cx="768.4" cy="265.4" r="1.9"/>
+<circle cx="774.2" cy="265.8" r="1.9"/>
+<circle cx="775.2" cy="266.3" r="1.9"/>
+<circle cx="774.6" cy="266.3" r="1.9"/>
+<circle cx="774" cy="266.1" r="1.9"/>
+<circle cx="774.8" cy="266.3" r="1.9"/>
+<circle cx="773.9" cy="265.6" r="1.9"/>
+<circle cx="778.5" cy="271.4" r="1.9"/>
+<circle cx="773.8" cy="266.4" r="1.9"/>
+<circle cx="773.2" cy="266.5" r="1.9"/>
+<circle cx="775.7" cy="267.5" r="1.9"/>
+<circle cx="775.5" cy="267.5" r="1.9"/>
+<circle cx="775.9" cy="266.4" r="1.9"/>
+<circle cx="774.3" cy="267.5" r="1.9"/>
+<circle cx="774.6" cy="267.5" r="1.9"/>
+<circle cx="774.6" cy="267.6" r="1.9"/>
+<circle cx="774.9" cy="267.6" r="1.9"/>
+<circle cx="775.1" cy="267.6" r="1.9"/>
+<circle cx="774.1" cy="267.4" r="1.9"/>
+<circle cx="774.8" cy="267.6" r="1.9"/>
+<circle cx="774.2" cy="267.5" r="1.9"/>
+<circle cx="774.4" cy="266.2" r="1.9"/>
+<circle cx="774.5" cy="266.2" r="1.9"/>
+<circle cx="774.6" cy="266.2" r="1.9"/>
+<circle cx="776" cy="266.8" r="1.9"/>
+<circle cx="774.4" cy="267" r="1.9"/>
+<circle cx="774.7" cy="267.1" r="1.9"/>
+<circle cx="774.9" cy="266.7" r="1.9"/>
+<circle cx="774.5" cy="266.7" r="1.9"/>
+<circle cx="774.5" cy="267" r="1.9"/>
+<circle cx="775.4" cy="266.7" r="1.9"/>
+<circle cx="775.4" cy="266.6" r="1.9"/>
+<circle cx="775.6" cy="267" r="1.9"/>
+<circle cx="775.6" cy="267" r="1.9"/>
+<circle cx="775.5" cy="267" r="1.9"/>
+<circle cx="775.2" cy="267" r="1.9"/>
+<circle cx="775" cy="267" r="1.9"/>
+<circle cx="776.1" cy="267.7" r="1.9"/>
+<circle cx="775.8" cy="267.9" r="1.9"/>
+<circle cx="773.6" cy="265.5" r="1.9"/>
+<circle cx="645.1" cy="145.3" r="1.9"/>
+<circle cx="811.8" cy="295.4" r="1.9"/>
+<circle cx="774.5" cy="265.3" r="1.9"/>
+<circle cx="789.3" cy="282.6" r="1.9"/>
+<circle cx="789.5" cy="282.9" r="1.9"/>
+<circle cx="792.8" cy="280.6" r="1.9"/>
+<circle cx="792.9" cy="280.4" r="1.9"/>
+<circle cx="796.4" cy="289.3" r="1.9"/>
+<circle cx="796.1" cy="288.7" r="1.9"/>
+<circle cx="796" cy="288.5" r="1.9"/>
+<circle cx="796.4" cy="288.7" r="1.9"/>
+<circle cx="798.2" cy="290.6" r="1.9"/>
+<circle cx="790.9" cy="283" r="1.9"/>
+<circle cx="790.9" cy="283.5" r="1.9"/>
+<circle cx="790.8" cy="283.2" r="1.9"/>
+<circle cx="792.6" cy="283.6" r="1.9"/>
+<circle cx="793.2" cy="292.8" r="1.9"/>
+<circle cx="793.4" cy="292.8" r="1.9"/>
+<circle cx="793.1" cy="291.6" r="1.9"/>
+<circle cx="793.2" cy="293" r="1.9"/>
+<circle cx="793" cy="292.2" r="1.9"/>
+<circle cx="794.6" cy="293.8" r="1.9"/>
+<circle cx="795" cy="290.1" r="1.9"/>
+<circle cx="795.2" cy="290.4" r="1.9"/>
+<circle cx="801.2" cy="290.1" r="1.9"/>
+<circle cx="802.2" cy="290" r="1.9"/>
+<circle cx="801.1" cy="290.4" r="1.9"/>
+<circle cx="802.1" cy="290" r="1.9"/>
+<circle cx="801.1" cy="290.6" r="1.9"/>
+<circle cx="801.3" cy="290.4" r="1.9"/>
+<circle cx="801.5" cy="290.5" r="1.9"/>
+<circle cx="801.6" cy="290.4" r="1.9"/>
+<circle cx="801.4" cy="290.5" r="1.9"/>
+<circle cx="801.3" cy="290.2" r="1.9"/>
+<circle cx="802" cy="290.4" r="1.9"/>
+<circle cx="802.1" cy="290.3" r="1.9"/>
+<circle cx="802.1" cy="290.1" r="1.9"/>
+<circle cx="801.9" cy="290.4" r="1.9"/>
+<circle cx="801.7" cy="290.7" r="1.9"/>
+<circle cx="801.9" cy="290.6" r="1.9"/>
+<circle cx="801.9" cy="290.2" r="1.9"/>
+<circle cx="801.7" cy="290.4" r="1.9"/>
+<circle cx="596.5" cy="338.4" r="1.9"/>
+<circle cx="724.6" cy="423.1" r="1.9"/>
+<circle cx="829" cy="430.6" r="1.9"/>
+<circle cx="323.5" cy="435.6" r="1.9"/>
+<circle cx="325.8" cy="433" r="1.9"/>
+<circle cx="324.9" cy="433.1" r="1.9"/>
+<circle cx="379.2" cy="316.2" r="1.9"/>
+</g>
+<g class="secondary" fill="#dd3497" stroke="#ffffff" stroke-width="0.5">
+<circle cx="522.4" cy="365.8" r="2.8"/>
+<circle cx="268.5" cy="291.7" r="2.8"/>
+<circle cx="325.6" cy="309.5" r="2.8"/>
+<circle cx="325.5" cy="310.6" r="2.8"/>
+<circle cx="518.9" cy="362.9" r="2.8"/>
+<circle cx="833.4" cy="453" r="2.8"/>
+<circle cx="773.2" cy="265.4" r="2.8"/>
+<circle cx="773.5" cy="266.3" r="2.8"/>
+<circle cx="774.1" cy="266.6" r="2.8"/>
+</g>
+<g class="primary" fill="#7a0177" stroke="#ffffff" stroke-width="0.5">
+<circle cx="92.2" cy="203" r="4"><title>Sunrise Beach</title></circle>
+</g>
+</g>
+</g>
+<g id="summary" fill="#1f2328">
+<text x="16" y="502.4">Run date 2026-12-30   pack_hash 44dfa5deaf18</text>
+<text x="16" y="521.4">Beaches 192: primary 1, secondary 9, minor 182</text>
+<text x="16" y="540.4">Water: sea 0, lake 184, river 5, none 3</text>
+<text x="16" y="559.4">With grid 186 (without 6),  terrain heights 186,  tide station 0</text>
+<text x="16" y="578.4">Tiles pulled 18 of 18 (0 coastal, 18 inland; raw 2026-12)</text>
+<text x="16" y="597.4">Sources skipped or with errors: none</text>
+<text x="16" y="616.4">outline: US Census TIGER/Line 2024</text>
+</g>
+<g id="legend" fill="#1f2328">
+<circle cx="734" cy="497.4" r="4" fill="#7a0177" stroke="#7a0177" stroke-width="0.5"/>
+<text x="750" y="501.9">primary</text>
+<circle cx="734" cy="516.4" r="2.8" fill="#dd3497" stroke="#dd3497" stroke-width="0.5"/>
+<text x="750" y="520.9">secondary</text>
+<circle cx="734" cy="535.4" r="1.9" fill="#fa9fb5" stroke="#ae017e" stroke-width="0.5"/>
+<text x="750" y="539.9">minor</text>
+<circle cx="734" cy="554.4" r="2.8" fill="none" stroke="#6e6e6e" stroke-width="1.1"/>
+<text x="750" y="558.9">no grid (any tier)</text>
+<rect x="727" y="567.4" width="14" height="12" fill="none" stroke="#4f83b3" stroke-opacity="0.7"/>
+<text x="750" y="577.9">tile pulled</text>
+<rect x="727" y="586.4" width="14" height="12" fill="url(#hatch)" stroke="#7d7d7d" stroke-dasharray="5 3"/>
+<text x="750" y="596.9">tile not yet pulled</text>
+<rect x="727" y="605.4" width="14" height="12" fill="#fdfcf6" stroke="#5a5a5a" stroke-width="0.8"/>
+<text x="750" y="615.9">state outline</text>
+</g>
+<text x="916" y="655.4" font-size="10" fill="#57606a" text-anchor="end">Beaches © OpenStreetMap contributors (ODbL); outline US Census TIGER/Line</text>
+</svg>
