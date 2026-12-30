@@ -1,32 +1,41 @@
-"""dist: one state's committed JSON pack -> dist/<country>-<state>.sqlite.xz.
+"""dist: one state's committed JSON pack -> dist/<country>-<state>.pak.
 
-The phone downloads the compressed SQLite file, unpacks it once, and opens it
-read-only. dist/ holds exactly the files of a release (`index.json`,
-`world.sqlite.xz`, `us-hi.sqlite.xz`), flat because release files have no
-folders, and is git-ignored: the JSON under pack/ is the reviewed source.
+A .pak is one file the phone downloads whole and unpacks once: a tar, xz
+compressed, that holds
 
-Compression is the one QRX.pack and VoiceLib.pack use: one xz stream, LZMA2
-preset 6 (an 8 MiB dictionary, so a phone needs about 9 MB to unpack), CRC64.
-The same pack gives the same bytes (rows inserted in id order, VACUUM, xz
-carries no name or time), so the sha256 in the index only changes with the pack.
+    us-ca.index   JSON, always first: what the pack is and every file in it
+    us-ca.db      the database, opened read-only
+    photos/*.jpg  the beach photos, named by the database's photo_file
+
+and has room for more. The compression is the one
+QRX.pack and VoiceLib.pack use: one xz stream, LZMA2 preset 6 (an 8 MiB
+dictionary, so a phone needs about 9 MB to unpack), CRC64.
+
+dist/ holds exactly the files of a release (`index.json`, `world.pak`,
+`us-hi.pak`) and is git-ignored: the JSON under pack/ is the reviewed source.
+The same pack gives the same bytes (rows inserted in id order, VACUUM, no times
+or owners in the tar), so the sha256 in index.json only changes with the pack.
 """
 
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 import lzma
 import os
 import sqlite3
+import tarfile
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import SCHEMA_VERSION, cells
+from . import SCHEMA_VERSION, cells, photos
 from .export import load_manifest, load_pack, load_shapes
 
 XZ_PRESET = 6
 XZ_CHECK = lzma.CHECK_CRC64
-SUFFIX = ".xz"
+PAK_FORMAT = 1
 MANIFEST = """
 CREATE TABLE manifest (
   country TEXT NOT NULL, state TEXT NOT NULL, run_date TEXT NOT NULL, pack_hash TEXT NOT NULL,
@@ -46,7 +55,7 @@ CREATE TABLE beaches (
   city TEXT, city_is_nearest INTEGER, postal_code TEXT, water_edge_m REAL,
   sea_bearing_degrees REAL, has_camera INTEGER NOT NULL, has_surf_spot INTEGER NOT NULL,
   photo_url TEXT, photo_page_url TEXT, photo_author TEXT, photo_license TEXT,
-  photo_license_url TEXT, photo_source TEXT,
+  photo_license_url TEXT, photo_source TEXT, photo_file TEXT,
   json TEXT NOT NULL);
 CREATE INDEX beaches_latitude_longitude ON beaches (latitude, longitude);
 CREATE TABLE boundaries (
@@ -64,7 +73,8 @@ CREATE INDEX nearby_beach_id ON nearby (beach_id);
 CREATE TABLE places (
   beach_id TEXT NOT NULL, kind TEXT NOT NULL, subtype TEXT, name TEXT NOT NULL,
   named INTEGER NOT NULL, latitude REAL NOT NULL, longitude REAL NOT NULL,
-  distance_m REAL NOT NULL, osm_type TEXT NOT NULL, osm_id INTEGER NOT NULL);
+  distance_m REAL NOT NULL, osm_type TEXT NOT NULL, osm_id INTEGER NOT NULL,
+  phone TEXT, email TEXT, website TEXT);
 CREATE INDEX places_beach_id ON places (beach_id);
 CREATE TABLE features (
   beach_id TEXT NOT NULL, kind TEXT NOT NULL, name TEXT NOT NULL,
@@ -86,11 +96,12 @@ BEACH_COLUMNS = ("id", "name", "display_name", "latitude", "longitude", "state",
                  "description_source_url", "city", "city_is_nearest", "postal_code",
                  "water_edge_m", "sea_bearing_degrees", "has_camera", "has_surf_spot",
                  "photo_url", "photo_page_url", "photo_author", "photo_license",
-                 "photo_license_url", "photo_source")
+                 "photo_license_url", "photo_source", "photo_file")
 FLAGS = ("seed_space", "has_camera", "has_surf_spot")
+CONTACT = ("phone", "email", "website")
 TABLES = {
     "places": ("kind", "subtype", "name", "named", "latitude", "longitude", "distance_m",
-               "osm_type", "osm_id"),
+               "osm_type", "osm_id", *CONTACT),
     "features": ("kind", "name", "named", "latitude", "longitude", "distance_m", "osm_type",
                  "osm_id"),
     "cameras": ("name", "named", "url", "still_url", "credit", "rights", "rights_source", "view", "latitude",
@@ -101,7 +112,7 @@ CREATE TABLE beaches (
   longitude REAL NOT NULL, state TEXT, country TEXT NOT NULL, pack TEXT NOT NULL,
   tier TEXT NOT NULL, photo_url TEXT, photo_page_url TEXT, photo_author TEXT,
   photo_license TEXT, photo_license_url TEXT, has_camera INTEGER NOT NULL,
-  has_surf_spot INTEGER NOT NULL);
+  has_surf_spot INTEGER NOT NULL, photo_file TEXT);
 """
 
 
@@ -128,19 +139,32 @@ def _close(db: sqlite3.Connection) -> None:
     db.close()
 
 
-def write_world(pack_dir: Path, path: Path) -> dict:
-    """The world pack as one SQLite file: manifest and light beach rows."""
+def write_world(pack_dir: Path, path: Path, files: dict[str, str]) -> dict:
+    """The world pack as one database: manifest and light beach rows."""
     from .world import COLUMNS
     man, rows = load_manifest(pack_dir), load_pack(pack_dir)
     db = _open(path, WORLD_SCHEMA, man)
-    db.executemany(f"INSERT INTO beaches VALUES ({','.join('?' * len(COLUMNS))})",
-                   [tuple(r[c] for c in COLUMNS) for r in sorted(rows, key=lambda r: r["id"])])
+    db.executemany(f"INSERT INTO beaches VALUES ({','.join('?' * (len(COLUMNS) + 1))})",
+                   [tuple(r[c] for c in COLUMNS) + (files.get(r["id"]),) for r in sorted(rows, key=lambda r: r["id"])])
     _close(db)
     return man
 
 
-def write_sqlite(pack_dir: Path, path: Path) -> dict:
-    """The state pack as one SQLite file. Returns its counts."""
+def contact(tags: dict) -> dict:
+    """How to reach a place, from its OSM tags: the first value where there are several."""
+    out = {}
+    for key in CONTACT:
+        value = (tags.get(key) or tags.get(f"contact:{key}") or "").split(";")[0].strip()
+        if key == "website" and value and not value.startswith(("http://", "https://")):
+            value = f"https://{value}" if "." in value and " " not in value else ""
+        if key == "email" and "@" not in value:
+            value = ""
+        out[key] = value or None
+    return out
+
+
+def write_db(pack_dir: Path, path: Path, files: dict[str, str]) -> dict:
+    """The state pack as one database. Returns its counts."""
     man = load_manifest(pack_dir)
     records = sorted(load_pack(pack_dir), key=lambda r: r["id"])
     boundaries = load_shapes(pack_dir, "boundaries")
@@ -149,7 +173,8 @@ def write_sqlite(pack_dir: Path, path: Path) -> dict:
     db = _open(path, SCHEMA, man)
     marks = ",".join("?" * (len(BEACH_COLUMNS) + 1))
     db.executemany(f"INSERT INTO beaches VALUES ({marks})", [
-        tuple(int(bool(r.get(c))) if c in FLAGS else r.get(c) for c in BEACH_COLUMNS) + (_json(r),)
+        tuple(int(bool(r.get(c))) if c in FLAGS else files.get(r["id"]) if c == "photo_file"
+              else r.get(c) for c in BEACH_COLUMNS) + (_json(r),)
         for r in records])
     ids = [r["id"] for r in records]
     db.executemany("INSERT INTO boundaries VALUES (?, ?, ?, ?, ?)", [
@@ -171,6 +196,11 @@ def write_sqlite(pack_dir: Path, path: Path) -> dict:
          _json(it.get("tags") or {})) for rid in ids for it in nearby.get(rid, [])])
     for table, cols in TABLES.items():
         found = load_shapes(pack_dir, table)
+        if table == "places":
+            tags = {(it["osm_type"], it["osm_id"]): it.get("tags") or {}
+                    for items in nearby.values() for it in items}
+            found = {rid: [{**it, **contact(tags.get((it["osm_type"], it["osm_id"]), {}))}
+                           for it in items] for rid, items in found.items()}
         db.executemany(f"INSERT INTO {table} VALUES ({','.join('?' * (len(cols) + 1))})", [
             (rid, *(it.get(c) for c in cols)) for rid in ids for it in found.get(rid, [])])
     _close(db)
@@ -178,38 +208,54 @@ def write_sqlite(pack_dir: Path, path: Path) -> dict:
             "manifest": man}
 
 
-def xz_file(src: Path, dst: Path) -> None:
-    """src as one xz stream at dst, replaced whole."""
-    tmp = dst.with_name(f"{dst.name}.{os.getpid()}.tmp")
-    packer = lzma.LZMACompressor(format=lzma.FORMAT_XZ, check=XZ_CHECK, preset=XZ_PRESET)
-    with open(src, "rb") as fin, open(tmp, "wb") as out:
-        while chunk := fin.read(1 << 20):
-            out.write(packer.compress(chunk))
-        out.write(packer.flush())
-    tmp.replace(dst)
-
-
-def _database(out: Path, write) -> tuple[dict, dict]:
-    """Write, compress, and measure one SQLite file. Returns (its entry in `files`, what write
-    returned). A pack can gain files of other kinds; the app skips a kind it does not know."""
+def write_pak(out: Path, name: str, man: dict, files: list[tuple[dict, Path]]) -> dict:
+    """<name>.index, then files as (index entry, path), into one .pak. Returns its entry for index.json."""
+    listed = [{**about, "size": p.stat().st_size, "sha256": _sha256(p)} for about, p in files]
+    index = (json.dumps({"format": PAK_FORMAT, "pack": name, "pack_hash": man["pack_hash"],
+                         "schema_version": SCHEMA_VERSION, "run_date": man["run_date"],
+                         "attribution": man["attribution"], "files": listed},
+                        indent=2, ensure_ascii=False) + "\n").encode()
     out.parent.mkdir(parents=True, exist_ok=True)
-    plain = out.with_name(out.name.removesuffix(SUFFIX))
-    got = write(plain)
-    xz_file(plain, out)
-    raw_size = plain.stat().st_size
-    plain.unlink()
-    data = out.read_bytes()
-    return {"kind": "database", "path": out.name, "compression": "xz", "size": len(data),
-            "unpacked_size": raw_size, "sha256": hashlib.sha256(data).hexdigest()}, got
+    tmp = out.with_name(f"{out.name}.{os.getpid()}.tmp")
+    with lzma.open(tmp, "wb", format=lzma.FORMAT_XZ, check=XZ_CHECK, preset=XZ_PRESET) as xz, \
+            tarfile.open(fileobj=xz, mode="w", format=tarfile.USTAR_FORMAT) as tar:
+        # a bare TarInfo has no owner and time 0, so the same files give the same bytes
+        head = tarfile.TarInfo(f"{name}.index")
+        head.size = len(index)
+        tar.addfile(head, io.BytesIO(index))
+        for about, p in files:
+            info = tarfile.TarInfo(about["name"])
+            info.size = p.stat().st_size
+            with open(p, "rb") as f:
+                tar.addfile(info, f)
+    tmp.replace(out)
+    return {"path": out.name, "size": out.stat().st_size,
+            "unpacked_size": len(index) + sum(e["size"] for e in listed), "sha256": _sha256(out)}
 
 
-def build(pack_dir: Path, dist_root: Path) -> dict:
-    """dist/<country>-<state>.sqlite.xz and its entry in dist/index.json."""
+def _sha256(path: Path) -> str:
+    with open(path, "rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
+
+
+def _pak(dist_root: Path, name: str, man: dict, pack_dir: Path, write, *,
+         world: bool = False, photo_root: Path | None = None) -> tuple[dict, dict]:
+    """dist/<name>.pak with the database that write makes, and its photos. Returns (its entry, what write returned)."""
+    names, pictures = photos.for_pack(load_pack(pack_dir), world=world, root=photo_root)
+    with tempfile.TemporaryDirectory() as tmp:
+        db = Path(tmp, f"{name}.db")
+        got = write(pack_dir, db, names)
+        about = {"name": db.name, "kind": "db"}
+        return write_pak(dist_root / f"{name}.pak", name, man, [(about, db), *pictures]), got
+
+
+def build(pack_dir: Path, dist_root: Path, photo_root: Path | None = None) -> dict:
+    """dist/<country>-<state>.pak and its entry in dist/index.json."""
     man = load_manifest(pack_dir)
     country, state = man["country"].lower(), man["state"].lower()
-    name = f"{country}-{state}.sqlite{SUFFIX}"
-    file, counts = _database(dist_root / name, lambda p: write_sqlite(pack_dir, p))
-    entry = {"country": country, "state": state, "files": [file],
+    file, counts = _pak(dist_root, f"{country}-{state}", man, pack_dir, write_db,
+                        photo_root=photo_root)
+    entry = {"country": country, "state": state, **file,
              "pack_hash": man["pack_hash"],
              "beaches": counts["beaches"], "grids": counts["grids"], "cells": counts["cells"],
              "cell_record_version": man["cell_record_version"], "schema_version": SCHEMA_VERSION,
@@ -222,13 +268,14 @@ def build(pack_dir: Path, dist_root: Path) -> dict:
     return entry
 
 
-def build_world(pack_root: Path, dist_root: Path) -> dict | None:
-    """dist/world.sqlite.xz and `world` in dist/index.json. None when there is no world pack."""
+def build_world(pack_root: Path, dist_root: Path, photo_root: Path | None = None) -> dict | None:
+    """dist/world.pak and `world` in dist/index.json. None when there is no world pack."""
     if not (pack_root / "world" / "manifest.json").exists():
         return None
-    file, man = _database(dist_root / "world.sqlite.xz",
-                            lambda p: write_world(pack_root / "world", p))
-    entry = {"files": [file], "pack_hash": man["pack_hash"],
+    man = load_manifest(pack_root / "world")
+    file, _ = _pak(dist_root, "world", man, pack_root / "world", write_world,
+                   world=True, photo_root=photo_root)
+    entry = {**file, "pack_hash": man["pack_hash"],
              "beaches": man["counts"]["beaches"], "schema_version": SCHEMA_VERSION,
              "run_date": man["run_date"],
              "built": datetime.now(timezone.utc).date().isoformat()}

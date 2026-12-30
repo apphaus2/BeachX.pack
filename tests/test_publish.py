@@ -52,7 +52,7 @@ class PublishTests(unittest.TestCase):
             self.assertEqual((index["release"], index["base_url"]), (
                 "packs-2026-12-30", "https://github.com/o/r/releases/download/packs-2026-12-30/"))
             files = publish.release_files(repo / "dist", index)
-            self.assertEqual(sorted(f.name for f in files), ["index.json", "us-hi.sqlite.xz"])
+            self.assertEqual(sorted(f.name for f in files), ["index.json", "us-hi.pak"])
             self.assertEqual(sorted((repo / "dist").iterdir()), sorted(files))  # emptied first
 
     @full
@@ -82,7 +82,7 @@ class PublishTests(unittest.TestCase):
                 publish.publish(repo, log=lambda *_: None)
             slug, tag, commit, files, body = made.call_args.args
             self.assertEqual((slug, tag, commit), ("o/r", "t", sh(repo, "git", "rev-parse", "HEAD")))
-            self.assertEqual([f.name for f in files], ["index.json", "us-hi.sqlite.xz"])
+            self.assertEqual([f.name for f in files], ["index.json", "us-hi.pak"])
             self.assertIn("| us/hi |", body)
 
     @full
@@ -97,7 +97,7 @@ class PublishTests(unittest.TestCase):
     def test_notes_table(self):
         index = {"attribution": "© OpenStreetMap contributors (ODbL-1.0)", "states": [
             {"country": "us", "state": "hi", "beaches": 463, "cells": 524288, "pack_hash": "ab" * 32,
-             "run_date": "2026-10-21", "files": [{"size": 2000000}, {"size": 200000}]}]}
+             "run_date": "2026-10-21", "size": 2200000}]}
         text = publish.notes(index, "abc123")
         self.assertIn("| us/hi | 463 | 524,288 | 2.20 MB | 2026-10-21 | `abababababababab` |", text)
 

@@ -52,6 +52,7 @@ One folder per state and run month (`YYYY-MM`, UTC), plus the whole-file downloa
 | `raw/downloads/padus/PADUS4_1_State_<ST>_GDB_KMZ.zip` | the PAD-US state download (or `<ST>_export.geojson`, the fallback) |
 | `raw/downloads/tiger/tl_2024_us_state.zip` | Census TIGER/Line state boundaries |
 | `raw/downloads/geofabrik/<YYMMDD>/<slug>-<YYMMDD>.osm.pbf` and `.md5` | a state's Geofabrik snapshot, with `<slug>-<YYMMDD>.beaches.opl.gz`, `.near.opl.gz`, and `.filter.json`, what osmium kept of it; osmium itself works on a local copy under the system temp folder (`BEACHX_OSMIUM_WORK`), since WSL cannot read the share |
+| `raw/downloads/photos/<hash>.jpg` | the photo files that go inside the packs, one per address; `photos` downloads them |
 | `raw/downloads/gazetteer/2025_Gaz_place_national.zip` | Census Gazetteer places |
 | `raw/downloads/zcta/cb_2020_us_zcta520_500k.zip` | Census ZIP Code Tabulation Areas (66.7 MB) |
 

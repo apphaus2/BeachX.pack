@@ -107,18 +107,15 @@ def free_tag(repo: Path, url: str, base: str) -> str:
 
 
 def notes(index: dict, source: str) -> str:
-    def size(e: dict) -> str:
-        return f"{sum(f['size'] for f in e['files']) / 1e6:.2f} MB"
-
-    lines = [f"Packs built from {source}. Every file here is one xz stream of a SQLite file; index.json lists them.", "",
+    lines = [f"Packs built from {source}. A .pak is a tar compressed with xz, holding a .index and a .db; index.json lists the packs.", "",
              "| State | Beaches | Cells | Size | Run date | Pack hash |",
              "|---|---:|---:|---:|---|---|"]
     for e in index["states"]:
         lines.append(f"| {e['country']}/{e['state']} | {e['beaches']:,} | {e['cells']:,} | "
-                     f"{size(e)} | {e['run_date']} | `{e['pack_hash'][:16]}` |")
+                     f"{e['size'] / 1e6:.2f} MB | {e['run_date']} | `{e['pack_hash'][:16]}` |")
     if index.get("world"):
         e = index["world"]
-        lines.append(f"| world | {e['beaches']:,} | | {size(e)} | {e['run_date']} "
+        lines.append(f"| world | {e['beaches']:,} | | {e['size'] / 1e6:.2f} MB | {e['run_date']} "
                      f"| `{e['pack_hash'][:16]}` |")
     lines += ["", index.get("attribution", "")]
     return "\n".join(lines) + "\n"
@@ -127,7 +124,7 @@ def notes(index: dict, source: str) -> str:
 def release_files(dist_root: Path, index: dict) -> list[Path]:
     """index.json and every file it lists."""
     entries = index["states"] + ([index["world"]] if index.get("world") else [])
-    return [dist_root / "index.json", *(dist_root / f["path"] for e in entries for f in e["files"])]
+    return [dist_root / "index.json", *(dist_root / e["path"] for e in entries)]
 
 
 def release(slug: str, tag: str, commit: str, files: list[Path], body: str) -> str:

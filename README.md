@@ -2,7 +2,7 @@
 
 The beach catalog for Beachin. It pulls every mapped beach in a US state, computes the fixed grid the app lays on each one, and packs the result per state for phones to download. The app never computes a catalog beach's grid. It is computed here, once, and registered on the phone when someone arrives.
 
-Status, 29 December 2026: the pipeline takes one state at a time and four states are built: Hawaii, Kansas (the inland test), California (the first mainland coast), and Ohio (the Great Lakes test). See the table under **States built** below. The full national pull has not been run. Publishing is `python3 -m beachx_pack publish`, run by hand (no GitHub Actions); it makes a GitHub release and has not been run for real yet. See `DECISIONS.md` for every rule and why, and `NEXT.md` for what is left.
+Status, 29 December 2026: the pipeline takes one state at a time and four states are built: Hawaii, Kansas (the inland test), California (the first mainland coast), and Ohio (the Great Lakes test). See the table under **States built** below. The full national pull has not been run. Publishing is `python3 -m beachx_pack publish`, run by hand (no GitHub Actions); it makes one [GitHub release](https://github.com/apphaus2/BeachX.pack/releases). See `DECISIONS.md` for every rule and why, and `NEXT.md` for what is left.
 
 ## States built
 
@@ -31,7 +31,7 @@ python3 -m beachx_pack pull --state HI      # both queues: OSM from Geofabrik, t
 python3 -m beachx_pack build --state HI     # raw/hi/<run-month>/ + pack/us/hi/ -> pack/us/hi/
 python3 -m beachx_pack diff --state HI      # what changed against git HEAD
 python3 -m beachx_pack stats --state HI     # counts, coverage, volatility, top 25
-python3 -m beachx_pack dist --state HI      # pack/us/hi/ -> dist/us-hi.sqlite.xz + dist/index.json
+python3 -m beachx_pack dist --state HI      # pack/us/hi/ -> dist/us-hi.pak + dist/index.json
 python3 -m beachx_pack publish --dry-run    # every state -> dist/, and a GitHub release only without --dry-run
 python3 -m unittest                         # quick tier; BEACHX_TESTS=full for every test
 ```
@@ -62,7 +62,7 @@ Every block has its own hash per beach and a cadence. On a later run `pull --due
 
 ### 3. Pack, folded by country then state
 
-The committed pack is JSON per state under `pack/us/<st>/` (lower-case postal code), readable and diffable in git, with `pack/index.json` listing every state pack. `dist` turns a state into one compressed SQLite file, `dist/us-<st>.sqlite.xz`, and lists it in `dist/index.json` with its size, sha256, pack hash, beach count, and dates. `dist/` holds exactly the files of a release and is git-ignored. The app starts from `https://github.com/apphaus2/BeachX.pack/releases/latest/download/index.json`.
+The committed pack is JSON per state under `pack/us/<st>/` (lower-case postal code), readable and diffable in git, with `pack/index.json` listing every state pack. `dist` turns a state into one pack file holding a `.db` and a `.index`, `dist/us-<st>.pak`, and lists it in `dist/index.json` with its size, sha256, pack hash, beach count, and dates. `dist/` holds exactly the files of a release and is git-ignored. The app starts from `https://github.com/apphaus2/BeachX.pack/releases/latest/download/index.json`.
 
 ### 4. The phone
 
@@ -89,8 +89,9 @@ All commands run from the repo root as `python3 -m beachx_pack <command> --state
 | `pull --state XX [--queue osm\|sources\|both] [--tiles ...] [--run-month YYYY-MM] [--force] [--blocks a,b] [--skip-blocks a,b] [--due] [--sources a,b] [--skip-sources a,b] [--limit N] [--wikidata-limit N] [--wikipedia-limit N]` | Fetches the chosen blocks into `raw/<st>/<run-month>/`. `--queue osm` writes the beach, nearby, and water tiles from the state's Geofabrik `.osm.pbf` snapshot, filtered with osmium (see `GEOFABRIK.md`); `--queue sources` fetches everything else from the tiles on disk; the default runs both in that order. A coastal state's tiles are its coastal tiles plus inland tiles over the rest of its box (see [Tiles](#tiles)). `--tiles coastal` takes the state's coastal tiles only; otherwise `--tiles` overrides the state's tiles with a region (`hawaii`, `alaska`, `atlantic`, `gulf`, `pacific`, `great_lakes`, `territories`) or a comma list of regions and USPS codes. `--due` keeps only blocks whose cadence has elapsed since the manifest's `last_run` (every block is due when there is no pack). `--snapshot YYMMDD` uses a Geofabrik snapshot already on the share and downloads nothing. `--limit` caps per-point calls per source (and terrain beaches). Sources: `osm`, `osm_nearby`, `osm_water`, `tides`, `buoys`, `datums`, `waves`, `census`, `timezone`, `gazetteer`, `zcta`, `padus`, `nws`, `wikidata`, `wikipedia`, `commons`, `terrain`. |
 | `build --state XX [--run-month YYYY-MM]` | `raw/<st>/<run-month>/` (default: the latest), from whatever tiles it holds, merged over the previous `pack/us/<st>/` and `overrides/<st>.json`, written back to `pack/us/<st>/`, and the state's entry in `pack/index.json`. Then rewrites `pack/world/` from every state pack on disk. |
 | `run --state XX` | `pull`, then `build`. Same options as `pull`; it builds only once every selected tile is on disk, so on a month pulled before a coastal state had inland tiles it fetches those first (`--tiles coastal` builds from the coastal tiles alone). |
-| `dist --state XX` | `pack/us/<st>/` to `dist/us-<st>.sqlite.xz`, and its entry in `dist/index.json`. See [SQLite](#sqlite). |
+| `dist --state XX` | `pack/us/<st>/` to `dist/us-<st>.pak`, and its entry in `dist/index.json`. See [The db](#the-db). |
 | `diff --state XX [--against old/beaches.json]` | Compares `pack/us/<st>/` with a previous pack (default: git `HEAD`; a HEAD from before the per-state layout is read from `pack/` and filtered to the state). Per block: unchanged, changed, added, removed. For changed geometry: renamed, moved more than 250 m, with old and new `osm_version` and timestamp. Tier changes for every beach. Nearby items added or removed by name. Samples of each. |
+| `photos` | Downloads the photo files the packs hold into `raw/downloads/photos/`, only the missing ones, one a second. Run it before `dist` or `publish`. |
 | `publish [--dry-run] [--tag T] [--remote origin]` | Refuses while `pack/` or `overrides/` has uncommitted changes, or when the commit is not on GitHub. Empties `dist/`, builds every state in `pack/index.json` into it, writes the release's tag and address into `dist/index.json`, and runs `gh release create` on the source commit (tag `packs-<UTC date>`, `.2`, `.3` when taken), marked latest, with every file in `dist/`. `--dry-run` stops before the release. |
 | `map --state XX` or `map --all` | `maps/<st>.svg`: outline, tiles pulled and not yet pulled (grey), beaches by tier, and a summary. See [Coverage maps](#coverage-maps). |
 | `stats --state XX` | The block table (last run, cadence, due, beaches covered, per-source calls), counts by tier, state, state confidence, surface, water kind, and orientation, coverage of each field, cells by volatility, the top 25 by score, and the five largest grids by cell count. |
@@ -166,9 +167,9 @@ Every pull is resumable. Tile files go to `raw/<st>/<run-month>/osm/<tile>.json`
 | `pack/world/beaches.json`, `manifest.json` | The world pack: a light row for the well-known beaches of every state built, rewritten by every build. |
 | `pack/us/<st>/manifest.json` | Country, state, run date, pipeline version, `cell_record_version`, `pack_hash`, sources with URLs, licenses and attribution, the block table, tile ids, counts (including cells by volatility and overrides applied). No wall-clock time, so rebuilding the same inputs gives identical files. |
 | `overrides/<st>.json` | Review corrections. See [Overrides](#overrides). |
-| `dist/index.json`, `dist/us-<st>.sqlite.xz` | The phone downloads. See [SQLite](#sqlite). |
+| `dist/index.json`, `dist/us-<st>.pak` | The phone downloads. See [The db](#the-db). |
 
-Size, 29 December 2026 (compressed with xz / SQLite): California 8.46 / 44.9 MB; Hawaii 1.65 / 8.69; Ohio 0.72 / 5.62; Kansas 0.08 / 0.60. A whole release is 10.94 MB. The same packs with gzip were 13.85, 2.54, 1.09, and 0.12 MB. The world pack is 26 KB (131 KB SQLite) for 367 beaches; at 2,000 to 4,000 beaches for the whole country, a guess until the national pull, that is 0.15 to 0.3 MB. The kept 3DEP raster pieces in `raw/` are about 280 MB for Hawaii.
+Size, 29 December 2026, photos inside (`.pak` / unpacked): California 49.1 / 85.9 MB; Hawaii 20.4 / 27.6; Ohio 1.57 / 6.49; Kansas 0.08 / 0.60; the world pack 4.85 / 5.20 for 367 beaches, 213 with a photo. A whole release is 75.9 MB. Photos are nearly all of it: without them California is 8.5 MB, Hawaii 1.7, and the world pack 26 KB. The kept 3DEP raster pieces in `raw/` are about 280 MB for Hawaii.
 
 ### Coverage maps
 
@@ -459,9 +460,9 @@ abstract final class PackBeaches {
 }
 ```
 
-## SQLite
+## The db
 
-`python3 -m beachx_pack dist --state HI` writes `dist/us-hi.sqlite.xz` (`beachx_pack/dist.py`), the file the phone downloads, unpacks once, and opens read-only:
+`python3 -m beachx_pack dist --state HI` writes `dist/us-hi.pak` (`beachx_pack/dist.py`), the file the phone downloads and unpacks once. It is a tar compressed with xz, holding `us-hi.index` (JSON: what the pack is and the files in it), the beach photos, and `us-hi.db`, which the phone opens read-only:
 
 | Table | Columns |
 |---|---|
@@ -472,9 +473,9 @@ abstract final class PackBeaches {
 | `places`, `features`, `cameras` | see [docs/app-contract.md](docs/app-contract.md); index on `beach_id` |
 | `nearby` | `beach_id`, `kind`, `osm_type`, `osm_id`, `name`, `latitude`, `longitude`, `distance_m`, `website`, `webcam_url`, `tags` (JSON); index on `beach_id` |
 
-[docs/app-contract.md](docs/app-contract.md) is the contract the app builds its loader from. `dist` also writes `dist/world.sqlite.xz` and the `world` entry in the index.
+[docs/app-contract.md](docs/app-contract.md) is the contract the app builds its loader from. `dist` also writes `dist/world.pak` and the `world` entry in the index.
 
-`dist/index.json` lists every state file with its files (kind, name, sizes, sha256), pack hash, beach, grid, and cell counts, `cell_record_version`, `schema_version`, run date, and built date. The same pack gives the same bytes, so the sha256 changes only with the pack. `dist/` is git-ignored.
+`dist/index.json` lists every state file with its path, sizes, sha256, pack hash, beach, grid, and cell counts, `cell_record_version`, `schema_version`, run date, and built date. The same pack gives the same bytes, so the sha256 changes only with the pack. `dist/` is git-ignored.
 
 ## Overrides
 

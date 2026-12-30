@@ -7,7 +7,7 @@ Rules that hold everywhere:
 - Latitude and longitude are WGS 84 degrees. Lengths and distances are metres. Bearings are degrees clockwise from true north, 0 up to 360.
 - `NULL` means **we do not know**, never "there is none", unless the field says otherwise below. A beach with no rows in `places`, `features`, or `cameras` means OpenStreetMap has nothing mapped there. Do not tell people a beach has no restroom; say none is listed.
 - Flags are integers, 0 or 1.
-- Open the SQLite file read-only. Columns are only ever added within a schema version; read them by name.
+- Open the `.db` read-only. Columns are only ever added within a schema version; read them by name.
 
 ## index.json
 
@@ -23,25 +23,38 @@ Both that address and the files answer with a redirect, so follow redirects. Fet
 | `base_url` | text | where this release's files are, ending in `/` |
 | `states[]` | list | one entry per state pack |
 | `states[].country`, `.state` | text | lower case, `us` and `hi` |
-| `states[].files[]` | list | the pack's files; see below |
+| `states[].path` | text | file name, no folders: `us-hi.pak` |
+| `states[].size`, `.unpacked_size` | integer, bytes | as downloaded, and all files inside once unpacked |
+| `states[].sha256` | text | of the `.pak` as downloaded; check it before unpacking |
 | `states[].pack_hash` | text | changes only when the content does: skip the download when it matches what the phone holds |
 | `states[].schema_version` | integer | refuse a pack with a higher one than the app knows |
 | `states[].cell_record_version` | integer | the 8-byte cell record, still 1 |
 | `states[].beaches`, `.grids`, `.cells` | integer | counts |
 | `states[].run_date`, `.built` | date | newest pull in the pack, and the day the file was made |
-| `world` | object | the world pack, with the same `files`, `pack_hash`, `beaches`, `schema_version`, `run_date`, `built`. It is beside `states`, not in it, so a loop over states never opens it as one |
+| `world` | object | the world pack, with the same `path`, `size`, `unpacked_size`, `sha256`, `pack_hash`, `beaches`, `schema_version`, `run_date`, `built`. It is beside `states`, not in it, so a loop over states never opens it as one |
 
-Each item of `files`:
+## Inside a .pak
+
+A `.pak` is a tar (ustar) compressed as one xz stream: LZMA2 with an 8 MiB dictionary, CRC64 check, the compression QRX.pack and VoiceLib.pack use. The container is ours, not theirs. Unpack it whole, once. `us-ca.pak` holds:
+
+| File | What it is |
+|---|---|
+| `us-ca.index` | JSON, always first in the tar: what the pack is, and every other file in it |
+| `us-ca.db` | the database, in SQLite format |
+| `photos/<name>.jpg` | the beach photos; a beach's `photo_file` is this name |
+
+`.index` fields:
 
 | Field | Type | Meaning |
 |---|---|---|
-| `kind` | text | what the file is. `database` is the SQLite file, one per pack, and the only kind today. **Skip a kind you do not know**: more may be added, such as images, without a new schema version |
-| `path` | text | file name, no folders: `us-hi.sqlite.xz` |
-| `compression` | text | `xz`: one xz stream, LZMA2 with an 8 MiB dictionary, CRC64 check, the settings QRX.pack and VoiceLib.pack use |
-| `size`, `unpacked_size` | integer, bytes | as downloaded, and unpacked |
-| `sha256` | text | of the file as downloaded; check it before unpacking |
+| `format` | integer | 1. Refuse a higher one |
+| `pack` | text | `us-ca`, or `world` |
+| `pack_hash`, `schema_version`, `run_date`, `attribution` | | as in `index.json` and the database's `manifest` |
+| `files[]` | list | `name`, `kind`, `size` (bytes), `sha256` of each file after the index |
 
-## World pack: `world.sqlite.xz`
+`kind` is `db` (one per pack) or `photo`. A `photo` also has `author`, `license`, `license_url`, `page_url`, and `source_url`, the same facts as the beach's row, so the credit travels with the file. **Skip a kind you do not know**: other files may be added without a new `format`.
+
+## World pack: `world.pak`
 
 Every state's primary beaches. A state with fewer than ten is topped up with its best-scored named beaches to ten, so check `tier` if you need primary only. Keep this file on the phone always.
 
@@ -60,11 +73,11 @@ Same columns as in a state pack. `country` is `world` and `state` is an empty st
 | `country` | text, `US` | never empty |
 | `pack` | text, `us/hi` | never empty. The pack that holds the full beach: match it to `country/state` in the index. Use this, not `state`, to choose the download |
 | `tier` | text: `primary`, `secondary`, `minor` | never empty |
-| `photo_url`, `photo_page_url`, `photo_author`, `photo_license`, `photo_license_url` | text | no photo; see [Photos](#photos) |
+| `photo_file`, `photo_url`, `photo_page_url`, `photo_author`, `photo_license`, `photo_license_url` | text | no photo; see [Photos](#photos) |
 | `has_camera` | flag | never empty; see [Cameras](#cameras) |
 | `has_surf_spot` | flag | never empty; 1 when the state pack's `features` has a `surf_spot` |
 
-## State pack: `us-<st>.sqlite.xz`
+## State pack: `us-<st>.pak`
 
 ### `manifest` (one row)
 
@@ -91,7 +104,7 @@ Unchanged from version 1 except for the added columns. `json` still holds the wh
 | **`sea_bearing_degrees`** | real | which side the water is on is not known. The direction you face looking out over the water (sea, lake, or river). Do not use `orientation`, which says how the heading was found, or `grids.heading_degrees`, which points the other way |
 | **`has_camera`** | flag | never empty; see [Cameras](#cameras) |
 | **`has_surf_spot`** | flag | never empty |
-| **`photo_url`** and the other `photo_` columns | text | no photo; see [Photos](#photos) |
+| **`photo_file`**, `photo_url`, and the other `photo_` columns | text | no photo; see [Photos](#photos) |
 | `description`, `description_source_url` | text | no Wikipedia article; almost always |
 | `surface`, `access`, `lifeguard` | text, raw OSM values | not tagged |
 | `area_m2` | real | do not show the size of the sand |
@@ -117,6 +130,7 @@ What someone at the beach may need, within 300 m of the sand. Read by `beach_id`
 | `latitude`, `longitude` | real | the middle of the building or lot |
 | `distance_m` | real | from the beach outline; 0 is on the sand |
 | `osm_type`, `osm_id` | text, integer | the OSM element. `kind` + `osm_type` + `osm_id` is a stable id within a beach |
+| `phone`, `email`, `website` | text or `NULL` | how to contact the place, as OSM has it. `NULL` is not listed. `website` always starts with `http://` or `https://`; phone numbers are in whatever form the mapper wrote |
 
 Things marked private, no access, or permit only are left out. Parking marked for customers is kept. Only a `tower` is sure to be a lifeguard tower; most others are not described.
 
@@ -124,7 +138,7 @@ Things marked private, no access, or permit only are left out. Parking marked fo
 
 ### `features`
 
-What is in and on the water and sand, within 300 m. Same columns as `places`, without `subtype`.
+What is in and on the water and sand, within 300 m. Same columns as `places`, without `subtype` and the contact columns.
 
 | `kind` | From OSM |
 |---|---|
@@ -169,7 +183,8 @@ Reefs, rock, and tide pools are placed at their nearest point to the beach; ever
 
 | Column | Meaning |
 |---|---|
-| `photo_url` | the thumbnail, 960 px wide, landscape JPEG on `upload.wikimedia.org` or `thumb.wikimedia.org` |
+| `photo_file` | the photo inside this pack, `photos/<name>.jpg`. **Show this one**; it works offline, and the app need not care where a photo came from. 960 px wide in a state pack, 330 px in the world pack. Two beaches can share a file |
+| `photo_url` | where that photo was taken from: 960 px wide, landscape JPEG on `upload.wikimedia.org` or `thumb.wikimedia.org` |
 | `photo_page_url` | the file's page on Wikimedia Commons. The credit links here |
 | `photo_author` | never empty when there is a photo |
 | `photo_license` | such as `CC BY-SA 4.0`, `CC0`, `Public domain` |

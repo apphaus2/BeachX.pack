@@ -1,4 +1,4 @@
-"""python3 -m beachx_pack <pull|build|run|dist|diff|export|stats|show|map> --state XX, or publish"""
+"""python3 -m beachx_pack <pull|build|run|dist|diff|export|stats|show|map> --state XX, or photos, or publish"""
 
 from __future__ import annotations
 
@@ -312,17 +312,28 @@ def cmd_dist(args: argparse.Namespace) -> int:
         return 1
     started = time.time()
     entry = dist.build(w.pack, ROOT / "dist")
-    db = entry["files"][0]
-    print(f"dist {w.code}: dist/{db['path']}  {db['size'] / 1e6:.2f} MB xz "
-          f"({db['unpacked_size'] / 1e6:.2f} MB SQLite), {entry['beaches']} beaches, "
-          f"{entry['grids']} grids, {entry['cells']} cells, sha256 {db['sha256'][:16]}  "
+    print(f"dist {w.code}: dist/{entry['path']}  {entry['size'] / 1e6:.2f} MB "
+          f"({entry['unpacked_size'] / 1e6:.2f} MB unpacked), {entry['beaches']} beaches, "
+          f"{entry['grids']} grids, {entry['cells']} cells, sha256 {entry['sha256'][:16]}  "
           f"({time.time() - started:.1f}s)")
     around = dist.build_world(PACK_ROOT, ROOT / "dist")
     if around:
-        db = around["files"][0]
-        print(f"dist world: dist/{db['path']}  {db['size'] / 1e3:.0f} KB xz "
-              f"({db['unpacked_size'] / 1e3:.0f} KB SQLite), {around['beaches']} beaches")
+        print(f"dist world: dist/{around['path']}  {around['size'] / 1e3:.0f} KB "
+              f"({around['unpacked_size'] / 1e3:.0f} KB unpacked), {around['beaches']} beaches")
     return 0
+
+
+def cmd_photos(args: argparse.Namespace) -> int:
+    """Download the photo files the packs hold: every state's, and small ones for the world pack."""
+    from . import photos
+    from .export import load_pack
+    states = json.loads((PACK_ROOT / "index.json").read_text(encoding="utf-8"))["states"]
+    urls = [r["photo_url"] for s in states for r in load_pack(PACK_ROOT / s["path"]) if r.get("photo_url")]
+    urls += [photos.small(r["photo_url"]) for r in load_pack(PACK_ROOT / "world") if r.get("photo_url")]
+    got = photos.pull(urls)
+    print(f"photos: {got['wanted']} wanted, {got['downloaded']} downloaded, {got['failed']} failed, "
+          f"{got['bytes'] / 1e6:.1f} MB in raw/downloads/photos/")
+    return 1 if got["failed"] else 0
 
 
 def cmd_publish(args: argparse.Namespace) -> int:
@@ -434,8 +445,9 @@ def parser() -> argparse.ArgumentParser:
     sp.add_argument("--boundaries", action="store_true", help="JSON: include boundary rings")
     sp.add_argument("--grids", action="store_true", help="JSON: include official grids")
     sp.add_argument("--nearby", action="store_true", help="JSON: include nearby items")
-    sp = sub.add_parser("dist", help="pack/us/<st>/ -> dist/us-<st>.sqlite.xz and dist/index.json")
+    sp = sub.add_parser("dist", help="pack/us/<st>/ -> dist/us-<st>.pak and dist/index.json")
     state_arg(sp)
+    sub.add_parser("photos", help="download the photo files the packs hold, only the missing ones")
     sp = sub.add_parser("publish", help="every state in pack/index.json -> dist/ and one "
                                         "GitHub release, marked latest")
     sp.add_argument("--dry-run", action="store_true",
@@ -458,7 +470,7 @@ def parser() -> argparse.ArgumentParser:
 
 COMMANDS = {"pull": cmd_pull, "build": cmd_build, "run": cmd_run, "diff": cmd_diff,
             "export": cmd_export, "stats": cmd_stats, "show": cmd_show, "dist": cmd_dist,
-            "publish": cmd_publish, "map": cmd_map}
+            "publish": cmd_publish, "photos": cmd_photos, "map": cmd_map}
 
 
 def main(argv: list[str] | None = None) -> int:

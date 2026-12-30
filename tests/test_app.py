@@ -1,5 +1,5 @@
 """What the app reads: places, features, cameras, photos, shape facts, the world pack."""
-import lzma
+import tarfile
 import json
 import sqlite3
 import tempfile
@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from beachx_pack import SCHEMA_VERSION, appkinds, assemble, dist, export, nearby, world
+from beachx_pack import SCHEMA_VERSION, appkinds, assemble, dist, export, nearby, photos, world
 from beachx_pack.pipeline import build_pack
 from beachx_pack.sources import commons, zcta
 from beachx_pack.states import State
@@ -22,7 +22,7 @@ def node(osm_id, tags, lat=LAT0, lng=LNG0):
 
 def photo(title, **kw):
     return {"title": f"File:{title}", "mime": "image/jpeg", "width": 3000, "height": 2000,
-            "thumb": "https://upload.wikimedia.org/t/960px-a.jpg",
+            "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/a.jpg/960px-a.jpg",
             "page": "https://commons.wikimedia.org/wiki/File:A.jpg", "author": "A. Person",
             "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
             "restrictions": None, "categories": "", **kw}
@@ -213,12 +213,31 @@ class PackTests(unittest.TestCase):
             self.assertEqual(world.build(root), first)
             export.update_index(root, man)  # a later state build keeps the world entry
             self.assertIn("world", json.loads((root / "index.json").read_text()))
-            dist.build(root / "us" / "hi", out)
-            entry = dist.build_world(root, out)
+            with self.assertRaisesRegex(ValueError, "1 photos are not in"):
+                dist.build(root / "us" / "hi", out, Path(tmp, "photos"))
+            url = next(r["photo_url"] for r in built if r["photo_url"])
+            for u in (url, photos.small(url)):
+                path = photos.file_for(u, Path(tmp, "photos"))
+                path.parent.mkdir(exist_ok=True)
+                path.write_bytes(b"\xff\xd8\xff" + u.encode() + b"\xff\xd9")
+                self.assertTrue(photos.is_jpeg(path))
+            dist.build(root / "us" / "hi", out, Path(tmp, "photos"))
+            for pak, u in (("us-hi", url),):
+                with tarfile.open(out / f"{pak}.pak", "r:xz") as tar:
+                    entry = json.load(tar.extractfile(f"{pak}.index"))["files"][1]
+                    self.assertEqual(tar.getnames()[2:], [entry["name"]])
+                    self.assertIn(u.encode(), tar.extractfile(entry["name"]).read())
+                self.assertEqual((entry["kind"], entry["source_url"]), ("photo", url))
+                self.assertTrue(entry["author"] and entry["license"] and entry["page_url"])
+                db = self.open(tmp, out / f"{pak}.pak")
+                self.assertEqual(db.execute("SELECT DISTINCT photo_file FROM beaches WHERE photo_url "
+                                            "IS NOT NULL").fetchall(), [(entry["name"],)])
+                db.close()
+            entry = dist.build_world(root, out, Path(tmp, "photos"))
             index = json.loads((out / "index.json").read_text())
-            self.assertEqual(index["world"]["files"], entry["files"])
+            self.assertEqual(index["world"]["sha256"], entry["sha256"])
             self.assertEqual([s["state"] for s in index["states"]], ["hi"])
-            db = self.open(tmp, out / "us-hi.sqlite.xz")
+            db = self.open(tmp, out / "us-hi.pak")
             self.assertEqual(db.execute("SELECT kind, name, named FROM places WHERE beach_id='beach_osm_w1'")
                              .fetchall(), [("food", "Cafe", 1)])
             self.assertEqual(db.execute("SELECT kind, name FROM features").fetchall(),
@@ -229,7 +248,7 @@ class PackTests(unittest.TestCase):
             self.assertEqual(db.execute("SELECT has_camera, has_surf_spot FROM beaches WHERE id="
                                         "'beach_osm_w1'").fetchone(), (1, 0))
             db.close()
-            db = self.open(tmp, out / "world.sqlite.xz")
+            db = self.open(tmp, out / "world.pak")
             rows = db.execute("SELECT id, display_name, pack, has_camera FROM beaches").fetchall()
             self.assertEqual(rows[-1], ("beach_osm_w1", "Test Beach", "us/hi", 1))
             self.assertEqual(db.execute("SELECT schema_version FROM manifest").fetchone(), (2,))
@@ -237,7 +256,8 @@ class PackTests(unittest.TestCase):
 
     def open(self, tmp, path):
         plain = Path(tmp, path.name + ".db")
-        plain.write_bytes(lzma.decompress(path.read_bytes()))
+        with tarfile.open(path, "r:xz") as tar:
+            plain.write_bytes(tar.extractfile(f"{path.stem}.db").read())
         return sqlite3.connect(plain)
 
     def test_world_tops_up_a_state_with_few_primary_beaches(self):
