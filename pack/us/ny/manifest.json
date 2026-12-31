@@ -417,8 +417,8 @@
     "beaches": 1602,
     "by_tier": {
       "primary": 95,
-      "secondary": 223,
-      "minor": 1284
+      "secondary": 224,
+      "minor": 1283
     },
     "by_state": {
       "NY": 1602
@@ -464,22 +464,21 @@
       "cells_wet": 324611,
       "elements": 1655,
       "excluded_foreign": 13,
-      "geometry_node": 1,
-      "geometry_ok": 6,
+      "geometry_ok": 2,
       "merged_beaches": 38,
       "merged_elements": 76,
       "nearby_items": 4154,
       "other_state": 2,
-      "shapes_computed": 7,
-      "shapes_reused": 1597
+      "shapes_computed": 2,
+      "shapes_reused": 1602
     },
     "overrides": {
-      "applied": 0,
+      "applied": 1,
       "unmatched": []
     },
     "block_changes": {
-      "geometry_changed": 7,
-      "geometry_unchanged": 1597,
+      "geometry_changed": 2,
+      "geometry_unchanged": 1602,
       "land_unchanged": 1602,
       "nearby_unchanged": 1602,
       "photo_unchanged": 1602,

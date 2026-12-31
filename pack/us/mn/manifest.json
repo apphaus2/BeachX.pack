@@ -420,9 +420,9 @@
   "counts": {
     "beaches": 557,
     "by_tier": {
-      "primary": 10,
+      "primary": 11,
       "secondary": 79,
-      "minor": 468
+      "minor": 467
     },
     "by_state": {
       "MN": 557
@@ -430,7 +430,7 @@
     "by_country": {
       "US": 557
     },
-    "seed_space": 10,
+    "seed_space": 11,
     "with_boundary": 543,
     "with_grid": 535,
     "grid_cells": 73896,
@@ -478,7 +478,7 @@
       "shapes_reused": 557
     },
     "overrides": {
-      "applied": 0,
+      "applied": 1,
       "unmatched": []
     },
     "block_changes": {

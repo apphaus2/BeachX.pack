@@ -947,7 +947,6 @@
 <circle cx="653.4" cy="268.8" r="1.9"/>
 <circle cx="642.9" cy="436.3" r="1.9"/>
 <circle cx="643" cy="436.5" r="1.9"/>
-<circle cx="330.1" cy="269.8" r="1.9"/>
 <circle cx="611.8" cy="405.9" r="1.9"/>
 <circle cx="731.5" cy="546.3" r="1.9"/>
 <circle cx="639.8" cy="146" r="1.9"/>
@@ -1482,6 +1481,7 @@
 <circle cx="640.9" cy="448.5" r="2.8"/>
 <circle cx="637.5" cy="570.6" r="2.8"/>
 <circle cx="215.9" cy="311.7" r="2.8"/>
+<circle cx="330.1" cy="269.8" r="2.8"/>
 <circle cx="643.5" cy="432.2" r="2.8"/>
 <circle cx="643.6" cy="431.2" r="2.8"/>
 <circle cx="700.9" cy="575.2" r="2.8"/>
@@ -1653,7 +1653,7 @@
 </g>
 <g id="summary" fill="#1f2328">
 <text x="16" y="693.6">Run date 2026-12-30   pack_hash 434470808d4d</text>
-<text x="16" y="712.6">Beaches 1602: primary 95, secondary 223, minor 1284</text>
+<text x="16" y="712.6">Beaches 1602: primary 95, secondary 224, minor 1283</text>
 <text x="16" y="731.6">Water: sea 910, lake 562, river 36, none 94</text>
 <text x="16" y="750.6">With grid 1494 (without 108),  terrain heights 1494,  tide station 982</text>
 <text x="16" y="769.6">Tiles pulled 19 of 19 (6 coastal, 13 inland; raw 2026-12)</text>

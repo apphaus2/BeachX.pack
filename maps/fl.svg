@@ -128,10 +128,8 @@
 <circle cx="668.8" cy="271.9" r="1.9"/>
 <circle cx="670.7" cy="275" r="1.9"/>
 <circle cx="668.5" cy="258.7" r="1.9"/>
-<circle cx="700.8" cy="356.2" r="1.9"/>
 <circle cx="566.9" cy="506.6" r="1.9"/>
 <circle cx="564.7" cy="508.3" r="1.9"/>
-<circle cx="532.8" cy="516" r="1.9"/>
 <circle cx="281.3" cy="299" r="1.9"/>
 <circle cx="280.7" cy="293.6" r="1.9"/>
 <circle cx="283.1" cy="304" r="1.9"/>
@@ -862,7 +860,6 @@
 <circle cx="531.8" cy="479.9" r="1.9"/>
 <circle cx="539.8" cy="518.3" r="1.9"/>
 <circle cx="624.1" cy="687.7" r="1.9"/>
-<circle cx="625" cy="693.1" r="1.9"/>
 <circle cx="624" cy="685.8" r="1.9"/>
 <circle cx="525.3" cy="471.4" r="1.9"/>
 <circle cx="542.8" cy="435.9" r="1.9"/>
@@ -1054,7 +1051,6 @@
 <circle cx="551.2" cy="564.5" r="1.9"/>
 <circle cx="552.2" cy="565.9" r="1.9"/>
 <circle cx="551.5" cy="564.8" r="1.9"/>
-<circle cx="550.4" cy="563.6" r="1.9"/>
 <circle cx="551.8" cy="565.4" r="1.9"/>
 <circle cx="552.4" cy="565.3" r="1.9"/>
 <circle cx="552.4" cy="564.9" r="1.9"/>
@@ -1124,9 +1120,7 @@
 <circle cx="746.7" cy="440.9" r="1.9"/>
 <circle cx="744.9" cy="434.3" r="1.9"/>
 <circle cx="743.1" cy="428.9" r="1.9"/>
-<circle cx="697.7" cy="349.1" r="1.9"/>
 <circle cx="684.2" cy="316.4" r="1.9"/>
-<circle cx="678.8" cy="301.2" r="1.9"/>
 <circle cx="542.3" cy="401" r="1.9"/>
 <circle cx="383.2" cy="230.2" r="1.9"/>
 <circle cx="790.4" cy="604.3" r="1.9"/>
@@ -1368,11 +1362,9 @@
 <circle cx="251.5" cy="258.4" r="1.9"/>
 <circle cx="249.8" cy="259.9" r="1.9"/>
 <circle cx="112.6" cy="238.1" r="1.9"/>
-<circle cx="789.2" cy="680" r="1.9"/>
 <circle cx="788.1" cy="687.8" r="1.9"/>
 <circle cx="624.4" cy="688.9" r="1.9"/>
 <circle cx="782.7" cy="741.8" r="1.9"/>
-<circle cx="790.3" cy="672.2" r="1.9"/>
 <circle cx="652.5" cy="851.3" r="1.9"/>
 <circle cx="650.1" cy="451.1" r="1.9"/>
 <circle cx="650.2" cy="450.7" r="1.9"/>
@@ -1459,7 +1451,6 @@
 <circle cx="509.8" cy="364.9" r="1.9"/>
 <circle cx="733.3" cy="465.2" r="1.9"/>
 <circle cx="752.4" cy="509.2" r="1.9"/>
-<circle cx="788.4" cy="685.6" r="1.9"/>
 <circle cx="656.6" cy="440.2" r="1.9"/>
 <circle cx="624.9" cy="861.9" r="1.9"/>
 <circle cx="624.1" cy="861.8" r="1.9"/>
@@ -1500,7 +1491,6 @@
 <circle cx="793" cy="639.7" r="1.9"/>
 <circle cx="792.7" cy="641.7" r="1.9"/>
 <circle cx="789.9" cy="641.5" r="1.9"/>
-<circle cx="702.9" cy="361.1" r="1.9"/>
 <circle cx="737.3" cy="823.3" r="1.9"/>
 <circle cx="167" cy="227.2" r="1.9"/>
 <circle cx="655.7" cy="264.8" r="1.9"/>
@@ -1542,7 +1532,6 @@
 <circle cx="793.1" cy="622.8" r="1.9"/>
 <circle cx="536.7" cy="525" r="1.9"/>
 <circle cx="188.5" cy="233.1" r="1.9"/>
-<circle cx="182" cy="232.2" r="1.9"/>
 <circle cx="541.7" cy="527.9" r="1.9"/>
 <circle cx="196.6" cy="234.6" r="1.9"/>
 <circle cx="199.7" cy="235.4" r="1.9"/>
@@ -1741,6 +1730,7 @@
 <circle cx="773.4" cy="557.6" r="2.8"/>
 <circle cx="775.1" cy="561.5" r="2.8"/>
 <circle cx="778.8" cy="571" r="2.8"/>
+<circle cx="550.4" cy="563.6" r="2.8"/>
 <circle cx="619.3" cy="666.1" r="2.8"/>
 <circle cx="749.2" cy="811" r="2.8"/>
 <circle cx="565.5" cy="250.3" r="2.8"/>
@@ -1794,6 +1784,7 @@
 <circle cx="637.5" cy="861.5" r="2.8"/>
 <circle cx="200.3" cy="235.6" r="2.8"/>
 <circle cx="508.1" cy="367" r="2.8"/>
+<circle cx="788.4" cy="685.6" r="2.8"/>
 <circle cx="780.8" cy="578.5" r="2.8"/>
 <circle cx="688" cy="325.8" r="2.8"/>
 <circle cx="752.4" cy="509.1" r="2.8"/>
@@ -1827,6 +1818,8 @@
 <circle cx="537.8" cy="545" r="4"><title>Bradenton Beach</title></circle>
 <circle cx="132.3" cy="234.7" r="4"><title>Navarre Beach</title></circle>
 <circle cx="550.9" cy="564.2" r="4"><title>Lido Beach</title></circle>
+<circle cx="700.8" cy="356.2" r="4"><title>Daytona Beach</title></circle>
+<circle cx="532.8" cy="516" r="4"><title>Treasure Island Beach</title></circle>
 <circle cx="527.7" cy="488.8" r="4"><title>Clearwater Beach</title></circle>
 <circle cx="703.8" cy="842.5" r="4"><title>Public Beach</title></circle>
 <circle cx="673.1" cy="279.5" r="4"><title>Vilano Beach</title></circle>
@@ -1834,13 +1827,16 @@
 <circle cx="551.7" cy="434" r="4"><title>Buccaneer Bay</title></circle>
 <circle cx="659" cy="219.2" r="4"><title>Bone Yard Beach</title></circle>
 <circle cx="529.4" cy="473.3" r="4"><title>Howard Park Beach</title></circle>
+<circle cx="625" cy="693.1" r="4"><title>Naples Beach</title></circle>
 <circle cx="733.6" cy="413.8" r="4"><title>Playalinda Beach (Nudist Area)</title></circle>
 <circle cx="720.7" cy="392.8" r="4"><title>Apollo Beach</title></circle>
 <circle cx="723.5" cy="397.6" r="4"><title>Apollo Beach</title></circle>
 <circle cx="785.9" cy="589.9" r="4"><title>Bonair Beach</title></circle>
 <circle cx="584.3" cy="504.5" r="4"><title>Lithia Springs</title></circle>
 <circle cx="690.7" cy="332.1" r="4"><title>Flagler Beach</title></circle>
+<circle cx="697.7" cy="349.1" r="4"><title>Ormond Beach</title></circle>
 <circle cx="675.3" cy="286.2" r="4"><title>Anastasia State Park</title></circle>
+<circle cx="678.8" cy="301.2" r="4"><title>Crescent Beach</title></circle>
 <circle cx="703.6" cy="842.6" r="4"><title>Campground Beach</title></circle>
 <circle cx="785.9" cy="713.9" r="4"><title>Sunny Isles Beach</title></circle>
 <circle cx="540.4" cy="391.8" r="4"><title>Fort Island Beach</title></circle>
@@ -1873,23 +1869,27 @@
 <circle cx="553.5" cy="569.5" r="4"><title>Siesta Beach</title></circle>
 <circle cx="742.2" cy="475.5" r="4"><title>Eau Gallie Beach</title></circle>
 <circle cx="740.9" cy="469.8" r="4"><title>Satellite Beach</title></circle>
+<circle cx="789.2" cy="680" r="4"><title>Pompano Beach</title></circle>
+<circle cx="790.3" cy="672.2" r="4"><title>Deerfield Beach</title></circle>
 <circle cx="754.4" cy="505.1" r="4"><title>Tidal Cove Beach</title></circle>
 <circle cx="789.9" cy="675.8" r="4"><title>Hillsboro Beach</title></circle>
 <circle cx="236.7" cy="251.9" r="4"><title>Panama City Beaches</title></circle>
 <circle cx="626.9" cy="863.5" r="4"><title>Higgs Beach</title></circle>
 <circle cx="792.5" cy="652.4" r="4"><title>Delray Public Beach</title></circle>
 <circle cx="787.7" cy="690.5" r="4"><title>Fort Lauderdale Beach</title></circle>
+<circle cx="702.9" cy="361.1" r="4"><title>Daytona Beach Shores</title></circle>
 <circle cx="174" cy="231.6" r="4"><title>Eglin Beach Park</title></circle>
 <circle cx="785.8" cy="715.3" r="4"><title>Haulover Nude Beach</title></circle>
 <circle cx="778.7" cy="733.8" r="4"><title>Hobie Island Beach</title></circle>
 <circle cx="660" cy="200.6" r="4"><title>Fernandina Beach</title></circle>
+<circle cx="182" cy="232.2" r="4"><title>Henderson Beach</title></circle>
 <circle cx="740" cy="463.8" r="4"><title>Patrick AFB Beach</title></circle>
 </g>
 </g>
 </g>
 <g id="summary" fill="#1f2328">
 <text x="16" y="966">Run date 2026-12-30   pack_hash b30ba3b5433a</text>
-<text x="16" y="985">Beaches 1834: primary 68, secondary 180, minor 1586</text>
+<text x="16" y="985">Beaches 1834: primary 77, secondary 182, minor 1575</text>
 <text x="16" y="1004">Water: sea 1540, lake 159, river 18, none 117</text>
 <text x="16" y="1023">With grid 1707 (without 127),  terrain heights 1707,  tide station 1657</text>
 <text x="16" y="1042">Tiles pulled 23 of 23 (10 coastal, 13 inland; raw 2026-12)</text>

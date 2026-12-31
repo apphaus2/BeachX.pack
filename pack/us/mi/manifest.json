@@ -416,9 +416,9 @@
   "counts": {
     "beaches": 1296,
     "by_tier": {
-      "primary": 28,
-      "secondary": 111,
-      "minor": 1157
+      "primary": 33,
+      "secondary": 113,
+      "minor": 1150
     },
     "by_state": {
       "MI": 1296
@@ -426,7 +426,7 @@
     "by_country": {
       "US": 1296
     },
-    "seed_space": 28,
+    "seed_space": 33,
     "with_boundary": 1275,
     "with_grid": 1257,
     "grid_cells": 1941503,
@@ -474,7 +474,7 @@
       "shapes_reused": 1296
     },
     "overrides": {
-      "applied": 0,
+      "applied": 7,
       "unmatched": []
     },
     "block_changes": {

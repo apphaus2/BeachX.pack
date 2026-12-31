@@ -34,7 +34,6 @@
 <circle cx="174.1" cy="891.4" r="1.9"/>
 <circle cx="92.8" cy="804.5" r="1.9"/>
 <circle cx="68.5" cy="901" r="1.9"/>
-<circle cx="88.2" cy="900.1" r="1.9"/>
 <circle cx="89.9" cy="899.5" r="1.9"/>
 <circle cx="91.8" cy="900.3" r="1.9"/>
 <circle cx="142" cy="901.4" r="1.9"/>
@@ -140,6 +139,7 @@
 </g>
 <g class="primary" fill="#7a0177" stroke="#ffffff" stroke-width="0.5">
 <circle cx="321" cy="138.5" r="4"><title>Ditto Landing</title></circle>
+<circle cx="88.2" cy="900.1" r="4"><title>Dauphin Island Public Beach</title></circle>
 <circle cx="151.5" cy="899.8" r="4"><title>Gulf Shores Public Beach</title></circle>
 <circle cx="167.5" cy="896.1" r="4"><title>Orange Beach</title></circle>
 </g>
@@ -147,7 +147,7 @@
 </g>
 <g id="summary" fill="#1f2328">
 <text x="16" y="966">Run date 2026-12-30   pack_hash b797497e490c</text>
-<text x="16" y="985">Beaches 106: primary 5, secondary 15, minor 86</text>
+<text x="16" y="985">Beaches 106: primary 6, secondary 15, minor 85</text>
 <text x="16" y="1004">Water: sea 39, lake 33, river 19, none 15</text>
 <text x="16" y="1023">With grid 91 (without 15),  terrain heights 91,  tide station 52</text>
 <text x="16" y="1042">Tiles pulled 9 of 9 (0 coastal, 9 inland; raw 2026-12)</text>

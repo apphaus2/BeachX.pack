@@ -1,0 +1,12 @@
+{
+ "beach_osm_r19530649": {
+  "name": "Headlands Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Mentor; PAD-US names this public land Headlands Beach State Park",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w761626768": {
+  "name": "Walnut Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Ashtabula; PAD-US names this public land Walnut Beach Park",
+  "date": "2026-12-30"
+ }
+}

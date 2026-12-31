@@ -41,7 +41,6 @@
 <circle cx="508.1" cy="505.3" r="1.9"/>
 <circle cx="511.8" cy="496.6" r="1.9"/>
 <circle cx="509.1" cy="492.9" r="1.9"/>
-<circle cx="509.7" cy="392.7" r="1.9"/>
 <circle cx="388.4" cy="652.9" r="1.9"/>
 <circle cx="532" cy="396.1" r="1.9"/>
 <circle cx="518.6" cy="470.1" r="1.9"/>
@@ -175,9 +174,7 @@
 <circle cx="512.6" cy="485.3" r="1.9"/>
 <circle cx="512.8" cy="484.8" r="1.9"/>
 <circle cx="519.1" cy="501.7" r="1.9"/>
-<circle cx="519.2" cy="500.3" r="1.9"/>
 <circle cx="519.4" cy="498.7" r="1.9"/>
-<circle cx="519.7" cy="496.4" r="1.9"/>
 <circle cx="520.8" cy="489.7" r="1.9"/>
 <circle cx="521.5" cy="486" r="1.9"/>
 <circle cx="522.8" cy="479" r="1.9"/>
@@ -195,7 +192,6 @@
 <circle cx="462.1" cy="623.8" r="1.9"/>
 <circle cx="459.7" cy="571.1" r="1.9"/>
 <circle cx="461.3" cy="628.6" r="1.9"/>
-<circle cx="462.4" cy="627.8" r="1.9"/>
 <circle cx="460.6" cy="629.1" r="1.9"/>
 <circle cx="450.1" cy="635.3" r="1.9"/>
 <circle cx="451.3" cy="270.7" r="1.9"/>
@@ -220,7 +216,6 @@
 <circle cx="333.3" cy="652.1" r="1.9"/>
 <circle cx="330.1" cy="649.7" r="1.9"/>
 <circle cx="399.8" cy="705" r="1.9"/>
-<circle cx="399.2" cy="707.5" r="1.9"/>
 <circle cx="379.3" cy="690.5" r="1.9"/>
 <circle cx="382" cy="684.5" r="1.9"/>
 <circle cx="373.7" cy="704.4" r="1.9"/>
@@ -229,7 +224,6 @@
 <circle cx="294" cy="622.1" r="1.9"/>
 <circle cx="489.1" cy="488.2" r="1.9"/>
 <circle cx="502.5" cy="503" r="1.9"/>
-<circle cx="518.9" cy="503" r="1.9"/>
 <circle cx="511.9" cy="341" r="1.9"/>
 <circle cx="532.7" cy="406.6" r="1.9"/>
 <circle cx="516.9" cy="469.1" r="1.9"/>
@@ -286,7 +280,6 @@
 <circle cx="325" cy="609.8" r="1.9"/>
 <circle cx="448.4" cy="594.3" r="1.9"/>
 <circle cx="421.9" cy="662.9" r="1.9"/>
-<circle cx="518.2" cy="507.3" r="1.9"/>
 <circle cx="421" cy="286.5" r="1.9"/>
 <circle cx="410.6" cy="684.6" r="1.9"/>
 <circle cx="396.5" cy="520.7" r="1.9"/>
@@ -425,6 +418,7 @@
 <circle cx="526.6" cy="328.1" r="2.8"/>
 <circle cx="491.3" cy="584.8" r="2.8"/>
 <circle cx="406" cy="303.3" r="2.8"/>
+<circle cx="518.2" cy="507.3" r="2.8"/>
 <circle cx="390.1" cy="715.6" r="2.8"/>
 <circle cx="428.1" cy="301.8" r="2.8"/>
 <circle cx="441.5" cy="640.7" r="2.8"/>
@@ -451,15 +445,21 @@
 <circle cx="377.7" cy="717.8" r="4"><title>The Cove</title></circle>
 <circle cx="430.9" cy="651.5" r="4"><title>Peck's Beach</title></circle>
 <circle cx="406.5" cy="692.5" r="4"><title>Seven Mile Beach</title></circle>
+<circle cx="509.7" cy="392.7" r="4"><title>Keansburg Beach</title></circle>
 <circle cx="488.3" cy="390" r="4"><title>Paul's Beach</title></circle>
 <circle cx="524.4" cy="471.2" r="4"><title>Point Pleasant Beach</title></circle>
 <circle cx="531.9" cy="390.8" r="4"><title>Gunnison Beach</title></circle>
 <circle cx="530.4" cy="387.9" r="4"><title>North Beach</title></circle>
 <circle cx="388.3" cy="717.8" r="4"><title>Two Mile Beach</title></circle>
+<circle cx="519.2" cy="500.3" r="4"><title>Ortley Beach</title></circle>
+<circle cx="519.7" cy="496.4" r="4"><title>Lavallette Beach</title></circle>
 <circle cx="520.2" cy="493" r="4"><title>Chadwick Beach</title></circle>
+<circle cx="462.4" cy="627.8" r="4"><title>Atlantic City Beach</title></circle>
 <circle cx="459.4" cy="629.5" r="4"><title>Bally's Legend’s VIP Beach</title></circle>
 <circle cx="493.9" cy="392.4" r="4"><title>Cliffwood Beach</title></circle>
 <circle cx="394.1" cy="712" r="4"><title>Five Mile Beach</title></circle>
+<circle cx="399.2" cy="707.5" r="4"><title>North Wildwood Beach</title></circle>
+<circle cx="518.9" cy="503" r="4"><title>Seaside Heights Beach</title></circle>
 <circle cx="524.9" cy="451.4" r="4"><title>L Street Bathing Beach</title></circle>
 <circle cx="489.8" cy="390.8" r="4"><title>Laurence Harbor Beach</title></circle>
 </g>
@@ -467,7 +467,7 @@
 </g>
 <g id="summary" fill="#1f2328">
 <text x="16" y="966">Run date 2026-12-30   pack_hash d66fd7f1a1dd</text>
-<text x="16" y="985">Beaches 431: primary 28, secondary 90, minor 313</text>
+<text x="16" y="985">Beaches 431: primary 34, secondary 91, minor 306</text>
 <text x="16" y="1004">Water: sea 228, lake 147, river 9, none 47</text>
 <text x="16" y="1023">With grid 382 (without 49),  terrain heights 382,  tide station 275</text>
 <text x="16" y="1042">Tiles pulled 4 of 4 (3 coastal, 1 inland; raw 2026-12)</text>

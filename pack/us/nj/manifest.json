@@ -407,9 +407,9 @@
   "counts": {
     "beaches": 431,
     "by_tier": {
-      "primary": 28,
-      "secondary": 90,
-      "minor": 313
+      "primary": 34,
+      "secondary": 91,
+      "minor": 306
     },
     "by_state": {
       "NJ": 431
@@ -417,7 +417,7 @@
     "by_country": {
       "US": 431
     },
-    "seed_space": 28,
+    "seed_space": 34,
     "with_boundary": 384,
     "with_grid": 382,
     "grid_cells": 1125574,
@@ -463,7 +463,7 @@
       "shapes_reused": 431
     },
     "overrides": {
-      "applied": 1,
+      "applied": 8,
       "unmatched": []
     },
     "block_changes": {

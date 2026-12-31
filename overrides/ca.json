@@ -1,0 +1,27 @@
+{
+ "beach_osm_w254371900": {
+  "name": "Belmont Shore Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Long Beach; PAD-US names this public land Belmont Shore Beach",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w254372179": {
+  "name": "Peninsula Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Long Beach; PAD-US names this public land Peninsula Beach",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w660409112": {
+  "name": "Del Mar City Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Del Mar; the city beach at Powerhouse Park is called this",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w39998432": {
+  "name": "Carlsbad State Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Carlsbad; PAD-US names this public land Carlsbad State Beach",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w754062084": {
+  "name": "Imperial Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Imperial Beach; the city beach at the pier is called this",
+  "date": "2026-12-30"
+ }
+}

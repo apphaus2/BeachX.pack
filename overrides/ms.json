@@ -1,0 +1,27 @@
+{
+ "beach_osm_r2221291": {
+  "name": "Biloxi Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Biloxi; the public beach is called this",
+  "date": "2026-12-30"
+ },
+ "beach_osm_r3883746": {
+  "name": "Gulfport Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Gulfport; the public beach is called this",
+  "date": "2026-12-30"
+ },
+ "beach_osm_r2225481": {
+  "name": "Pass Christian Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Pass Christian; the public beach is called this",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w1308480101": {
+  "name": "Bay St. Louis Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Bay St. Louis; the state beach monitoring list calls it this",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w1308603357": {
+  "name": "Waveland Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Waveland; the state beach monitoring list calls it this",
+  "date": "2026-12-30"
+ }
+}

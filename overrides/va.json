@@ -3,5 +3,15 @@
   "name": "Virginia Beach",
   "reason": "OSM draws this sand with no name; Census boundaries put its land side in the town of this name",
   "date": "2026-12-30"
+ },
+ "beach_osm_w228618850": {
+  "name": "Buckroe Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Hampton; the city beach at Buckroe Beach and Park is called this",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w1001219144": {
+  "name": "Cape Charles Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Cape Charles; the town beach on Bay Avenue is called this",
+  "date": "2026-12-30"
  }
 }

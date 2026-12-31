@@ -3,5 +3,15 @@
   "name": "Folly Beach",
   "reason": "OSM draws this sand with no name; Census boundaries put its land side in the town of this name",
   "date": "2026-12-30"
+ },
+ "beach_osm_w122271598": {
+  "name": "Isle of Palms Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Isle of Palms; the public beach is called this",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w137053180": {
+  "name": "Sullivan's Island Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Sullivan's Island; the town beach, with town access paths",
+  "date": "2026-12-30"
  }
 }

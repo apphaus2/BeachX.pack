@@ -409,9 +409,9 @@
   "counts": {
     "beaches": 134,
     "by_tier": {
-      "primary": 0,
-      "secondary": 3,
-      "minor": 131
+      "primary": 2,
+      "secondary": 6,
+      "minor": 126
     },
     "by_state": {
       "MS": 134
@@ -419,7 +419,7 @@
     "by_country": {
       "US": 134
     },
-    "seed_space": 0,
+    "seed_space": 2,
     "with_boundary": 132,
     "with_grid": 132,
     "grid_cells": 284371,
@@ -456,7 +456,7 @@
       "shapes_reused": 134
     },
     "overrides": {
-      "applied": 0,
+      "applied": 5,
       "unmatched": []
     },
     "block_changes": {

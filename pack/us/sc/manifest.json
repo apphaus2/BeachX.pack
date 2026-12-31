@@ -409,9 +409,9 @@
   "counts": {
     "beaches": 232,
     "by_tier": {
-      "primary": 18,
-      "secondary": 62,
-      "minor": 152
+      "primary": 19,
+      "secondary": 63,
+      "minor": 150
     },
     "by_state": {
       "SC": 232
@@ -419,7 +419,7 @@
     "by_country": {
       "US": 232
     },
-    "seed_space": 18,
+    "seed_space": 19,
     "with_boundary": 219,
     "with_grid": 218,
     "grid_cells": 899091,
@@ -460,7 +460,7 @@
       "shapes_reused": 232
     },
     "overrides": {
-      "applied": 1,
+      "applied": 3,
       "unmatched": []
     },
     "block_changes": {

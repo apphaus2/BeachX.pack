@@ -410,9 +410,9 @@
   "counts": {
     "beaches": 382,
     "by_tier": {
-      "primary": 8,
+      "primary": 10,
       "secondary": 54,
-      "minor": 320
+      "minor": 318
     },
     "by_state": {
       "VA": 382
@@ -420,7 +420,7 @@
     "by_country": {
       "US": 382
     },
-    "seed_space": 8,
+    "seed_space": 10,
     "with_boundary": 351,
     "with_grid": 349,
     "grid_cells": 892788,
@@ -464,7 +464,7 @@
       "shapes_reused": 382
     },
     "overrides": {
-      "applied": 1,
+      "applied": 3,
       "unmatched": []
     },
     "block_changes": {

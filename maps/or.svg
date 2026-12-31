@@ -81,7 +81,6 @@
 <circle cx="82" cy="561.4" r="1.9"/>
 <circle cx="82" cy="561.4" r="1.9"/>
 <circle cx="117.3" cy="271.9" r="1.9"/>
-<circle cx="116.6" cy="270.6" r="1.9"/>
 <circle cx="113.2" cy="259" r="1.9"/>
 <circle cx="110.2" cy="248.4" r="1.9"/>
 <circle cx="272.3" cy="649.7" r="1.9"/>
@@ -187,7 +186,6 @@
 <circle cx="99.7" cy="496.5" r="1.9"/>
 <circle cx="97.9" cy="511.9" r="1.9"/>
 <circle cx="113.7" cy="348.5" r="1.9"/>
-<circle cx="110.1" cy="382.2" r="1.9"/>
 <circle cx="217.5" cy="338.9" r="1.9"/>
 <circle cx="111.1" cy="377.4" r="1.9"/>
 <circle cx="298.9" cy="530.3" r="1.9"/>
@@ -378,6 +376,7 @@
 <circle cx="113.5" cy="283.1" r="2.8"/>
 <circle cx="115.2" cy="276.3" r="2.8"/>
 <circle cx="83.2" cy="561.2" r="2.8"/>
+<circle cx="116.6" cy="270.6" r="2.8"/>
 <circle cx="78" cy="666.9" r="2.8"/>
 <circle cx="114.1" cy="327.8" r="2.8"/>
 <circle cx="113.2" cy="331.5" r="2.8"/>
@@ -440,6 +439,7 @@
 <circle cx="101.2" cy="481.4" r="4"><title>Baker Beach</title></circle>
 <circle cx="101.9" cy="472.3" r="4"><title>Roosevelt Beach</title></circle>
 <circle cx="83.5" cy="691.6" r="4"><title>Whaleshead Beach</title></circle>
+<circle cx="110.1" cy="382.2" r="4"><title>Lincoln City Beach</title></circle>
 <circle cx="116.5" cy="274.1" r="4"><title>Seaside Beach</title></circle>
 <circle cx="112.2" cy="370.8" r="4"><title>Neskowin Beach</title></circle>
 <circle cx="105.6" cy="428.6" r="4"><title>South Beach</title></circle>
@@ -451,7 +451,7 @@
 </g>
 <g id="summary" fill="#1f2328">
 <text x="16" y="966">Run date 2026-12-30   pack_hash aabfb5faef57</text>
-<text x="16" y="985">Beaches 399: primary 35, secondary 52, minor 312</text>
+<text x="16" y="985">Beaches 399: primary 36, secondary 53, minor 310</text>
 <text x="16" y="1004">Water: sea 220, lake 42, river 114, none 23</text>
 <text x="16" y="1023">With grid 376 (without 23),  terrain heights 376,  tide station 241</text>
 <text x="16" y="1042">Tiles pulled 20 of 20 (5 coastal, 15 inland; raw 2026-12)</text>

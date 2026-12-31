@@ -18,5 +18,25 @@
   "name": "Atlantic Beach",
   "reason": "OSM draws this sand with no name; Census boundaries put its land side in the town of this name",
   "date": "2026-12-30"
+ },
+ "beach_osm_w295322242": {
+  "name": "Nags Head Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Nags Head; the town beach, with town accesses, is called this",
+  "date": "2026-12-30"
+ },
+ "beach_osm_r1671960": {
+  "name": "Kill Devil Hills Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Kill Devil Hills; the town beach, with town accesses",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w915652171": {
+  "name": "Kitty Hawk Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Kitty Hawk; the town beach, with town accesses, is called this",
+  "date": "2026-12-30"
+ },
+ "beach_osm_r8703054": {
+  "name": "Ocracoke Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Ocracoke; the National Park Service calls it this",
+  "date": "2026-12-30"
  }
 }

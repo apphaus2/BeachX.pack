@@ -61,7 +61,6 @@
 <circle cx="143.9" cy="825" r="1.9"/>
 <circle cx="143.9" cy="824.7" r="1.9"/>
 <circle cx="164.1" cy="763.6" r="1.9"/>
-<circle cx="558.4" cy="290" r="1.9"/>
 <circle cx="559.9" cy="288.4" r="1.9"/>
 <circle cx="124.4" cy="550.5" r="1.9"/>
 <circle cx="264.4" cy="818.9" r="1.9"/>
@@ -579,7 +578,6 @@
 <circle cx="288.7" cy="853.9" r="1.9"/>
 <circle cx="264.2" cy="760.2" r="1.9"/>
 <circle cx="240.9" cy="311.5" r="1.9"/>
-<circle cx="627.2" cy="262.5" r="1.9"/>
 <circle cx="626" cy="263.5" r="1.9"/>
 <circle cx="504.7" cy="410.1" r="1.9"/>
 <circle cx="280.5" cy="307.7" r="1.9"/>
@@ -704,6 +702,7 @@
 <circle cx="343.3" cy="309.2" r="2.8"/>
 <circle cx="369.4" cy="876" r="2.8"/>
 <circle cx="523" cy="436.9" r="2.8"/>
+<circle cx="627.2" cy="262.5" r="2.8"/>
 <circle cx="189.3" cy="733.6" r="2.8"/>
 <circle cx="340.6" cy="298" r="2.8"/>
 <circle cx="495.4" cy="339.8" r="2.8"/>
@@ -711,6 +710,7 @@
 <circle cx="467.8" cy="339.4" r="2.8"/>
 </g>
 <g class="primary" fill="#7a0177" stroke="#ffffff" stroke-width="0.5">
+<circle cx="558.4" cy="290" r="4"><title>Headlands Beach</title></circle>
 <circle cx="339.8" cy="310.9" r="4"><title>Stone Beach</title></circle>
 <circle cx="381.7" cy="357.3" r="4"><title>Nickel Plate Beach</title></circle>
 <circle cx="561.2" cy="289.3" r="4"><title>Fairport Harbor Lakefront Park</title></circle>
@@ -722,8 +722,8 @@
 </g>
 </g>
 <g id="summary" fill="#1f2328">
-<text x="16" y="966">Run date 2026-12-07   pack_hash c4672b47520c</text>
-<text x="16" y="985">Beaches 684: primary 7, secondary 44, minor 633</text>
+<text x="16" y="966">Run date 2026-12-29   pack_hash 54238d7065dc</text>
+<text x="16" y="985">Beaches 684: primary 8, secondary 45, minor 631</text>
 <text x="16" y="1004">Water: sea 0, lake 592, river 83, none 9</text>
 <text x="16" y="1023">With grid 657 (without 27),  terrain heights 657,  tide station 0</text>
 <text x="16" y="1042">Tiles pulled 9 of 9 (3 coastal, 6 inland; raw 2026-12)</text>

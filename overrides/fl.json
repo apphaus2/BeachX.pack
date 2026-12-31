@@ -73,5 +73,60 @@
   "drop": true,
   "reason": "a play sandbox inland, not at the water",
   "date": "2026-12-30"
+ },
+ "beach_osm_w928894974": {
+  "name": "Henderson Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Destin; PAD-US names this public land Henderson Beach State Park",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w119313134": {
+  "name": "Naples Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Naples; the city beach at the pier is called this",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w125730916": {
+  "name": "North Lido Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Sarasota; PAD-US names this public land North Lido Public Beach",
+  "date": "2026-12-30"
+ },
+ "beach_osm_r4077766": {
+  "name": "Treasure Island Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Treasure Island; the city beach is called this",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w43763008": {
+  "name": "Pompano Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Pompano Beach; the city beach at the pier is called this",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w443707170": {
+  "name": "Deerfield Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Deerfield Beach; the city beach at the pier is called this",
+  "date": "2026-12-30"
+ },
+ "beach_osm_r21778073": {
+  "name": "Daytona Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Daytona Beach; PAD-US names this public land Daytona Beach",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w650324454": {
+  "name": "Daytona Beach Shores",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Daytona Beach Shores; PAD-US names this public land Daytona Beach Shores",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w133744635": {
+  "name": "Ormond Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Ormond Beach; PAD-US names this public land Ormond Beach",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w572071787": {
+  "name": "Lauderdale-by-the-Sea Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Lauderdale-by-the-Sea; the town beach at the pier is called this",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w134665666": {
+  "name": "Crescent Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Crescent Beach; the county beach is called this",
+  "date": "2026-12-30"
  }
 }

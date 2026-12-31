@@ -413,9 +413,9 @@
   "counts": {
     "beaches": 385,
     "by_tier": {
-      "primary": 17,
-      "secondary": 38,
-      "minor": 330
+      "primary": 20,
+      "secondary": 39,
+      "minor": 326
     },
     "by_state": {
       "NC": 385
@@ -423,7 +423,7 @@
     "by_country": {
       "US": 385
     },
-    "seed_space": 17,
+    "seed_space": 20,
     "with_boundary": 354,
     "with_grid": 349,
     "grid_cells": 2252155,
@@ -466,7 +466,7 @@
       "shapes_reused": 385
     },
     "overrides": {
-      "applied": 4,
+      "applied": 8,
       "unmatched": []
     },
     "block_changes": {

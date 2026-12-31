@@ -105,7 +105,6 @@
 <circle cx="798.1" cy="400.2" r="1.9"/>
 <circle cx="797.6" cy="400.7" r="1.9"/>
 <circle cx="797.3" cy="401.1" r="1.9"/>
-<circle cx="796.9" cy="401.6" r="1.9"/>
 <circle cx="797.2" cy="401" r="1.9"/>
 <circle cx="796.9" cy="402.5" r="1.9"/>
 <circle cx="797.8" cy="404.8" r="1.9"/>
@@ -215,7 +214,6 @@
 <circle cx="809.9" cy="483.6" r="1.9"/>
 <circle cx="759" cy="439.2" r="1.9"/>
 <circle cx="752" cy="431.2" r="1.9"/>
-<circle cx="770.9" cy="429.3" r="1.9"/>
 <circle cx="683.9" cy="202.7" r="1.9"/>
 <circle cx="598.9" cy="295.9" r="1.9"/>
 <circle cx="748.8" cy="428.8" r="1.9"/>
@@ -411,9 +409,11 @@
 <g class="primary" fill="#7a0177" stroke="#ffffff" stroke-width="0.5">
 <circle cx="800.4" cy="450.7" r="4"><title>Virginia Beach</title></circle>
 <circle cx="774.4" cy="382.8" r="4"><title>Bethel Beach</title></circle>
+<circle cx="796.9" cy="401.6" r="4"><title>Cape Charles Beach</title></circle>
 <circle cx="799" cy="392.1" r="4"><title>Tankards Beach</title></circle>
 <circle cx="804.8" cy="466.1" r="4"><title>Sandbridge Beach</title></circle>
 <circle cx="572.8" cy="413.7" r="4"><title>Goodwin Lake Swim Beach</title></circle>
+<circle cx="770.9" cy="429.3" r="4"><title>Buckroe Beach</title></circle>
 <circle cx="754.1" cy="433.6" r="4"><title>Huntington Beach</title></circle>
 <circle cx="788.5" cy="446.5" r="4"><title>Sylvan Beach</title></circle>
 <circle cx="775.7" cy="441.9" r="4"><title>Willoughby Beach</title></circle>
@@ -422,7 +422,7 @@
 </g>
 <g id="summary" fill="#1f2328">
 <text x="16" y="605">Run date 2026-12-30   pack_hash b91bb4f9376c</text>
-<text x="16" y="624">Beaches 382: primary 8, secondary 54, minor 320</text>
+<text x="16" y="624">Beaches 382: primary 10, secondary 54, minor 318</text>
 <text x="16" y="643">Water: sea 212, lake 111, river 28, none 31</text>
 <text x="16" y="662">With grid 349 (without 33),  terrain heights 349,  tide station 240</text>
 <text x="16" y="681">Tiles pulled 10 of 10 (2 coastal, 8 inland; raw 2026-12)</text>

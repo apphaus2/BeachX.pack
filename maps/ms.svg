@@ -34,13 +34,10 @@
 <circle cx="469.1" cy="655.8" r="1.9"/>
 <circle cx="414.1" cy="722.9" r="1.9"/>
 <circle cx="413.2" cy="722.8" r="1.9"/>
-<circle cx="407.6" cy="722.8" r="1.9"/>
 <circle cx="363.6" cy="735.6" r="1.9"/>
-<circle cx="366.2" cy="734.9" r="1.9"/>
 <circle cx="402.7" cy="748.6" r="1.9"/>
 <circle cx="403.4" cy="723" r="1.9"/>
 <circle cx="397.9" cy="724" r="1.9"/>
-<circle cx="390.4" cy="726" r="1.9"/>
 <circle cx="419.3" cy="721.2" r="1.9"/>
 <circle cx="418.3" cy="720.6" r="1.9"/>
 <circle cx="421.7" cy="722.4" r="1.9"/>
@@ -55,9 +52,7 @@
 <circle cx="302.1" cy="504.6" r="1.9"/>
 <circle cx="358.6" cy="735" r="1.9"/>
 <circle cx="358.3" cy="735.6" r="1.9"/>
-<circle cx="356" cy="737.1" r="1.9"/>
 <circle cx="350.6" cy="741.3" r="1.9"/>
-<circle cx="352.2" cy="739.9" r="1.9"/>
 <circle cx="353.6" cy="738.6" r="1.9"/>
 <circle cx="276.2" cy="69.8" r="1.9"/>
 <circle cx="257.9" cy="446.7" r="1.9"/>
@@ -161,15 +156,22 @@
 <circle cx="381.9" cy="665.5" r="1.9"/>
 </g>
 <g class="secondary" fill="#dd3497" stroke="#ffffff" stroke-width="0.5">
+<circle cx="366.2" cy="734.9" r="2.8"/>
 <circle cx="421.8" cy="420.1" r="2.8"/>
 <circle cx="412" cy="609.5" r="2.8"/>
+<circle cx="356" cy="737.1" r="2.8"/>
+<circle cx="352.2" cy="739.9" r="2.8"/>
 <circle cx="346.9" cy="743.9" r="2.8"/>
+</g>
+<g class="primary" fill="#7a0177" stroke="#ffffff" stroke-width="0.5">
+<circle cx="407.6" cy="722.8" r="4"><title>Biloxi Beach</title></circle>
+<circle cx="390.4" cy="726" r="4"><title>Gulfport Beach</title></circle>
 </g>
 </g>
 </g>
 <g id="summary" fill="#1f2328">
 <text x="16" y="966">Run date 2026-12-30   pack_hash f42ae4750ca9</text>
-<text x="16" y="985">Beaches 134: primary 0, secondary 3, minor 131</text>
+<text x="16" y="985">Beaches 134: primary 2, secondary 6, minor 126</text>
 <text x="16" y="1004">Water: sea 33, lake 16, river 83, none 2</text>
 <text x="16" y="1023">With grid 132 (without 2),  terrain heights 132,  tide station 33</text>
 <text x="16" y="1042">Tiles pulled 9 of 9 (3 coastal, 6 inland; raw 2026-12)</text>

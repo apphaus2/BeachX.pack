@@ -405,8 +405,8 @@
     "beaches": 59,
     "by_tier": {
       "primary": 4,
-      "secondary": 5,
-      "minor": 50
+      "secondary": 6,
+      "minor": 49
     },
     "by_state": {
       "DE": 59
@@ -454,7 +454,7 @@
       "shapes_reused": 59
     },
     "overrides": {
-      "applied": 2,
+      "applied": 3,
       "unmatched": []
     },
     "block_changes": {

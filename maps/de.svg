@@ -31,7 +31,6 @@
 <circle cx="365" cy="828.1" r="1.9"/>
 <circle cx="374" cy="828.4" r="1.9"/>
 <circle cx="369.1" cy="695.8" r="1.9"/>
-<circle cx="344.9" cy="704.6" r="1.9"/>
 <circle cx="356.8" cy="707.1" r="1.9"/>
 <circle cx="356.9" cy="821.3" r="1.9"/>
 <circle cx="131.7" cy="202" r="1.9"/>
@@ -76,6 +75,7 @@
 </g>
 <g class="secondary" fill="#dd3497" stroke="#ffffff" stroke-width="0.5">
 <circle cx="379.3" cy="758.2" r="2.8"/>
+<circle cx="344.9" cy="704.6" r="2.8"/>
 <circle cx="341.8" cy="809.4" r="2.8"/>
 <circle cx="378.3" cy="904.3" r="2.8"/>
 <circle cx="142.2" cy="187.2" r="2.8"/>
@@ -90,7 +90,7 @@
 </g>
 <g id="summary" fill="#1f2328">
 <text x="475.4" y="54">Run date 2026-12-30   pack_hash f85004cecc2f</text>
-<text x="475.4" y="73">Beaches 59: primary 4, secondary 5, minor 50</text>
+<text x="475.4" y="73">Beaches 59: primary 4, secondary 6, minor 49</text>
 <text x="475.4" y="92">Water: sea 57, lake 1, river 0, none 1</text>
 <text x="475.4" y="111">With grid 57 (without 2),  terrain heights 57,  tide station 58</text>
 <text x="475.4" y="130">Tiles pulled 1 of 1 (0 coastal, 1 inland; raw</text>

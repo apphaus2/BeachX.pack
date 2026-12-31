@@ -1,0 +1,12 @@
+{
+ "beach_osm_w348101812": {
+  "name": "Port Aransas Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Port Aransas; the public beach is called this",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w486003681": {
+  "name": "I.B. Magee Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Port Aransas; PAD-US names this public land I.B. Magee Jr Beach Park",
+  "date": "2026-12-30"
+ }
+}

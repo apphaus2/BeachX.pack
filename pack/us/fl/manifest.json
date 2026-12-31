@@ -413,9 +413,9 @@
   "counts": {
     "beaches": 1834,
     "by_tier": {
-      "primary": 68,
-      "secondary": 180,
-      "minor": 1586
+      "primary": 77,
+      "secondary": 182,
+      "minor": 1575
     },
     "by_state": {
       "FL": 1834
@@ -423,7 +423,7 @@
     "by_country": {
       "US": 1834
     },
-    "seed_space": 68,
+    "seed_space": 77,
     "with_boundary": 1717,
     "with_grid": 1707,
     "grid_cells": 4365183,
@@ -473,7 +473,7 @@
       "shapes_reused": 1834
     },
     "overrides": {
-      "applied": 15,
+      "applied": 26,
       "unmatched": []
     },
     "block_changes": {

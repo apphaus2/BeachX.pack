@@ -93,7 +93,6 @@
 <circle cx="700.7" cy="281.6" r="1.9"/>
 <circle cx="92.1" cy="393" r="1.9"/>
 <circle cx="285.9" cy="429" r="1.9"/>
-<circle cx="125.3" cy="564.7" r="1.9"/>
 <circle cx="221.7" cy="202" r="1.9"/>
 <circle cx="191.6" cy="611.6" r="1.9"/>
 <circle cx="198.8" cy="612.8" r="1.9"/>
@@ -1085,6 +1084,7 @@
 <circle cx="322" cy="409.4" r="4"><title>Sunset Beach</title></circle>
 <circle cx="248.9" cy="369" r="4"><title>Long Spit</title></circle>
 <circle cx="124.2" cy="593.3" r="4"><title>Benson Beach</title></circle>
+<circle cx="125.3" cy="564.7" r="4"><title>Long Beach</title></circle>
 <circle cx="290.8" cy="372.7" r="4"><title>Brackett's Landing</title></circle>
 <circle cx="288.5" cy="406.1" r="4"><title>Alki Beach</title></circle>
 <circle cx="283.2" cy="440.5" r="4"><title>Northilla Beach</title></circle>
@@ -1138,7 +1138,7 @@
 </g>
 <g id="summary" fill="#1f2328">
 <text x="16" y="966">Run date 2026-12-30   pack_hash 521a5bc8c279</text>
-<text x="16" y="985">Beaches 1091: primary 53, secondary 140, minor 898</text>
+<text x="16" y="985">Beaches 1091: primary 54, secondary 140, minor 897</text>
 <text x="16" y="1004">Water: sea 570, lake 308, river 166, none 47</text>
 <text x="16" y="1023">With grid 1017 (without 74),  terrain heights 1017,  tide station 610</text>
 <text x="16" y="1042">Tiles pulled 15 of 15 (5 coastal, 10 inland; raw 2026-12)</text>

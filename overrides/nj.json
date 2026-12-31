@@ -3,5 +3,40 @@
   "name": "Point Pleasant Beach",
   "reason": "OSM draws this sand with no name; Census boundaries put its land side in the town of this name",
   "date": "2026-12-30"
+ },
+ "beach_osm_w40313099": {
+  "name": "North Wildwood Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in North Wildwood; PAD-US names this public land North Wildwood City Beach or Boardwalk",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w40581977": {
+  "name": "Seaside Heights Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Seaside Heights; PAD-US names this public land Seaside Heights Borough Beach or Boardwalk",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w799244153": {
+  "name": "Seaside Park Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Seaside Park; the borough beach is called this",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w255169805": {
+  "name": "Lavallette Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Lavallette; the borough beach is called this",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w255117567": {
+  "name": "Ortley Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Dover Beaches South; PAD-US names this public land Ortley Beach",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w29027965": {
+  "name": "Atlantic City Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Atlantic City; PAD-US names this public land Beach",
+  "date": "2026-12-30"
+ },
+ "beach_osm_r13051398": {
+  "name": "Keansburg Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Keansburg; the borough beach is called this",
+  "date": "2026-12-30"
  }
 }

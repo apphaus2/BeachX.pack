@@ -3,5 +3,10 @@
   "name": "Orange Beach",
   "reason": "OSM draws this sand with no name; Census boundaries put its land side in the town of this name",
   "date": "2026-12-30"
+ },
+ "beach_osm_r17920348": {
+  "name": "Dauphin Island Public Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Dauphin Island; PAD-US names this public land Dauphin Island Public Beach",
+  "date": "2026-12-30"
  }
 }

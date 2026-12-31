@@ -414,9 +414,9 @@
   "counts": {
     "beaches": 399,
     "by_tier": {
-      "primary": 35,
-      "secondary": 52,
-      "minor": 312
+      "primary": 36,
+      "secondary": 53,
+      "minor": 310
     },
     "by_state": {
       "OR": 399
@@ -424,7 +424,7 @@
     "by_country": {
       "US": 399
     },
-    "seed_space": 35,
+    "seed_space": 36,
     "with_boundary": 377,
     "with_grid": 376,
     "grid_cells": 2019840,
@@ -470,7 +470,7 @@
       "shapes_reused": 399
     },
     "overrides": {
-      "applied": 2,
+      "applied": 4,
       "unmatched": []
     },
     "block_changes": {

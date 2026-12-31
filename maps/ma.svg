@@ -173,7 +173,6 @@
 <circle cx="657.7" cy="315.9" r="1.9"/>
 <circle cx="597.6" cy="325.1" r="1.9"/>
 <circle cx="674.7" cy="557.2" r="1.9"/>
-<circle cx="677.1" cy="559.9" r="1.9"/>
 <circle cx="654.5" cy="540.2" r="1.9"/>
 <circle cx="635.5" cy="552.2" r="1.9"/>
 <circle cx="627.9" cy="555" r="1.9"/>
@@ -1083,7 +1082,6 @@
 <circle cx="743.3" cy="450" r="1.9"/>
 <circle cx="743.1" cy="446.1" r="1.9"/>
 <circle cx="687.8" cy="525.4" r="1.9"/>
-<circle cx="728.1" cy="513.5" r="1.9"/>
 <circle cx="745.7" cy="461.6" r="1.9"/>
 <circle cx="749.9" cy="460.1" r="1.9"/>
 <circle cx="661.2" cy="521.5" r="1.9"/>
@@ -1934,7 +1932,6 @@
 <circle cx="667.1" cy="533.7" r="1.9"/>
 <circle cx="669.3" cy="551.1" r="1.9"/>
 <circle cx="673.8" cy="550.1" r="1.9"/>
-<circle cx="674.9" cy="557.1" r="1.9"/>
 <circle cx="747.3" cy="503.2" r="1.9"/>
 <circle cx="622.1" cy="393" r="1.9"/>
 <circle cx="621.7" cy="393.5" r="1.9"/>
@@ -2028,6 +2025,7 @@
 <circle cx="730" cy="588.5" r="2.8"/>
 <circle cx="589.2" cy="360.1" r="2.8"/>
 <circle cx="658.8" cy="314.7" r="2.8"/>
+<circle cx="677.1" cy="559.9" r="2.8"/>
 <circle cx="685.3" cy="509.9" r="2.8"/>
 <circle cx="656.8" cy="328.2" r="2.8"/>
 <circle cx="656.4" cy="328.5" r="2.8"/>
@@ -2283,6 +2281,7 @@
 <circle cx="634.5" cy="573.4" r="2.8"/>
 <circle cx="670" cy="550.2" r="2.8"/>
 <circle cx="673.9" cy="549.9" r="2.8"/>
+<circle cx="674.9" cy="557.1" r="2.8"/>
 </g>
 <g class="primary nogrid" fill="none" stroke="#6e6e6e" stroke-width="1.1">
 <circle cx="758.1" cy="460.4" r="4"><title>Maguire Landing Beach</title></circle>
@@ -2326,6 +2325,7 @@
 <circle cx="753.3" cy="471.7" r="4"><title>Cooks Brook Beach</title></circle>
 <circle cx="655.6" cy="319.3" r="4"><title>Wingaersheek Beach</title></circle>
 <circle cx="619.2" cy="358.9" r="4"><title>Nahant Beach</title></circle>
+<circle cx="728.1" cy="513.5" r="4"><title>West Dennis Beach</title></circle>
 <circle cx="747.1" cy="440.2" r="4"><title>Highland Beach</title></circle>
 <circle cx="751.4" cy="445.4" r="4"><title>Ballston Beach</title></circle>
 <circle cx="681" cy="532.7" r="4"><title>South Cape Beach</title></circle>
@@ -2336,7 +2336,7 @@
 </g>
 <g id="summary" fill="#1f2328">
 <text x="16" y="876.9">Run date 2026-12-30   pack_hash 55b90a0e3aac</text>
-<text x="16" y="895.9">Beaches 2298: primary 44, secondary 336, minor 1918</text>
+<text x="16" y="895.9">Beaches 2298: primary 45, secondary 338, minor 1915</text>
 <text x="16" y="914.9">Water: sea 1866, lake 294, river 16, none 122</text>
 <text x="16" y="933.9">With grid 2166 (without 132),  terrain heights 2166,  tide station 1988</text>
 <text x="16" y="952.9">Tiles pulled 6 of 6 (4 coastal, 2 inland; raw 2026-12)</text>

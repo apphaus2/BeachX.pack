@@ -1,0 +1,37 @@
+{
+ "beach_osm_w469594249": {
+  "name": "Grand Haven City Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Grand Haven; PAD-US names this public land Grand Haven City Beach",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w552432878": {
+  "name": "Silver Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in St. Joseph; PAD-US names this public land Silver Beach County Park",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w1082686722": {
+  "name": "Tiscornia Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in St. Joseph; the city beach at Tiscornia Park, north of the pier",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w1107957649": {
+  "name": "South Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Marquette; PAD-US names this public land South Beach Park",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w891105667": {
+  "name": "Stearns Park Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Ludington; PAD-US names this public land Stearns Park",
+  "date": "2026-12-30"
+ },
+ "beach_osm_r3509811": {
+  "name": "Pere Marquette Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Muskegon; the city beach at Pere Marquette Park is called this",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w544767614": {
+  "name": "Lakeside Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Port Huron; PAD-US names this public land Lakeside Park",
+  "date": "2026-12-30"
+ }
+}

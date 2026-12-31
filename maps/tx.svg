@@ -254,7 +254,6 @@
 <circle cx="593.6" cy="278.1" r="1.9"/>
 <circle cx="675.9" cy="595.3" r="1.9"/>
 <circle cx="690.1" cy="478.2" r="1.9"/>
-<circle cx="599" cy="656.7" r="1.9"/>
 <circle cx="593.6" cy="665.7" r="1.9"/>
 <circle cx="721.7" cy="531.5" r="1.9"/>
 <circle cx="778.1" cy="527.7" r="1.9"/>
@@ -273,7 +272,6 @@
 <circle cx="591.8" cy="669.5" r="1.9"/>
 <circle cx="591.2" cy="670.7" r="1.9"/>
 <circle cx="589.4" cy="674.8" r="1.9"/>
-<circle cx="601" cy="654" r="1.9"/>
 <circle cx="594.8" cy="663.5" r="1.9"/>
 <circle cx="596.7" cy="660.2" r="1.9"/>
 <circle cx="687.4" cy="329.3" r="1.9"/>
@@ -379,7 +377,9 @@
 </g>
 <g class="primary" fill="#7a0177" stroke="#ffffff" stroke-width="0.5">
 <circle cx="733" cy="554.9" r="4"><title>Galveston Beach</title></circle>
+<circle cx="599" cy="656.7" r="4"><title>Port Aransas Beach</title></circle>
 <circle cx="601.3" cy="271.4" r="4"><title>Post Oak Beach</title></circle>
+<circle cx="601" cy="654" r="4"><title>I.B. Magee Beach</title></circle>
 <circle cx="600.2" cy="655.1" r="4"><title>Holiday Beach</title></circle>
 <circle cx="581.3" cy="654.6" r="4"><title>Corpus Christi North Beach</title></circle>
 <circle cx="587" cy="680.5" r="4"><title>Malaquite Beach</title></circle>
@@ -390,7 +390,7 @@
 </g>
 <g id="summary" fill="#1f2328">
 <text x="16" y="891.6">Run date 2026-12-30   pack_hash 8feb8ec49f09</text>
-<text x="16" y="910.6">Beaches 303: primary 7, secondary 40, minor 256</text>
+<text x="16" y="910.6">Beaches 303: primary 9, secondary 40, minor 254</text>
 <text x="16" y="929.6">Water: sea 150, lake 110, river 25, none 18</text>
 <text x="16" y="948.6">With grid 281 (without 22),  terrain heights 281,  tide station 161</text>
 <text x="16" y="967.6">Tiles pulled 57 of 57 (4 coastal, 53 inland; raw 2026-12)</text>

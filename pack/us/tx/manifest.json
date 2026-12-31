@@ -419,9 +419,9 @@
   "counts": {
     "beaches": 303,
     "by_tier": {
-      "primary": 7,
+      "primary": 9,
       "secondary": 40,
-      "minor": 256
+      "minor": 254
     },
     "by_state": {
       "TX": 303
@@ -429,7 +429,7 @@
     "by_country": {
       "US": 303
     },
-    "seed_space": 7,
+    "seed_space": 9,
     "with_boundary": 285,
     "with_grid": 281,
     "grid_cells": 1230311,
@@ -469,7 +469,7 @@
       "shapes_reused": 303
     },
     "overrides": {
-      "applied": 0,
+      "applied": 2,
       "unmatched": []
     },
     "block_changes": {

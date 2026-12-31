@@ -69,7 +69,6 @@
 <circle cx="680.4" cy="263.1" r="1.9"/>
 <circle cx="680.1" cy="263.4" r="1.9"/>
 <circle cx="681.4" cy="263.4" r="1.9"/>
-<circle cx="556.5" cy="445.6" r="1.9"/>
 <circle cx="314.4" cy="803" r="1.9"/>
 <circle cx="394.7" cy="715.1" r="1.9"/>
 <circle cx="394.7" cy="710.2" r="1.9"/>
@@ -597,6 +596,7 @@
 <circle cx="462.5" cy="689.5" r="4"><title>Bellaire Beach</title></circle>
 </g>
 <g class="primary" fill="#7a0177" stroke="#ffffff" stroke-width="0.5">
+<circle cx="556.5" cy="445.6" r="4"><title>Park Point Beach</title></circle>
 <circle cx="430.1" cy="705.4" r="4"><title>Cedar Lake East Beach</title></circle>
 <circle cx="429.6" cy="705.6" r="4"><title>Cedar Lake Point Beach</title></circle>
 <circle cx="456.6" cy="702.3" r="4"><title>Phalen Park Beach</title></circle>
@@ -611,7 +611,7 @@
 </g>
 <g id="summary" fill="#1f2328">
 <text x="16" y="966">Run date 2026-12-30   pack_hash a4c816218033</text>
-<text x="16" y="985">Beaches 557: primary 10, secondary 79, minor 468</text>
+<text x="16" y="985">Beaches 557: primary 11, secondary 79, minor 467</text>
 <text x="16" y="1004">Water: sea 0, lake 491, river 52, none 14</text>
 <text x="16" y="1023">With grid 535 (without 22),  terrain heights 535,  tide station 0</text>
 <text x="16" y="1042">Tiles pulled 22 of 22 (4 coastal, 18 inland; raw 2026-12)</text>

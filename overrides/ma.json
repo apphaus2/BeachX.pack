@@ -1,0 +1,17 @@
+{
+ "beach_osm_w982148267": {
+  "name": "Joseph Sylvia State Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Oak Bluffs; PAD-US names this public land Joseph Sylvia State Beach",
+  "date": "2026-12-30"
+ },
+ "beach_osm_r19588679": {
+  "name": "Joseph Sylvia State Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in Edgartown; PAD-US names this public land Joseph Sylvia State Beach",
+  "date": "2026-12-30"
+ },
+ "beach_osm_w82337413": {
+  "name": "West Dennis Beach",
+  "reason": "OSM draws this sand with no name; Census boundaries put its land side in West Dennis; PAD-US names this public land West Dennis Beach",
+  "date": "2026-12-30"
+ }
+}

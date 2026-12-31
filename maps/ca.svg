@@ -625,8 +625,6 @@
 <circle cx="328.7" cy="748.3" r="1.9"/>
 <circle cx="329" cy="748.3" r="1.9"/>
 <circle cx="178.7" cy="499.8" r="1.9"/>
-<circle cx="423.1" cy="796.1" r="1.9"/>
-<circle cx="424" cy="796.6" r="1.9"/>
 <circle cx="435.6" cy="792.1" r="1.9"/>
 <circle cx="347.3" cy="751.4" r="1.9"/>
 <circle cx="133.2" cy="453.1" r="1.9"/>
@@ -691,7 +689,6 @@
 <circle cx="119" cy="436.9" r="1.9"/>
 <circle cx="119.3" cy="437.4" r="1.9"/>
 <circle cx="474.7" cy="871.5" r="1.9"/>
-<circle cx="468.5" cy="840.4" r="1.9"/>
 <circle cx="468.7" cy="840.8" r="1.9"/>
 <circle cx="187.2" cy="521.7" r="1.9"/>
 <circle cx="566.1" cy="837.8" r="1.9"/>
@@ -805,7 +802,6 @@
 <circle cx="176.7" cy="502.1" r="1.9"/>
 <circle cx="342.7" cy="774.9" r="1.9"/>
 <circle cx="330.3" cy="570.4" r="1.9"/>
-<circle cx="472.7" cy="853.4" r="1.9"/>
 <circle cx="473.4" cy="869" r="1.9"/>
 <circle cx="398.6" cy="775.5" r="1.9"/>
 <circle cx="256" cy="327.2" r="1.9"/>
@@ -854,7 +850,6 @@
 <circle cx="402.8" cy="777.8" r="1.9"/>
 <circle cx="402.9" cy="777.8" r="1.9"/>
 <circle cx="402.8" cy="777.9" r="1.9"/>
-<circle cx="480.4" cy="881.2" r="1.9"/>
 <circle cx="480.9" cy="884.2" r="1.9"/>
 <circle cx="156.5" cy="445.2" r="1.9"/>
 <circle cx="101.9" cy="398.2" r="1.9"/>
@@ -1561,6 +1556,8 @@
 <circle cx="173.3" cy="502.2" r="4"><title>Rodeo Beach</title></circle>
 <circle cx="178.9" cy="500.5" r="4"><title>Perles Beach</title></circle>
 <circle cx="421.7" cy="795.7" r="4"><title>Long Beach City Beach</title></circle>
+<circle cx="423.1" cy="796.1" r="4"><title>Belmont Shore Beach</title></circle>
+<circle cx="424" cy="796.6" r="4"><title>Peninsula Beach</title></circle>
 <circle cx="233.9" cy="639.7" r="4"><title>Sand Dollar Beach</title></circle>
 <circle cx="408.9" cy="790.9" r="4"><title>Redondo Beach State Park</title></circle>
 <circle cx="376.4" cy="774.7" r="4"><title>County Line Beach</title></circle>
@@ -1604,6 +1601,7 @@
 <circle cx="399.2" cy="775.6" r="4"><title>Castle Rock Beach</title></circle>
 <circle cx="428.3" cy="800.4" r="4"><title>Bolsa Chica State Beach</title></circle>
 <circle cx="175.2" cy="518.8" r="4"><title>Pacifica State Beach</title></circle>
+<circle cx="468.5" cy="840.4" r="4"><title>Carlsbad State Beach</title></circle>
 <circle cx="335.9" cy="748.6" r="4"><title>East Beach</title></circle>
 <circle cx="380.7" cy="775.7" r="4"><title>La Piedra Beach</title></circle>
 <circle cx="380.4" cy="775.6" r="4"><title>El Pescador Beach</title></circle>
@@ -1629,8 +1627,10 @@
 <circle cx="84.8" cy="253.5" r="4"><title>Redwood Creek Beach</title></circle>
 <circle cx="322.6" cy="747.7" r="4"><title>Haskell's Beach</title></circle>
 <circle cx="399.7" cy="775.7" r="4"><title>Will Rogers State Beach</title></circle>
+<circle cx="472.7" cy="853.4" r="4"><title>Del Mar City Beach</title></circle>
 <circle cx="178.1" cy="504" r="4"><title>East Beach</title></circle>
 <circle cx="466" cy="836.5" r="4"><title>Oceanside City Beach</title></circle>
+<circle cx="480.4" cy="881.2" r="4"><title>Imperial Beach</title></circle>
 <circle cx="185.8" cy="502.6" r="4"><title>Toll Plaza Beach</title></circle>
 <circle cx="430.1" cy="802.4" r="4"><title>Bolsa Chica State Beach</title></circle>
 <circle cx="85.6" cy="341.8" r="4"><title>Black Sands Beach</title></circle>
@@ -1640,10 +1640,10 @@
 </g>
 </g>
 <g id="summary" fill="#1f2328">
-<text x="16" y="966">Run date 2026-12-07   pack_hash 225e0630cab2</text>
-<text x="16" y="985">Beaches 1571: primary 262, secondary 311, minor 998</text>
-<text x="16" y="1004">Water: sea 1157, lake 205, river 77, none 132</text>
-<text x="16" y="1023">With grid 1438 (without 133),  terrain heights 1438,  tide station 1270</text>
+<text x="16" y="966">Run date 2026-12-29   pack_hash 33fb76b979db</text>
+<text x="16" y="985">Beaches 1571: primary 267, secondary 311, minor 993</text>
+<text x="16" y="1004">Water: sea 1154, lake 208, river 77, none 132</text>
+<text x="16" y="1023">With grid 1438 (without 133),  terrain heights 1438,  tide station 1267</text>
 <text x="16" y="1042">Tiles pulled 38 of 38 (11 coastal, 27 inland; raw 2026-12)</text>
 <text x="16" y="1061">Sources skipped or with errors: wikidata (1 errors; skipped: FetchError: FetchError:</text>
 <text x="16" y="1080">  wikidata maxlag (https://www.wikidata.org/w/api.php))</text>

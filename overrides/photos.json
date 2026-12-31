@@ -1,4 +1,16 @@
 {
+  "beach_osm_n12840449726": {
+    "reject": [
+      "File:La Playa, San Diego, CA, USA - panoramio (1).jpg",
+      "File:La Playa, San Diego, CA, USA - panoramio (10) (cropped).jpg",
+      "File:La Playa, San Diego, CA, USA - panoramio (10).jpg",
+      "File:La Playa, San Diego, CA, USA - panoramio (11).jpg",
+      "File:La Playa, San Diego, CA, USA - panoramio (2).jpg",
+      "File:La Playa, San Diego, CA, USA - panoramio (3).jpg",
+      "File:La Playa, San Diego, CA, USA - panoramio (6).jpg",
+      "File:La Playa, San Diego, CA, USA - panoramio (8).jpg"
+    ]
+  },
   "beach_osm_n12850020855": {
     "reject": [
       "File:I-84 Sandy River Bridge, eastbound (Troutdale, OR).jpg",
@@ -696,6 +708,11 @@
       "File:Leif Erikson Viking Ship, Knife River, Minnesota-06.jpg",
       "File:Leif Erikson Viking Ship, Knife River, Minnesota-07.jpg",
       "File:Leif Erikson Viking Ship, Knife River, Minnesota-08.jpg"
+    ]
+  },
+  "beach_osm_w1103243464": {
+    "reject": [
+      "File:La Playa, San Diego, CA, USA - panoramio - rvd5star.jpg"
     ]
   },
   "beach_osm_w1112600582": {
@@ -1794,6 +1811,24 @@
   "beach_osm_w612794859": {
     "reject": [
       "File:Beachhouse.jpg"
+    ]
+  },
+  "beach_osm_w689520635": {
+    "reject": [
+      "File:La Playa, San Diego, CA, USA - panoramio (21).jpg",
+      "File:La Playa, San Diego, CA, USA - panoramio (23).jpg",
+      "File:La Playa, San Diego, CA, USA - panoramio (24).jpg",
+      "File:La Playa, San Diego, CA, USA - panoramio (25).jpg",
+      "File:La Playa, San Diego, CA, USA - panoramio (27).jpg",
+      "File:La Playa, San Diego, CA, USA - panoramio (33).jpg",
+      "File:La Playa, San Diego, CA, USA - panoramio (35).jpg",
+      "File:La Playa, San Diego, CA, USA - panoramio (36).jpg",
+      "File:La Playa, San Diego, CA, USA - panoramio (37).jpg",
+      "File:La Playa, San Diego, CA, USA - panoramio - rvd5star (1).jpg",
+      "File:La Playa, San Diego, CA, USA - panoramio - rvd5star (3).jpg",
+      "File:La Playa, San Diego, CA, USA - panoramio - rvd5star (4).jpg",
+      "File:La Playa, San Diego, CA, USA - panoramio - rvd5star (5).jpg",
+      "File:La Playa, San Diego, CA, USA - panoramio.jpg"
     ]
   },
   "beach_osm_w712024974": {

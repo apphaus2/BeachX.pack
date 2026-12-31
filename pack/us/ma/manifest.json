@@ -408,9 +408,9 @@
   "counts": {
     "beaches": 2298,
     "by_tier": {
-      "primary": 44,
-      "secondary": 336,
-      "minor": 1918
+      "primary": 45,
+      "secondary": 338,
+      "minor": 1915
     },
     "by_state": {
       "MA": 2298
@@ -418,7 +418,7 @@
     "by_country": {
       "US": 2298
     },
-    "seed_space": 44,
+    "seed_space": 45,
     "with_boundary": 2177,
     "with_grid": 2166,
     "grid_cells": 1975682,
@@ -465,7 +465,7 @@
       "shapes_reused": 2298
     },
     "overrides": {
-      "applied": 0,
+      "applied": 3,
       "unmatched": []
     },
     "block_changes": {
