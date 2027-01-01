@@ -16,16 +16,15 @@ from .sources import MODULES
 from .files import listed
 
 CSV_SKIP = ("tags", "alt_names", "bbox", "blocks", "nearby_counts", "nws_grid", "tiles",
-            "merged_from")
+            "merged_from", "snorkel_reefs", "spot_depths")
 APP_FIELDS = ("id", "name", "latitude", "longitude", "state", "tier", "surface", "access",
               "lifeguard", "seed_space", "osm_type", "osm_id", "osm_url", "osm_version",
               "osm_timestamp", "wikidata", "wikipedia_url", "timezone", "tide_station_id",
               "wave_buoy_id", "county", "place", "public_access", "land_manager_type",
               "designation", "nws_forecast_zone", "nws_grid", "description", "display_name",
               "water_kind", "datum_offset_m", "wet_limit_m", "wave_margin_m")
-SHAPE_DIRS = ("boundaries", "grids", "nearby", "places", "features", "cameras")
-
-APP_TABLES = ("places", "features", "cameras")
+APP_TABLES = ("places", "features", "cameras", "snorkel_reefs")
+SHAPE_DIRS = ("boundaries", "grids", "nearby", *APP_TABLES)
 
 OSM_SOURCES = [
     {"name": "OpenStreetMap via Geofabrik state extracts", "block": "geometry, nearby",
@@ -67,7 +66,7 @@ def write_csv(path: Path, records: list[dict]) -> None:
 
 def write_shapes(pack_dir: Path, records: list[dict], extras: dict) -> None:
     """boundaries.json, grids.json, nearby.json and the tables derived from it
-    (places.json, features.json, cameras.json) beside beaches.json, keyed by
+    (places.json, features.json, cameras.json, snorkel_reefs.json) beside beaches.json, keyed by
     beach id, one beach per line."""
     for sub in SHAPE_DIRS:
         mapping = {rec["id"]: extras[sub][rec["id"]] for rec in records
@@ -135,7 +134,8 @@ def manifest(records: list[dict], extras: dict, run_date: str, report: dict,
                        "Wikipedia descriptions CC BY-SA 4.0 (source URL per beach). "
                        "Photos: author and licence per photo, Wikimedia Commons. "
                        "NOAA, NWS, US Census, USGS PAD-US, and USGS 3DEP data are US public "
-                       "domain.",
+                       "domain. Snorkel reefs: Florida Fish and Wildlife Conservation "
+                       "Commission (FWC-FWRI).",
         "sources": sources,
         "blocks": blocks,
         "tiles": tile_ids,
@@ -153,6 +153,10 @@ def manifest(records: list[dict], extras: dict, run_date: str, report: dict,
             "with_postal_code": sum(bool(r.get("postal_code")) for r in records),
             "with_sea_bearing": sum(r.get("sea_bearing_degrees") is not None for r in records),
             "places": _kinds(extras["places"]), "features": _kinds(extras["features"]),
+            "with_bottom": sum(bool(r.get("bottom")) for r in records),
+            "with_snorkel_reef": len(extras["snorkel_reefs"]),
+            "spots_with_depth": len({(r["osm_type"], r["osm_id"]) for v in extras["features"].values()
+                                     for r in v if r["depth_m"]}),
             "cameras": dict(sorted(Counter(c["rights"] for v in extras["cameras"].values()
                                            for c in v).items())),
             "geometry_pipeline": dict(sorted(report.items())),

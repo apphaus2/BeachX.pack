@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import math
 
-from .appkinds import ROCKY_SHORE_M, features_of, places_of
+from .appkinds import ROCKY_SHORE_M, features_of, places_of, surf_reef
 from .geometry import M_PER_DEG_LAT, M_PER_DEG_LNG, point_in_polygon
 from .hashing import sha256
 
@@ -31,7 +31,7 @@ def kind_of(tags: dict) -> str | None:
     if tags.get("shop") == "surf" or tags.get("amenity") == "surf_school" or (
             tags.get("sport") == "surfing" and ("shop" in tags or "club" in tags)):
         return "surf_shop"
-    if tags.get("sport") == "surfing" or (tags.get("natural") == "reef" and tags.get("name")):
+    if tags.get("sport") == "surfing" or surf_reef(tags):
         return "surf_spot"
     if tags.get("amenity") in AMENITY_KINDS:
         return tags["amenity"]
@@ -159,6 +159,17 @@ def place_item(item: dict, shape: dict) -> dict | None:
         if not any(closest(mine, {"kind": "line", "line": e})[0] <= ROCKY_SHORE_M for e in edge):
             out["inland"] = True  # bare rock, but not on this beach's shore
     return out
+
+
+def shape_of(rec: dict, shp: dict) -> dict:
+    point = (rec["latitude"], rec["longitude"])
+    bbox = tuple(rec["bbox"]) if rec["bbox"] else (point[0], point[1], point[0], point[1])
+    if shp.get("boundary"):
+        b = shp["boundary"]
+        return {"kind": "polygon", "bbox": bbox, "rings": [[tuple(p) for p in r] for r in b["rings"]],
+                "holes": [[tuple(p) for p in r] for r in b.get("holes", [])],
+                "edge": [[tuple(p) for p in line] for line in b.get("water_edge") or []]}
+    return {"kind": "point", "bbox": bbox, "point": point}
 
 
 def _cells(s: float, w: float, n: float, e: float):

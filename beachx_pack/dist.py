@@ -31,7 +31,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from . import SCHEMA_VERSION, cells, photos
+from .appkinds import FACTS
 from .export import load_manifest, load_pack, load_shapes
+from .sources import bottom
 
 XZ_PRESET = 6
 XZ_CHECK = lzma.CHECK_CRC64
@@ -56,6 +58,7 @@ CREATE TABLE beaches (
   sea_bearing_degrees REAL, has_camera INTEGER NOT NULL, has_surf_spot INTEGER NOT NULL,
   photo_url TEXT, photo_page_url TEXT, photo_author TEXT, photo_license TEXT,
   photo_license_url TEXT, photo_source TEXT, photo_file TEXT,
+  bottom TEXT, bottom_source TEXT, bottom_license TEXT,
   json TEXT NOT NULL);
 CREATE INDEX beaches_latitude_longitude ON beaches (latitude, longitude);
 CREATE TABLE boundaries (
@@ -79,7 +82,9 @@ CREATE INDEX places_beach_id ON places (beach_id);
 CREATE TABLE features (
   beach_id TEXT NOT NULL, kind TEXT NOT NULL, name TEXT NOT NULL,
   named INTEGER NOT NULL, latitude REAL NOT NULL, longitude REAL NOT NULL,
-  distance_m REAL NOT NULL, osm_type TEXT NOT NULL, osm_id INTEGER NOT NULL);
+  distance_m REAL NOT NULL, osm_type TEXT NOT NULL, osm_id INTEGER NOT NULL,
+  surface TEXT, fee TEXT, access TEXT, opening_hours TEXT, trailer TEXT, description TEXT,
+  depth_m REAL, depth_source TEXT, depth_license TEXT);
 CREATE INDEX features_beach_id ON features (beach_id);
 CREATE TABLE cameras (
   beach_id TEXT NOT NULL, name TEXT NOT NULL, named INTEGER NOT NULL, url TEXT NOT NULL,
@@ -87,6 +92,11 @@ CREATE TABLE cameras (
   latitude REAL NOT NULL, longitude REAL NOT NULL, distance_m REAL NOT NULL, osm_type TEXT,
   osm_id INTEGER);
 CREATE INDEX cameras_beach_id ON cameras (beach_id);
+CREATE TABLE snorkel_reefs (
+  beach_id TEXT NOT NULL, name TEXT NOT NULL, latitude REAL NOT NULL, longitude REAL NOT NULL,
+  distance_m REAL NOT NULL, depth_m REAL, height_m REAL, placed_on TEXT, source_id TEXT NOT NULL,
+  source_url TEXT NOT NULL, license TEXT NOT NULL, credit TEXT NOT NULL);
+CREATE INDEX snorkel_reefs_beach_id ON snorkel_reefs (beach_id);
 """
 BEACH_COLUMNS = ("id", "name", "display_name", "latitude", "longitude", "state", "country", "tier",
                  "score", "seed_space", "surface", "access", "lifeguard", "water_kind",
@@ -96,14 +106,17 @@ BEACH_COLUMNS = ("id", "name", "display_name", "latitude", "longitude", "state",
                  "description_source_url", "city", "city_is_nearest", "postal_code",
                  "water_edge_m", "sea_bearing_degrees", "has_camera", "has_surf_spot",
                  "photo_url", "photo_page_url", "photo_author", "photo_license",
-                 "photo_license_url", "photo_source", "photo_file")
+                 "photo_license_url", "photo_source", "photo_file", "bottom", "bottom_source",
+                 "bottom_license")
 FLAGS = ("seed_space", "has_camera", "has_surf_spot")
 CONTACT = ("phone", "email", "website")
 TABLES = {
     "places": ("kind", "subtype", "name", "named", "latitude", "longitude", "distance_m",
                "osm_type", "osm_id", *CONTACT),
     "features": ("kind", "name", "named", "latitude", "longitude", "distance_m", "osm_type",
-                 "osm_id"),
+                 "osm_id", *FACTS, "depth_m", "depth_source", "depth_license"),
+    "snorkel_reefs": ("name", "latitude", "longitude", "distance_m", "depth_m", "height_m",
+                      "placed_on", "source_id", "source_url", "license", "credit"),
     "cameras": ("name", "named", "url", "still_url", "credit", "rights", "rights_source", "view", "latitude",
                 "longitude", "distance_m", "osm_type", "osm_id")}
 WORLD_SCHEMA = MANIFEST + """
@@ -163,6 +176,11 @@ def contact(tags: dict) -> dict:
     return out
 
 
+def bottom_credit(rec: dict) -> dict:
+    """Who says so and on what terms, on every beach that has a `bottom`."""
+    return {"bottom_source": bottom.CREDIT, "bottom_license": bottom.LICENSE} if rec.get("bottom") else {}
+
+
 def write_db(pack_dir: Path, path: Path, files: dict[str, str]) -> dict:
     """The state pack as one database. Returns its counts."""
     man = load_manifest(pack_dir)
@@ -174,7 +192,7 @@ def write_db(pack_dir: Path, path: Path, files: dict[str, str]) -> dict:
     marks = ",".join("?" * (len(BEACH_COLUMNS) + 1))
     db.executemany(f"INSERT INTO beaches VALUES ({marks})", [
         tuple(int(bool(r.get(c))) if c in FLAGS else files.get(r["id"]) if c == "photo_file"
-              else r.get(c) for c in BEACH_COLUMNS) + (_json(r),)
+              else bottom_credit(r).get(c, r.get(c)) for c in BEACH_COLUMNS) + (_json(r),)
         for r in records])
     ids = [r["id"] for r in records]
     db.executemany("INSERT INTO boundaries VALUES (?, ?, ?, ?, ?)", [

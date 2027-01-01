@@ -47,6 +47,7 @@ One folder per state and run month (`YYYY-MM`, UTC), plus the whole-file downloa
 | `raw/<st>/<run-month>/commons_near/<beach id>.json`, `commons_category/<beach id>.json` | the photos Commons has within 500 m, or in the beach's category, so a ranking change needs no new search |
 | `raw/<st>/<run-month>/wikidata/batch_NNNN.json` | Wikidata facts for up to 50 QIDs, each with a `source_hash` |
 | `raw/<st>/<run-month>/terrain/<beach id>.json` | terrain fields and one height per cell, with the grid key they were measured for |
+| `raw/<st>/<run-month>/snorkelreefs/reefs.json`, `spotdepth/node-<id>.json`, `bottom/<beach id>.json` | the `underwater` block: Florida's reef list, the sea-floor model's answer per mapped point, and the habitat map's three answers per Hawaii beach |
 | `raw/<st>/<run-month>/terrain/clusters/<id>.json`, `terrain/rasters/<id>_<n>.tif` | each 3DEP cluster's beaches, catalog items, and raster pieces, kept so a changed grid is re-measured without the network |
 | `raw/<st>/<run-month>/_status/<source>.json` | what the last pull of that source did: date, calls, ok, errors, cached, seconds, endpoint, note. A block counts as pulled in this run when one of its sources has a status file here. The build stamps each block with the newest `date` among its own sources, and the pack with the newest of all. |
 | `raw/downloads/padus/PADUS4_1_State_<ST>_GDB_KMZ.zip` | the PAD-US state download (or `<ST>_near.geojson`, the units near the beaches, from the feature service) |

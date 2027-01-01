@@ -109,6 +109,7 @@ def _latest_run(w: Where) -> str | None:
 
 
 QUEUES = ("osm", "sources")
+NEEDS_SHAPES = ("spotdepth", "bottom", "terrain")  # the kind of water, the water edge, the grids
 
 
 def pull_osm(args: argparse.Namespace, raw_dir: Path, chosen: list[str],
@@ -141,7 +142,7 @@ def pull_sources(args: argparse.Namespace, raw_dir: Path, chosen: list[str],
     already on disk (this run's, else the previous pack's geometry)."""
     opts = {"force": args.force, "limit": args.limit, "wikidata_limit": args.wikidata_limit,
             "wikipedia_limit": args.wikipedia_limit}
-    records = None
+    records, whole = None, False
     keep = keeper(w.code)
     overrides = w.overrides()
     for block in blocks.BLOCKS[2:]:
@@ -151,13 +152,15 @@ def pull_sources(args: argparse.Namespace, raw_dir: Path, chosen: list[str],
             if src not in only:
                 continue
             if records is None or src == "wikipedia":  # rank with the latest data
+                whole = False
                 records, *_ = assemble(raw_dir, run_date_of(raw_dir), previous.load(w.pack)[0],
                                        light=True, keep=keep, overrides=overrides)
                 print(f"ranked {len(records)} beaches: "
                       f"{sum(r['tier'] == 'primary' for r in records)} primary, "
                       f"{sum(r['tier'] == 'secondary' for r in records)} secondary")
             print(f"{block.name}/{src}:")
-            if src == "terrain":  # needs the grids, and the heights already in the pack
+            if src in NEEDS_SHAPES and not whole:  # and terrain the heights already in the pack
+                whole = True
                 cached = previous.load(w.pack)[0]
                 opts["previous"] = cached
                 records, *_ = assemble(raw_dir, run_date_of(raw_dir), cached, keep=keep,

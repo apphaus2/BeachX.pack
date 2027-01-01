@@ -56,7 +56,7 @@ class PakTests(unittest.TestCase):
             db = sqlite3.connect(db_path)
             tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
             self.assertEqual(tables, {"manifest", "beaches", "boundaries", "grids", "nearby", "places",
-                                      "features", "cameras"})
+                                      "features", "cameras", "snorkel_reefs"})
             idx = db.execute("SELECT sql FROM sqlite_master WHERE name='beaches_latitude_longitude'")
             self.assertIn("latitude, longitude", idx.fetchone()[0])
             self.assertEqual(db.execute("SELECT state, cell_record_version FROM manifest").fetchone(),

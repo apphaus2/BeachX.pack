@@ -31,6 +31,9 @@ FEATURE_NAMES = {"surf_spot": "Surf spot", "boat_ramp": "Boat ramp",
                  "reef": "Reef", "rocky_shore": "Rocky shore", "tide_pool": "Tide pool",
                  "pier": "Pier", "volleyball": "Beach volleyball court"}
 LAUNCH = ("put_in", "egress", "put_in;egress", "egress;put_in")
+OPEN = ("yes", "designated", "permissive")
+FACT_KINDS = ("boat_ramp", "kayak_launch", "snorkel", "dive")  # features that carry the facts below
+FACTS = ("surface", "fee", "access", "opening_hours", "trailer", "description")  # OSM values as they are
 ROCKY_SHORE_M = 100.0  # bare rock counts as shore only this close to the beach's waterline
 
 
@@ -64,6 +67,29 @@ def places_of(tags: dict) -> list[tuple[str, str | None, str]]:
     return out
 
 
+def surf_reef(tags: dict) -> bool:
+    """A named reef is taken for a surf break, unless its tags say it is something else: a charted
+    rock or obstruction, a wreck, ruins, an artificial reef, or a dive site."""
+    if tags.get("natural") != "reef" or not tags.get("name"):
+        return False
+    words = f"{tags.get('description', '')} {tags.get('note', '')}".lower()
+    return not (any(k in tags for k in ("seamark:type", "historic", "heritage", "ruins", "disused",
+                                        "man_made"))
+                or tags.get("reef") in ("wreck", "pilings", "stone", "artificial")
+                or "artificial" in words or "scuba_diving" in (tags.get("sport") or ""))
+
+
+def launches_kayaks(tags: dict) -> bool:
+    """A put-in, a water access point, or a ramp open to canoes or kayaks. Not one that says no."""
+    says = [tags.get(k) for k in ("canoe", "kayak", "whitewater")]
+    if any(v in LAUNCH for v in says):
+        return True
+    boats = [v for v in says[:2] if v]
+    if tags.get("leisure") == "slipway" and any(v in OPEN for v in boats):
+        return True
+    return tags.get("waterway") == "access_point" and not (boats and all(v == "no" for v in boats))
+
+
 def features_of(tags: dict) -> list[str]:
     """The feature kinds an item is, in FEATURE_KINDS order."""
     if closed(tags):
@@ -72,12 +98,11 @@ def features_of(tags: dict) -> list[str]:
     natural, business = tags.get("natural"), "shop" in tags or "club" in tags
     out = set()
     if ("surfing" in sports and not business and tags.get("amenity") != "surf_school") \
-            or (natural == "reef" and tags.get("name")):
+            or surf_reef(tags):
         out.add("surf_spot")
     if tags.get("leisure") == "slipway":
         out.add("boat_ramp")
-    if any(tags.get(k) in LAUNCH for k in ("canoe", "kayak", "whitewater")) \
-            or tags.get("waterway") == "access_point":
+    if launches_kayaks(tags):
         out.add("kayak_launch")
     if not business and tags.get("amenity") != "dive_centre":
         if sports & {"snorkelling", "snorkeling"}:
@@ -106,6 +131,18 @@ def _row(item: dict, kind: str, plain: str) -> dict:
             "osm_id": item["osm_id"]}
 
 
+def facts(tags: dict, kind: str) -> dict:
+    """The OSM tags a launch or snorkel spot is described by; None where OSM is silent. A
+    description that only says what the row already does ("Boat Ramp") is dropped."""
+    if kind not in FACT_KINDS:
+        return dict.fromkeys(FACTS)
+    out = {k: (tags.get(k) or "").strip() or None for k in FACTS}
+    said = (out["description"] or "").rstrip(".").lower()
+    if said in {"", (tags.get("name") or "").lower(), FEATURE_NAMES[kind].lower()}:
+        out["description"] = None
+    return out
+
+
 def places(items: list[dict]) -> list[dict]:
     rows = [{**_row(it, kind, plain), "subtype": sub}
             for it in items for kind, sub, plain in places_of(it["tags"])]
@@ -115,7 +152,7 @@ def places(items: list[dict]) -> list[dict]:
 
 def features(items: list[dict]) -> list[dict]:
     """Bare rock away from the waterline is on the item (`inland`) and left out."""
-    rows = [_row(it, kind, FEATURE_NAMES[kind]) for it in items for kind in features_of(it["tags"])
+    rows = [{**_row(it, kind, FEATURE_NAMES[kind]), **facts(it["tags"], kind)} for it in items for kind in features_of(it["tags"])
             if not (kind == "rocky_shore" and it.get("inland"))]
     return sorted(rows, key=lambda r: (FEATURE_KINDS.index(r["kind"]), r["distance_m"],
                                        r["osm_type"], r["osm_id"]))

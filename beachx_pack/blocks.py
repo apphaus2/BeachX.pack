@@ -64,6 +64,10 @@ BLOCKS: tuple[Block, ...] = (
           ("photo_url", "photo_page_url", "photo_author", "photo_license", "photo_license_url",
            "photo_source"),
           "One free-licensed Wikimedia Commons photo with its credit"),
+    Block("underwater", 365, ("snorkelreefs", "spotdepth", "bottom"), False,
+          ("snorkel_reefs", "spot_depths", "bottom"),
+          "Florida's snorkel reefs, the depth at mapped snorkel and dive points, and what the "
+          "bottom off a Hawaii beach is made of"),
     Block("terrain", 730, ("terrain",), False,
           ("terrain_source", "terrain_project", "terrain_flight_start", "terrain_flight_end",
            "terrain_resolution_m", "terrain_datum", "terrain_lowest_m", "terrain_water_m"),

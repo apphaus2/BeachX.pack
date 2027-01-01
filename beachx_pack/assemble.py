@@ -12,9 +12,10 @@ from . import overrides as overrideslib
 from . import nearby as nearbylib
 from . import normalize, tilefiles
 from .blocks import BLOCKS, BY_NAME, read_statuses
+from .export import APP_TABLES
 from .hashing import sha256
 from .score import score, tier
-from .sources import MODULES
+from .sources import MODULES, snorkelreefs, spotdepth
 from .files import listed
 
 SHAPE_FIELDS = ("area_m2", "has_boundary", "boundary_points", "has_grid", "cell_count")
@@ -22,17 +23,6 @@ SHAPE_FIELDS = ("area_m2", "has_boundary", "boundary_points", "has_grid", "cell_
 
 def _ran(statuses: dict) -> set[str]:
     return {s["block"] for s in statuses.values() if not s.get("skipped")}
-
-
-def _attach_shape(rec: dict, shp: dict) -> dict:
-    point = (rec["latitude"], rec["longitude"])
-    bbox = tuple(rec["bbox"]) if rec["bbox"] else (point[0], point[1], point[0], point[1])
-    if shp.get("boundary"):
-        b = shp["boundary"]
-        return {"kind": "polygon", "bbox": bbox, "rings": [[tuple(p) for p in r] for r in b["rings"]],
-                "holes": [[tuple(p) for p in r] for r in b.get("holes", [])],
-                "edge": [[tuple(p) for p in line] for line in b.get("water_edge") or []]}
-    return {"kind": "point", "bbox": bbox, "point": point}
 
 
 def _geometry(raw_dir: Path, run_date: str, ran: set, cached: dict, light: bool,
@@ -127,7 +117,7 @@ def assemble(raw_dir: Path, run_date: str, cached: dict[str, dict], *, light: bo
                     items.setdefault((it["osm_type"], it["osm_id"]), it)
         report["nearby_items"] = len(items)
         covered = {r["id"] for r in records if pulled & set(geo[r["id"]]["data"]["tiles"])}
-        shapes = {rid: _attach_shape(by_id[rid], by_id[rid]["_shape"]) for rid in covered}
+        shapes = {rid: nearbylib.shape_of(by_id[rid], by_id[rid]["_shape"]) for rid in covered}
         fresh_lists = nearbylib.attach(shapes, list(items.values()))
     for rec in records:
         rid = rec["id"]
@@ -188,17 +178,18 @@ def assemble(raw_dir: Path, run_date: str, cached: dict[str, dict], *, light: bo
         _sea_levels(records)
 
     boundaries, grids = {}, {}
-    tables: dict[str, dict] = {"places": {}, "features": {}, "cameras": {}}
+    tables: dict[str, dict] = {name: {} for name in APP_TABLES}
     stats_cells: Counter = Counter()
     for i, rec in enumerate(records):
         ov = (overrides or {}).get(rec["id"])
         overrideslib.apply_name(rec, ov)  # a corrected name counts in the score
         records[i] = rec = with_display_name(rec)
         items = nearby_lists.get(rec["id"], [])
-        rows = {"places": appkinds.places(items), "features": appkinds.features(items),
-                "cameras": appkinds.cameras(items, camera_rules or {})}
+        rows = {"places": appkinds.places(items), "features": features(items, rec),
+                "cameras": appkinds.cameras(items, camera_rules or {}),
+                "snorkel_reefs": snorkelreefs.rows(rec)}
         mine = appkinds.added_cameras(rec["id"], added_cameras or [], lambda lat, lng, r=rec:
-                                      nearbylib.distance_m(lat, lng, _attach_shape(r, r["_shape"])))
+                                      nearbylib.distance_m(lat, lng, nearbylib.shape_of(r, r["_shape"])))
         rows["cameras"] = mine + [c for c in rows["cameras"]
                                   if c["url"] not in {m["url"] for m in mine}]
         for name, found in rows.items():
@@ -304,6 +295,17 @@ def _sea_levels(records: list[dict]) -> None:
     for r in records:
         r["terrain_sea_level_m"] = levels.get(r.get("terrain_project")) \
             if r.get("terrain_datum") == "LMSL" and r.get("water_kind") == "sea" else None
+
+
+def features(items: list[dict], rec: dict) -> list[dict]:
+    """The features table with the depth read at its snorkel and dive points."""
+    depths = rec.get("spot_depths") or {}
+    rows = appkinds.features(items)
+    for r in rows:
+        deep = depths.get(f"{r['osm_type']}/{r['osm_id']}") if r["kind"] in spotdepth.KINDS else None
+        r.update(depth_m=deep, depth_source=spotdepth.CREDIT if deep else None,
+                 depth_license=spotdepth.LICENSE if deep else None)
+    return rows
 
 
 FACES_WATER = ("water", "nearby_water", "override")  # orientations that found the water side

@@ -291,7 +291,7 @@ class BlockTests(unittest.TestCase):
         self.assertTrue(blocks.is_due("geometry", None, date(2026, 10, 21)))
         self.assertEqual(blocks.choose(None, "wiki", False, None, date(2026, 10, 21)),
                          ["geometry", "nearby", "stations", "places", "land", "weather",
-                          "photo", "terrain"])
+                          "photo", "underwater", "terrain"])
         with self.assertRaises(ValueError):
             blocks.choose("weather,surf", None, False, None, date(2026, 10, 21))
 

@@ -30,7 +30,7 @@ One row per state. Built 21 October 2026, pack commit d180376; rebuilt 5 Decembe
 | DE | 59 | 10 | 4 / 6 / 49 | 57 | 258,080 | 57 | 57 / 0 | 4 | 1.00 |
 | FL | 1,834 | 292 | 77 / 182 / 1,575 | 1,707 | 4,365,183 | 1,707 | 1,540 / 0 | 54 | 15.12 |
 | GA | 197 | 49 | 10 / 25 / 162 | 173 | 1,078,636 | 173 | 50 / 0 | 3 | 2.35 |
-| HI | 463 | 243 | 85 / 134 / 244 | 441 | 524,299 | 441 | 440 / 0 | 114 | 20.35 |
+| HI | 463 | 243 | 85 / 134 / 244 | 441 | 524,299 | 441 | 440 / 0 | 114 | 20.36 |
 | IA | 231 | 68 | 1 / 54 / 176 | 180 | 29,680 | 180 | 0 / 0 | 1 | 0.37 |
 | ID | 200 | 30 | 1 / 19 / 180 | 183 | 312,859 | 183 | 0 / 0 | 2 | 0.88 |
 | IL | 276 | 96 | 24 / 62 / 190 | 261 | 85,556 | 261 | 0 / 98 | 19 | 3.17 |
@@ -41,13 +41,13 @@ One row per state. Built 21 October 2026, pack commit d180376; rebuilt 5 Decembe
 | MA | 2,298 | 463 | 45 / 338 / 1,915 | 2,166 | 1,975,682 | 2,166 | 1,866 / 0 | 45 | 12.24 |
 | MD | 463 | 61 | 2 / 28 / 433 | 418 | 368,067 | 418 | 257 / 0 | 3 | 1.66 |
 | ME | 866 | 255 | 31 / 148 / 687 | 768 | 314,073 | 768 | 513 / 0 | 17 | 4.08 |
-| MI | 1,296 | 179 | 33 / 113 / 1,150 | 1,257 | 1,941,503 | 1,257 | 0 / 591 | 17 | 8.32 |
+| MI | 1,296 | 179 | 33 / 113 / 1,150 | 1,257 | 1,941,503 | 1,257 | 0 / 591 | 17 | 8.33 |
 | MN | 557 | 104 | 11 / 79 / 467 | 535 | 73,896 | 535 | 0 / 98 | 22 | 4.57 |
 | MO | 175 | 39 | 2 / 22 / 151 | 167 | 28,713 | 167 | 0 / 0 | 0 | 0.20 |
 | MS | 134 | 15 | 2 / 6 / 126 | 132 | 284,371 | 132 | 33 / 0 | 0 | 0.56 |
 | MT | 93 | 10 | 0 / 8 / 85 | 87 | 20,056 | 87 | 0 / 0 | 0 | 0.12 |
 | NC | 385 | 76 | 20 / 39 / 326 | 349 | 2,252,155 | 349 | 168 / 0 | 8 | 4.56 |
-| ND | 60 | 0 | 0 / 0 / 60 | 56 | 10,388 | 56 | 0 / 0 | 0 | 0.06 |
+| ND | 60 | 0 | 0 / 0 / 60 | 56 | 10,388 | 56 | 0 / 0 | 0 | 0.07 |
 | NE | 192 | 19 | 1 / 9 / 182 | 186 | 96,056 | 186 | 0 / 0 | 0 | 0.33 |
 | NH | 340 | 117 | 13 / 65 / 262 | 299 | 83,600 | 299 | 33 / 0 | 12 | 1.96 |
 | NJ | 431 | 149 | 34 / 91 / 306 | 382 | 1,125,574 | 382 | 228 / 0 | 20 | 4.86 |
@@ -72,7 +72,7 @@ One row per state. Built 21 October 2026, pack commit d180376; rebuilt 5 Decembe
 | WI | 717 | 133 | 18 / 99 / 600 | 688 | 262,533 | 688 | 0 / 275 | 28 | 5.73 |
 | WV | 33 | 5 | 0 / 3 / 30 | 31 | 3,338 | 31 | 0 / 0 | 0 | 0.04 |
 | WY | 71 | 1 | 0 / 0 / 71 | 67 | 4,656 | 67 | 0 / 0 | 0 | 0.06 |
-| **All** | **21,115** | **5,014** | | **19,516** | **30,800,133** | **19,516** | | **867** | **207.8** |
+| **All** | **21,115** | **5,014** | | **19,516** | **30,800,133** | **19,516** | | **867** | **207.9** |
 
 Each state has a coverage map in `maps/<st>.svg`, such as [Hawaii](maps/hi.svg) and [Florida](maps/fl.svg): beaches by tier, and in grey the tiles not yet pulled and the beaches with no grid.
 
@@ -172,6 +172,7 @@ Each beach's data is split into named blocks. A pull runs or skips whole blocks.
 | `land` | 365 days | USGS PAD-US 4.1 state download (Combined layer), looked up locally | every beach | `public_access`, `land_manager_type`, `land_manager_name`, `designation`, `padus_unit_name` |
 | `weather` | 365 days | NWS `api.weather.gov/points` (per point) | primary and secondary | `nws_forecast_zone`, `nws_county_zone`, `nws_office`, `nws_grid` |
 | `wiki` | 90 days | Wikidata (batches of 50), Wikipedia extracts (per point) | Wikidata: primary and secondary with a `wikidata` tag; Wikipedia: primary with a `wikipedia` tag | `wikidata_label`, `wikidata_sitelinks`, `wikidata_is_beach`, `wikidata_is_park`, `description`, `description_license`, `description_source_url` |
+| `underwater` | 365 days | Florida FWC artificial reef list (one download, Florida only), NOAA NCEI CUDEM depth (one request per mapped snorkel or dive point), NOAA NCCOS benthic habitat map (Hawaii only) | beaches with a Florida snorkel reef or a mapped spot nearby; Hawaii's sea beaches | `snorkel_reefs`, `spot_depths`, `bottom`; from them `snorkel_reefs.json` and the depths in `features.json` |
 | `terrain` | 730 days | USGS 3DEP bare-earth DEM, one raster per 20 km cluster at 5 m | every beach with a grid | `terrain_source`, `terrain_project`, `terrain_flight_start`, `terrain_flight_end`, `terrain_resolution_m`, `terrain_datum`, `terrain_lowest_m`, `terrain_water_m`, and one height per cell in the grid rows |
 
 `geometry` is the primary block: everything keys off its beach ids. Per-point blocks need tiers, so `pull` ranks the beaches first (from this run's geometry and whatever blocks are already cached) and looks up primary beaches first, then secondary, by score. The terrain pull takes only beaches whose grid has no heights yet, or whose grid changed since its heights were measured.
@@ -228,7 +229,7 @@ Every pull is resumable. Tile files go to `raw/<st>/<run-month>/osm/<tile>.json`
 | `overrides/<st>.json` | Review corrections. See [Overrides](#overrides). |
 | `dist/index.json`, `dist/us-<st>.pak` | The phone downloads. See [The db](#the-db). |
 
-Size, 30 December 2026, photos inside (`.pak` / unpacked): California 49.1 / 85.9 MB; Hawaii 20.4 / 27.6; Ohio 1.57 / 6.49; Kansas 0.08 / 0.60; the world pack 9.62 / 10.35 for 1,252 beaches. A whole release is 217 MB. Photos are nearly all of it: without them California is 8.5 MB and Hawaii 1.7. The kept 3DEP raster pieces in `raw/` are about 280 MB for Hawaii.
+Size, 30 December 2026, photos inside (`.pak` / unpacked): California 49.1 / 85.9 MB; Hawaii 20.4 / 27.6; Ohio 1.57 / 6.49; Kansas 0.08 / 0.60; the world pack 9.62 / 10.35 for 1,252 beaches. A whole release is 218 MB. Photos are nearly all of it: without them California is 8.5 MB and Hawaii 1.7. The kept 3DEP raster pieces in `raw/` are about 280 MB for Hawaii.
 
 ### Coverage maps
 
@@ -253,6 +254,9 @@ Size, 30 December 2026, photos inside (`.pak` / unpacked): California 49.1 / 85.
 | Wikidata | wiki | `https://www.wikidata.org/w/api.php` (`wbgetentities`) | CC0 1.0 | Wikidata |
 | Wikipedia | wiki | `https://<lang>.wikipedia.org/w/api.php` (`prop=extracts`, `exintro`, `explaintext`) | CC BY-SA 4.0 | Wikipedia contributors; each `description` carries `description_source_url` |
 | USGS 3DEP bare-earth DEM | terrain | `https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer` (`exportImage`, `query`) | US public domain | U.S. Geological Survey, 3D Elevation Program |
+| Artificial Reef Locations in Florida, FWC | underwater | `https://gis.myfwc.com/mapping/rest/services/Open_Data/Artificial_Reef_Locations_in_Florida/MapServer/12` | no formal licence stated; credit to FWC-FWRI requested; not for navigation | Florida Fish and Wildlife Conservation Commission (FWC-FWRI) |
+| NOAA NCEI CUDEM, 1/9 arc-second | underwater | `https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_all/ImageServer/identify` | US public domain | NOAA NCEI |
+| NOAA NCCOS benthic habitats of the main Hawaiian Islands, 2007 | underwater | `https://gis.ngdc.noaa.gov/arcgis/rest/services/nccos/BenthicMapping_Hawaii_Dynamic/MapServer/10` | US government work, no licence stated; not for navigation | NOAA NCCOS |
 | US Census TIGER/Line states (2024) | state assignment | `https://www2.census.gov/geo/tiger/TIGER2024/STATE/tl_2024_us_state.zip` | US public domain | US Census Bureau |
 
 Nominatim is not used. Every request sends `User-Agent: BeachX.pack catalog, hello@apphaus.us`. Per-point sources run one request at a time with a short pause (Census and NWS 0.5 s, Wikipedia 0.5 s, CO-OPS 0.3 s, NDBC 0.5 s) and 3 tries with backoff. 3DEP gets one request at a time, a 1 s pause between clusters, and 5 tries with doubling backoff from 20 s. Wikidata sends `maxlag=5`. Whole files (PAD-US, TIGER, the Gazetteer) are downloaded once into `raw/downloads/` and kept.
@@ -325,6 +329,9 @@ Every field comes from a source or from a rule written here. Unknown is `null`, 
 | `postal_code` | the Census ZIP Code Tabulation Area (2020) holding the lookup point, else the nearest within 1 km |
 | `sea_bearing_degrees` | the grid's heading plus 180°: the way you face looking over the water. `null` when `orientation` is `ambiguous_nearby` or `outline` |
 | `photo_url`, `photo_page_url`, `photo_author`, `photo_license`, `photo_license_url`, `photo_source` | one free-licensed Commons photo and its credit (`beachx_pack/sources/commons.py` has the ranking) |
+| `snorkel_reefs` | Florida's artificial reefs for snorkelling within 300 m, with depth, height, and date (`beachx_pack/sources/snorkelreefs.py`) |
+| `spot_depths` | metres of water at mean sea level at each mapped snorkel or dive point, by OSM element (`spotdepth.py`) |
+| `bottom` | `sand`, `mud`, `hard`, or `mixed` straight out from the beach, Hawaii only (`bottom.py`) |
 | `tide_station_id`, `tide_station_name`, `tide_station_distance_km` | nearest NOAA CO-OPS tide prediction station (great-circle distance from `latitude`/`longitude`); `null` on a lake or river, and on a beach with no water within 500 m when the station is more than 100 km away |
 | `tide_mhw_above_msl_m`, `tide_mhw_above_navd88_m`, `tide_hat_above_mhw_m` | mean high water above mean sea level and above NAVD 88, and the highest astronomical tide above mean high water, metres. Each comes from the tide station, or its reference station when it is subordinate; a difference neither publishes comes from the nearest station within 50 km that does (at most 10 asked); `null` when none does |
 | `tide_datum_station_id`, `tide_navd88_station_id`, `tide_hat_station_id` | the station that gave mean sea level, NAVD 88, and HAT: the tide station, its reference station, or the neighbour that filled the gap |
@@ -433,7 +440,7 @@ The `osm_nearby` tile files hold, each with its tags, version, and centre point:
 | `webcam` | `man_made=surveillance` + `surveillance:type=webcam`, or any element with `contact:webcam`, `webcam`, or `url:webcam` |
 | `lifeguard` | `emergency=lifeguard` |
 | `surf_shop` | `shop=surf`, `amenity=surf_school`, or `sport=surfing` on something with a `shop` or `club` tag |
-| `surf_spot` | other `sport=surfing` (also inside a `;` list), or a named `natural=reef` |
+| `surf_spot` | other `sport=surfing` (also inside a `;` list), or a named `natural=reef` whose tags do not say it is something else |
 | `food`, `shop`, `boat_ramp`, `kayak_launch`, `snorkel`, `dive`, `reef`, `rocky_shore`, `tide_pool`, `pier`, `volleyball` | the first that fits, by the rules in `beachx_pack/appkinds.py`; also listed in [docs/app-contract.md](docs/app-contract.md) |
 | `parking`, `toilets`, `shower`, `drinking_water` | `amenity=` the same |
 

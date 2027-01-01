@@ -8,10 +8,11 @@ fresh(raw_dir, records) -> {beach id: fields}       (only beaches this run cover
 from __future__ import annotations
 
 from .common import targets  # noqa: F401  (re-exported)
-from . import (buoys, census, commons, datums, gazetteer, nws, padus, terrain, tides, timezone, waves,
-               wikidata, wikipedia, zcta)
+from . import (bottom, buoys, census, commons, datums, gazetteer, nws, padus, snorkelreefs,
+               spotdepth, terrain, tides, timezone, waves, wikidata, wikipedia, zcta)
 
 MODULES = {m.NAME: m for m in (tides, buoys, datums, waves, census, timezone, gazetteer, zcta,
-                               padus, nws, wikidata, wikipedia, commons, terrain)}
+                               padus, nws, wikidata, wikipedia, commons, snorkelreefs, spotdepth,
+                               bottom, terrain)}
 ORDER = tuple(MODULES)
 

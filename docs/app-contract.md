@@ -1,13 +1,13 @@
 # What the app reads
 
-The app reads one index, one world pack, and one pack per state. This page is the contract for `schema_version` 2 (29 December 2026). Where this page and the code differ, `beachx_pack/dist.py` is what is shipped.
+The app reads one index, one world pack, and one pack per state. This page is the contract for `schema_version` 2 (29 December 2026; launch facts, `snorkel_reefs`, depths, and `bottom` added on 30 December 2026). Where this page and the code differ, `beachx_pack/dist.py` is what is shipped.
 
 Rules that hold everywhere:
 
 - Latitude and longitude are WGS 84 degrees. Lengths and distances are metres. Bearings are degrees clockwise from true north, 0 up to 360.
-- `NULL` means **we do not know**, never "there is none", unless the field says otherwise below. A beach with no rows in `places`, `features`, or `cameras` means OpenStreetMap has nothing mapped there. Do not tell people a beach has no restroom; say none is listed.
+- `NULL` means **we do not know**, never "there is none", unless the field says otherwise below. A beach with no rows in `places`, `features`, `cameras`, or `snorkel_reefs` means the source has nothing mapped there. Do not tell people a beach has no restroom; say none is listed.
 - Flags are integers, 0 or 1.
-- Open the `.db` read-only. Columns are only ever added within a schema version; read them by name.
+- Open the `.db` read-only. Columns and tables are only ever added within a schema version; read columns by name. Releases up to and including `packs-2026-12-31` have no `snorkel_reefs` table and none of the columns marked *new* below: check before you read them.
 
 ## index.json
 
@@ -108,6 +108,8 @@ Unchanged from version 1 except for the added columns. `json` still holds the wh
 | `description`, `description_source_url` | text | no Wikipedia article; almost always |
 | `surface`, `access`, `lifeguard` | text, raw OSM values | not tagged |
 | `area_m2` | real | do not show the size of the sand |
+| **`bottom`** *new* | text: `sand`, `mud`, `hard`, `mixed` | not known. Filled in Hawaii only; see [Bottom](#bottom) |
+| **`bottom_source`**, **`bottom_license`** *new* | text | empty exactly when `bottom` is |
 | `json` | text | never empty |
 
 The NWS zones for the forecast are in `json` as `nws_forecast_zone`, `nws_county_zone`, `nws_office`, and `nws_grid` (`{"gridId", "gridX", "gridY"}`). They are looked up for primary and secondary beaches only, so a minor beach has `null` there: ask the NWS points service with its position when someone opens it.
@@ -138,13 +140,26 @@ Things marked private, no access, or permit only are left out. Parking marked fo
 
 ### `features`
 
-What is in and on the water and sand, within 300 m. Same columns as `places`, without `subtype` and the contact columns.
+What is in and on the water and sand, within 300 m. Same columns as `places`, without `subtype` and the contact columns, and with these, all *new*:
+
+| Column | Type | Meaning |
+|---|---|---|
+| `surface` | text or `NULL` | what a ramp or launch is made of: `concrete`, `gravel`, `sand`, `asphalt`, and other OSM values |
+| `fee` | text or `NULL` | mostly `yes` or `no`; now and then an amount or a condition |
+| `access` | text or `NULL` | `yes`, `permissive`, `customers`, and the like. Private and permit-only things are not listed at all |
+| `opening_hours` | text or `NULL` | in OSM's own format, `Mo-Su 06:00-22:00` |
+| `trailer` | text or `NULL` | whether a boat trailer can use it: `yes` or `no` |
+| `description` | text or `NULL` | a mapper's own words, unchecked. Some are opinions ("seems risky!") and some are long. Do not build a note from it; if you show it at all, show it as a quotation from OpenStreetMap |
+| `depth_m` | real, metres, or `NULL` | about how deep the water is at mean sea level, to the nearest 0.5 m; see [Depth](#depth) |
+| `depth_source`, `depth_license` | text or `NULL` | empty exactly when `depth_m` is |
+
+The first six are filled only for `boat_ramp`, `kayak_launch`, `snorkel`, and `dive`, and hold the OSM value as it is, so treat a value you do not know as text or skip it. `NULL` is "the map does not say": a ramp with no `fee` is not free. Most rows have none of them.
 
 | `kind` | From OSM |
 |---|---|
-| `surf_spot` | `sport=surfing` that is not a shop or club, and a named reef (surf breaks are often mapped that way; a few are dive reefs) |
+| `surf_spot` | `sport=surfing` that is not a shop or club, and a named reef whose tags do not say it is something else (a charted rock or obstruction, a wreck, ruins, an artificial reef, a dive site). A named reef with no such tag may still be no surf break |
 | `boat_ramp` | `leisure=slipway` |
-| `kayak_launch` | a canoe, kayak, or whitewater put-in |
+| `kayak_launch` | a canoe, kayak, or whitewater put-in, a water access point, or a slipway open to canoes or kayaks (which then has a `boat_ramp` row too, with the same `osm_id`: show it once) |
 | `snorkel`, `dive` | `sport=snorkelling`, `sport=scuba_diving`, not shops |
 | `reef` | `natural=reef` |
 | `rocky_shore` | `natural=bare_rock` or `rock` within 100 m of the beach's waterline |
@@ -154,9 +169,38 @@ What is in and on the water and sand, within 300 m. Same columns as `places`, wi
 
 Reefs, rock, and tide pools are placed at their nearest point to the beach; everything else at its middle, which for a long pier can be more than 300 m out while `distance_m` is measured to its nearest end.
 
-**Tide pools.** Almost none are mapped. On a beach with `water_kind` `sea`, a `reef` or `rocky_shore` row supports "may have tide pools at low tide", and nothing stronger.
+**Tide pools.** Almost none are mapped. On a beach with `water_kind` `sea`, a `rocky_shore` row supports "may have tide pools at low tide", and nothing stronger. A `reef` row does not: most are charted obstructions under water.
 
-**Snorkelling and launches.** There is no depth, bottom, or note, so the app's `SnorkelSpot` and `LaunchSpot` cannot be filled from here.
+**Launches.** `LaunchSpot` can be filled: write its note from `surface`, `fee`, `access`, `opening_hours`, and `trailer`, in the app's words, and leave the note out when all are `NULL`.
+
+**Snorkelling.** Take `snorkel` rows here and `snorkel_reefs` rows below. A `dive` row is a place people scuba dive, and says nothing about snorkelling. A `reef` row is not a snorkel spot. Show the snorkel section only where a row exists; in most of the country there is none. **The pack does not say that a beach is a poor place to snorkel**, so the app's `PoorSnorkel` cannot be filled: a surf spot, a lake, or a sandy bottom does not prove it.
+
+### `snorkel_reefs` *new*
+
+Artificial reefs that the State of Florida lists with "snorkel" in the name or description, within 300 m of the sand. Florida only. They are not from OpenStreetMap, so they have their own table.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `beach_id` | text | the beach (indexed). A reef near two beaches has a row for each |
+| `name` | text | never empty; the state's name for it |
+| `latitude`, `longitude`, `distance_m` | real | as in `features`. The state has not itself checked most positions |
+| `depth_m` | real, metres, or `NULL` | the depth the state lists, converted from feet. The state does not say at what tide |
+| `height_m` | real, metres, or `NULL` | how far the reef stands up from the bottom, when it was put down |
+| `placed_on` | text or `NULL` | `2014-06-26`, `2014-06`, or `2014`: as much as is known |
+| `source_id` | text | the state's id. `beach_id` + `source_id` is a stable id |
+| `source_url`, `license`, `credit` | text | never empty. **Show `credit` with the row** |
+
+One place can be in both tables: OpenStreetMap also has outlines of the reefs at Navarre. When a `snorkel` row stands within about 100 m of a `snorkel_reefs` row of the same beach, show only the `snorkel_reefs` row, which has the depth.
+
+### Depth
+
+`features.depth_m` is read from NOAA's sea-floor model, whose cells are about 3 m, at points mapped as a snorkel or dive spot on the sea. It is empty where the spot is mapped as an outline, where the model does not reach, on lakes and springs, and in California by decision. It is the sea floor's depth, not a wreck's or a reef's top. The tide moves the real depth up and down, sand moves too, and the survey can be years old: write "about 3 m", and never use it for navigation or for diving in from above.
+
+### Bottom
+
+`beaches.bottom` is what NOAA's 2007 habitat map shows 50, 100, and 200 m straight out from the water's edge at the middle of the beach: `sand` or `mud` when every point is that, `hard` when every point is coral reef, rock, or pavement (flat rock), `mixed` when they differ. It looks along one line only, and says nothing about the ends of the beach, where the reef often is. Hanauma Bay is `mixed`, and so is Waikīkī. So `sand` supports "mostly sand straight out", and `hard` supports "reef or rock straight out", and neither says how good the snorkelling is.
+
+`bottom` is for the beach, so `SnorkelSpot`'s bottom stays empty: no source gives it for a spot.
 
 ### `cameras`
 
@@ -200,6 +244,8 @@ All are empty together or, except for `photo_license_url`, filled together.
 | Anything from a pack: the map, names, places, shoreline | "© OpenStreetMap contributors", linked to `https://www.openstreetmap.org/copyright` |
 | A photo | "`photo_author` · `photo_license`" on or next to the photo, linked to `photo_page_url`; link the licence to `photo_license_url` when there is one. Never show a photo without it, public domain ones included |
 | A `description` | "Wikipedia, CC BY-SA 4.0", linked to `description_source_url` |
+| A `snorkel_reefs` row | `credit` ("Florida Fish and Wildlife Conservation Commission (FWC-FWRI)"), linked to `source_url` |
+| `depth_m` in `features`, or `bottom` | none is required. `depth_source` and `bottom_source` say who to name if you do; both are "not for navigation" |
 | A camera still | `credit`, linked to `url`. In a paid app the National Park Service also asks for "No claim to original U.S. Government works" |
 
 Census, NOAA, NWS, and USGS data are US public domain and need no credit; the manifest's `sources` lists them all with their licences.
